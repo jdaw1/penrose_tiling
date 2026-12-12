@@ -125,7 +125,7 @@ The C:
     * [PostScript](https://en.wikipedia.org/wiki/PostScript), painting rhombi, for conversion to [PDF](https://en.wikipedia.org/wiki/PDF),
     * PostScript, painting arcs, for conversion to PDF.
 * The TSV is for importation into a spreadsheet. There is an example spreadsheet, with VBA for chart control and for creation of range names; the plottable series being dynamic arrays.
-* Two of the three PostScript formats are themselves a mix of code and data, these two being user-changeable.
+* The PostScript formats are themselves a mix of code and data.
 * The SVG and the PostScript output are sufficiently reader&#8209;friendly to be user&#8209;changeable.
 
 Hence there is much code, and much useful output.
