@@ -212,7 +212,7 @@ Also configure the esentials of `KitchenFurniturePath`, perhaps the major cabine
 There is a command resembling `TileMatrix setmatrix  -11.3 -21.8 translate`: change this to position your room on the tiling. 
 Aesthetic suggestion: include within the room a long path, either part of a very long path, or the whole of a closed path, so that its length can contrast with the many shorter closed paths that will be present. 
 
-For the moment, keep `ToPaint_XMin` etc very wide, perhaps at their original values.
+For the moment, keep `ToPaint_XMin` etc very wide, perhaps at their original values (of `-189`, `189`, `-161`, `198`).
 
 Then, several laps of amendments:
 * change `ToPaint_XMin` etc to zoom in, proceeding gradually;
