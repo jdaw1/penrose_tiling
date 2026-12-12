@@ -46,7 +46,7 @@ So, even though this is not &ldquo;critical infrastructure&rdquo;, be careful.
 Run [this code](../C/) only in your compiler&rsquo;s debug mode, as that will block pointer mischief. 
 Yes, it will execute slower, but execution is a once-off to generate data: pay the slower to gain the full paranoia.
 
-Also, this code outputs multiple files ([.json](json.md), [.tsv](tsv.md), [.svg](svg.md), [.ps](postscript_distillable.md), [.ps](postscript_data.md)). 
+Also, this code outputs multiple files ([.json](json.md), [.tsv](tsv.md), [.svg](svg.md), [.ps](postscript_distillable.md)). 
 Allow writing only to the chosen output directory `filePath_staticConst[]`; block all other writing; block all file reading.
 
 I know that this code is not naughty, and I believe that it is not careless. 
@@ -293,7 +293,6 @@ There is more detail about each type of output, in the *documentation links*:&nb
 &#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
 &#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
 &#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp;
-&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md).
+&#11047;&nbsp;[PostScript](postscript_distillable.md).
 
 <a name="end"></a>

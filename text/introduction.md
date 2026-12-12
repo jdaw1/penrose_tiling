@@ -123,8 +123,7 @@ The C:
     * [SVG](https://en.wikipedia.org/wiki/SVG) of rhombi, for display in a browser and in this documentation, 
     * SVG of arcs within the rhombi, for display in a browser, 
     * [PostScript](https://en.wikipedia.org/wiki/PostScript), painting rhombi, for conversion to [PDF](https://en.wikipedia.org/wiki/PDF),
-    * PostScript, painting arcs, for conversion to PDF,
-    * PostScript as data, for use by a PostScript program.
+    * PostScript, painting arcs, for conversion to PDF.
 * The TSV is for importation into a spreadsheet. There is an example spreadsheet, with VBA for chart control and for creation of range names; the plottable series being dynamic arrays.
 * Two of the three PostScript formats are themselves a mix of code and data, these two being user-changeable.
 * The SVG and the PostScript output are sufficiently reader&#8209;friendly to be user&#8209;changeable.
@@ -161,8 +160,7 @@ See other pages in this documentation:&nbsp;
 &#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
 &#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
 &#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md)&nbsp; 
+&#11047;&nbsp;[PostScript](postscript_distillable.md);&nbsp; 
 &#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
 
 <a name="end"></a>
