@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // sortRhombi.c, in PenroseC
 
@@ -33,6 +33,7 @@ int rhombiGt_ByPath(
 
 void rhombi_sort(
 	Tiling * const tlngP,
+	RhombId const numAlreadySorted,  // Was used when was using already-sortedness of first numAlreadySorted of Rhombii.
 	int orderedFn(const Rhombus * const, const Rhombus * const),
 	bool const alsoRenumber
 )
@@ -48,9 +49,29 @@ void rhombi_sort(
 	for( rhId = 0  ;  rhId < numRhombi  ;  rhId++ )
 		tlngP->rhombi[rhId].rhId = rhId;
 
+/*
+	// mergesort_two_inplace() saved approximately no time, but added complexity. Removed.
+
+	if( numRhombi > numAlreadySorted + 1)
+		qsort(
+			tlngP->rhombi + numAlreadySorted,
+			numRhombi - numAlreadySorted,
+			sizeof(Rhombus),
+			( int(*)(const void * const,const void * const) ) orderedFn
+		);  // qsort()
+	if( numAlreadySorted > 0 )
+		mergesort_two_inplace(
+			tlngP->rhombi,
+			numRhombi,
+			numAlreadySorted,
+			sizeof(Rhombus),
+			( int(* const)(const void * const,const void * const) ) orderedFn
+		);  // mergesort_two_inplace()
+*/
+
 	qsort(
 		tlngP->rhombi,
-		numRhombi,
+		numRhombi  +  0 * numAlreadySorted,  // To suppress compiler warning about unused parameter.
 		sizeof(Rhombus),
 		( int(*)(const void * const,const void * const) ) orderedFn
 	);  // qsort()
@@ -89,14 +110,9 @@ void rhombi_sort(
 			if( pathP->yMin_rhId >= 0)  {pathP->yMin_rhId  =  rhombIdsNew[ pathP->yMin_rhId ];}
 			if( pathP->yMax_rhId >= 0)  {pathP->yMax_rhId  =  rhombIdsNew[ pathP->yMax_rhId ];}
 
-			if( tlngP->path[pathId].pathClosed )
-			{
-				pathP->rhId_PathCentreClosest  = rhombIdsNew[ pathP->rhId_PathCentreClosest  ];
-				pathP->rhId_PathCentreFurthest = rhombIdsNew[ pathP->rhId_PathCentreFurthest ];
-				pathP->rhId_openPathEnd = -1;
-			}  // Closed
-			else  // Open
-				pathP->rhId_openPathEnd = rhombIdsNew[ pathP->rhId_openPathEnd ];
+			if(pathP->rhId_PathCentreClosest  >= 0) pathP->rhId_PathCentreClosest  = rhombIdsNew[pathP->rhId_PathCentreClosest ];
+			if(pathP->rhId_PathCentreFurthest >= 0) pathP->rhId_PathCentreFurthest = rhombIdsNew[pathP->rhId_PathCentreFurthest];
+			if(pathP->rhId_openPathEnd        >= 0) pathP->rhId_openPathEnd        = rhombIdsNew[pathP->rhId_openPathEnd       ];
 		}  // for( pathId ... )
 
 		for( rhId = 0  ;  rhId < numRhombi  ;  rhId++ )

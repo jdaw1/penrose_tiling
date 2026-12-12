@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_PaintRhSVG.c, in PenroseC
 
@@ -36,7 +36,7 @@ void tiling_export_PaintRhombiSVG(
 	
 	// Output preamble
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<svg width='%.4lf' height='%.4lf' viewBox='%.9lf %.9lf %.9lf %.9lf'",
 		displayWidth,
 		displayWidth * (actual_yMax - actual_yMin) / (actual_xMax - actual_xMin),
@@ -44,7 +44,7 @@ void tiling_export_PaintRhombiSVG(
 		- actual_yMax / tlngP->edgeLength,  // This applied before reflection, so needs -yMax.
 		(actual_xMax - actual_xMin) / tlngP->edgeLength,
 		(actual_yMax - actual_yMin) / tlngP->edgeLength
-	);  // sprintf()
+	);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,
 		"%s preserveAspectRatio='xMidYMid meet' id='Penrose_Rhombi_%02" PRIi8 "' xmlns='http://www.w3.org/2000/svg'>\n",
@@ -59,7 +59,7 @@ void tiling_export_PaintRhombiSVG(
 		TextLicence, TextURL, TextAuthor  // Do not stringClean() these.
 	);  // fprintf()
 	(*numLinesThisFileP) += 2 ;
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<!-- EdgeLength = 1; stroke-width defined to be EdgeLength / %.4lf. If changing stroke-width, need to alter viewBox"
 		", for which it might help to know that, without line, and assuming inclusion of all the C-generated rhombi"
 		", values would be %.4lf %.4lf %.4lf %.4lf"  "."  " -->\n",  // all in TileSpace in which edge length is 1.
@@ -68,7 +68,7 @@ void tiling_export_PaintRhombiSVG(
 		(tlngP->rhombi[ tlngP->yMin_rhId ].yMin) / tlngP->edgeLength,
 		(tlngP->rhombi[ tlngP->xMax_rhId ].xMax  -  tlngP->rhombi[ tlngP->xMin_rhId ].xMin) / tlngP->edgeLength,
 		(tlngP->rhombi[ tlngP->yMax_rhId ].yMax  -  tlngP->rhombi[ tlngP->yMin_rhId ].yMin) / tlngP->edgeLength
-	);  // sprintf()
+	);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
@@ -82,13 +82,13 @@ void tiling_export_PaintRhombiSVG(
 
 	if( exportQ(boundingPath, SVG_rhomb, tlngP, *numLinesThisFileP) )
 	{
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"<!-- This path traces the outside of the rhombi, intended to be fill'able as a background colour. -->\n"
 			"<!-- As all rhombi are filled, usually redundant. Indeed, usually omitted from SVG file. -->\n"
 			"<!-- If stroke'd wide, then slightly enlarge the viewBox. -->\n"
 			"<!-- Enlargement amount depends on whether vector-effect='non-scaling-stroke', on stroke-width, and slightly on stroke-linejoin. -->\n"
 			"<path fill='#FFF'  stroke='none' vector-effect='non-scaling-stroke' stroke-width='2px' stroke-linejoin='round'  d='\n"
-		);  // sprintf()
+		);  // snprintf()
 		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 		(*numLinesThisFileP) += newlinesInString(scratchString);
 		tiling_export_PaintBoundary(
@@ -113,7 +113,7 @@ void tiling_export_PaintRhombiSVG(
 		tlngP->tilingId
 	);  // fprintf()
 	(*numLinesThisFileP) ++ ;
-	sprintf(scratchString, "%02d%02d%02d", timeData->tm_hour,  timeData->tm_min,  (int)(timeData->tm_sec) );
+	snprintf(scratchString, scratchStringLength, "%02d%02d%02d", timeData->tm_hour,  timeData->tm_min,  (int)(timeData->tm_sec) );
 	(*numCharsThisFileP) += fprintf(fp,
 		"<text transform='scale(1,-1)' x='%.4lf' y='%.4lf' font-size='%.4lf' text-anchor='end' alignment-baseline='middle'>%s</text>\n",
 		actual_xMax,
@@ -132,10 +132,10 @@ void tiling_export_PaintRhombiSVG(
 
 	// Output defs: rhombi
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"d='M 0 0   L %.14lf %.14lf   %.14lf 0   %.14lf %.14lf  Z'",
 		-Sin18,  Cos18,  -GoldenRatioReciprocal,  -Sin18,  -Cos18
-	);  // sprintf()
+	);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,
 		"\t<g id='t'> <!-- thin -->\n"
@@ -146,7 +146,7 @@ void tiling_export_PaintRhombiSVG(
 	);  // fprintf()
 	(*numLinesThisFileP) += 4;
 
-	sprintf(scratchString, "d='M 0 0   L %.14lf %.14lf   %.14lf 0   %.14lf %.14lf  Z'",  -Cos36,  Sin36,  -GoldenRatio,  -Cos36,  -Sin36);
+	snprintf(scratchString, scratchStringLength, "d='M 0 0   L %.14lf %.14lf   %.14lf 0   %.14lf %.14lf  Z'",  -Cos36,  Sin36,  -GoldenRatio,  -Cos36,  -Sin36);
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,
 		"\t<g id='f'>\n"
@@ -174,7 +174,7 @@ void tiling_export_PaintRhombiSVG(
 		pathStatP = &(tlngP->pathStat[pathStatId]);
 		if( pathStatP->pathClosed )
 		{
-			pathOuterP = &(tlngP->path[ pathStatP->examplePathId ]);
+			pathOuterP = &(tlngP->path[ pathStatP->pathId_First ]);
 
 			(*numCharsThisFileP) += fprintf(fp,
 				"\t<g id='c%li%s'>\n",
@@ -185,7 +185,7 @@ void tiling_export_PaintRhombiSVG(
 
 			// Output defs: inner thins
 
-			if( pathOuterP->pathClosed   &&  (pathOuterP->pathLength > 15  ||  (pathOuterP->pathLength == 5  &&  ! pathOuterP->pointy)) )
+			if( pathOuterP->pathClosed   &&  (pathOuterP->pathLength > 15  ||  (pathOuterP->pathLength == 5  &&  ! pathOuterP->pointy)) )  // No loop for round 5s.
 			{
 				exportColourSVG(gStr,  colourStr,  &isWhite,  false,  false,  0,  false);
 				(*numCharsThisFileP) += fprintf(fp,  "\t\t<g %s\n",  gStr);
@@ -211,7 +211,7 @@ void tiling_export_PaintRhombiSVG(
 								rhNextP  =  &(tlngP->rhombi[ rhId_Next ]) ;
 								(*numCharsThisFileP) += fprintf(fp,
 									"\t\t\t<use href='#t' %s/>\n",
-									svgTransform(scratchString,  numDecimalPlaces,
+									svgTransform(numDecimalPlaces,
 										(avg_2(rhThisP->east.x, rhNextP->west.x) - pathOuterP->centre.x) / tlngP->edgeLength,
 										(avg_2(rhThisP->east.y, rhNextP->west.y) - pathOuterP->centre.y) / tlngP->edgeLength,
 										rhThisP->angleDegrees + 144,
@@ -230,7 +230,7 @@ void tiling_export_PaintRhombiSVG(
 					for( rhId = pathOuterP->rhId_ThinWithin_First  ;  rhId <= pathOuterP->rhId_ThinWithin_Last  ;  rhId ++ )
 					{
 						rhP = &(tlngP->rhombi[rhId]);
-						if( (! rhP->isFat)  &&   pathStatP->examplePathId == rhP->pathId_ShortestOuter )
+						if( (! rhP->isFat)  &&   pathStatP->pathId_First == rhP->pathId_ShortestOuter )
 						{
 							thinGood = true;
 							for( nghbrNum = 0  ;  nghbrNum < rhP->numNeighbours  ;  nghbrNum ++ )
@@ -251,7 +251,7 @@ void tiling_export_PaintRhombiSVG(
 							{
 								(*numCharsThisFileP) += fprintf(fp,
 									"\t\t\t<use href='#t' %s/>\n",
-									svgTransform(scratchString,  numDecimalPlaces,
+									svgTransform(numDecimalPlaces,
 										(rhP->north.x - pathOuterP->centre.x) / tlngP->edgeLength,
 										(rhP->north.y - pathOuterP->centre.y) / tlngP->edgeLength,
 										rhP->angleDegrees,
@@ -274,16 +274,16 @@ void tiling_export_PaintRhombiSVG(
 			for( pathInnerId = tlngP->numPathsClosed - 1  ;  pathInnerId > 0  ;  pathInnerId -- )
 			{
 				pathInnerP = &(tlngP->path[pathInnerId]);
-				if( pathStatP->examplePathId == pathInnerP->pathId_ShortestOuter )
+				if( pathStatP->pathId_First == pathInnerP->pathId_ShortestOuter )
 				{
 					(*numCharsThisFileP) += fprintf(fp,
 						"\t\t<use href='#c%li%s'%s/>\n",
 						pathInnerP->pathLength,
 						(5 == pathInnerP->pathLength && pathInnerP->pathClosed) ? (pathInnerP->pointy ? "p" : "r") : "",
-						svgTransform(scratchString,  numDecimalPlaces,
+						svgTransform(numDecimalPlaces,
 							(pathInnerP->centre.x - pathOuterP->centre.x) / tlngP->edgeLength,
 							(pathInnerP->centre.y - pathOuterP->centre.y) / tlngP->edgeLength,
-							pathInnerP->orientationDegrees  -  tlngP->path[ tlngP->pathStat[ pathInnerP->pathStatId ].examplePathId ].orientationDegrees,
+							pathInnerP->orientationDegrees  -  tlngP->path[ tlngP->pathStat[ pathInnerP->pathStatId ].pathId_First ].orientationDegrees,
 							72
 						)  // svgTransform()
 					);  // fprintf()
@@ -301,11 +301,11 @@ void tiling_export_PaintRhombiSVG(
 			while(true)
 			{
 				rhThisP  =  &(tlngP->rhombi[ rhId_This ]) ;
-				rhId_Next = NextInPath_RhId(tlngP->rhombi, rhThisP, pathOuterP->pathLength, true);
+				rhId_Next = nextInPath_RhId(tlngP->rhombi, rhThisP, pathOuterP->pathLength, true);
 
 				(*numCharsThisFileP) += fprintf(fp,
 					"\t\t\t<use href='#f' %s/>\n",
-					svgTransform(scratchString,  numDecimalPlaces,
+					svgTransform(numDecimalPlaces,
 						(rhThisP->north.x - pathOuterP->centre.x) / tlngP->edgeLength,
 						(rhThisP->north.y - pathOuterP->centre.y) / tlngP->edgeLength,
 						rhThisP->angleDegrees,
@@ -328,14 +328,11 @@ void tiling_export_PaintRhombiSVG(
 
 			if( 5 == pathOuterP->pathLength  &&  pathOuterP->pathClosed  &&  ! pathOuterP->pointy )
 			{
-				sprintf(scratchString,
-					"\t\t<circle r='%.4lf' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5 paths. If not wanted, delete or comment this one line. -->\n",
-					1.0 / 4
-				);  // sprintf()
-				stringClean(scratchString);
-				(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+				(*numCharsThisFileP) += fprintf(fp,
+					"\t\t<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5-paths. If not wanted, delete or comment this one line. -->\n"
+				);
 				(*numLinesThisFileP) ++ ;
-			}  // 5r
+			}  // 5 round
 
 			(*numCharsThisFileP) += fprintf(fp,
 				"\t</g>  <!-- id='c%li%s' -->\n",
@@ -351,10 +348,10 @@ void tiling_export_PaintRhombiSVG(
 
 	// Formatting applicable to all rhombi (except those explicitly reformatted)
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<g stroke-width='%.4lf' stroke='#000' paint-order='fill stroke' stroke-linejoin='round' stroke-opacity='1'>  <!-- all rhombi -->\n",
 		strokeWidth
-	);  // sprintf()
+	);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
@@ -393,7 +390,7 @@ void tiling_export_PaintRhombiSVG(
 			{
 				(*numCharsThisFileP) += fprintf(fp,
 					"\t<use href='#t' %s/>\n",
-					svgTransform(scratchString,  numDecimalPlaces,
+					svgTransform(numDecimalPlaces,
 						rhP->north.x / tlngP->edgeLength,
 						rhP->north.y / tlngP->edgeLength,
 						rhP->angleDegrees,
@@ -453,7 +450,7 @@ void tiling_export_PaintRhombiSVG(
 								}  // if( ! isWhite )
 							}  // if( ! anyThisPathStatId )
 
-							svgTransform(scratchString,  numDecimalPlaces,
+							svgTransform(numDecimalPlaces,
 								rhThisP->north.x / tlngP->edgeLength,
 								rhThisP->north.y / tlngP->edgeLength,
 								rhThisP->angleDegrees,
@@ -477,7 +474,7 @@ void tiling_export_PaintRhombiSVG(
 						if( tlngP->rhombi[rhId_This].withinPathNum == 0 )
 							break;  // have worked down; this open path done.
 
-						rhId_Next = NextInPath_RhId(tlngP->rhombi, rhThisP, pathP->pathLength, false);
+						rhId_Next = nextInPath_RhId(tlngP->rhombi, rhThisP, pathP->pathLength, false);
 						if( rhId_Next < 0 )
 							break;  // Should never happen, as should be caught by previous test about This...withinPathNum == 0.
 
@@ -514,10 +511,10 @@ void tiling_export_PaintRhombiSVG(
 				"\t<use href='#c%li%s'%s/> <!-- %li -->\n",
 				pathP->pathLength,
 				(5 == pathP->pathLength && pathP->pathClosed) ? (pathP->pointy ? "p" : "r") : "",
-				svgTransform(scratchString,  numDecimalPlaces,
+				svgTransform(numDecimalPlaces,
 					pathP->centre.x / tlngP->edgeLength,
 					pathP->centre.y / tlngP->edgeLength,
-					pathP->orientationDegrees  -  tlngP->path[ tlngP->pathStat[ pathP->pathStatId ].examplePathId ].orientationDegrees,
+					pathP->orientationDegrees  -  tlngP->path[ tlngP->pathStat[ pathP->pathStatId ].pathId_First ].orientationDegrees,
 					72
 				),  // svgTransform()
 				pathId
@@ -526,11 +523,11 @@ void tiling_export_PaintRhombiSVG(
 		}  // if( ... pathP->pathId_ShortestOuter < 0 )
 	}  // for( pathId ... )
 
-	sprintf(scratchString, "%0.9lf", tlngP->radiusShortOpen / tlngP->edgeLength);
+	snprintf(scratchString, scratchStringLength, "%0.9lf", tlngP->radiusShortOpen / tlngP->edgeLength);
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,
 		"\n<!-- To show circle within which paths the few open paths are long, decomment next four lines. -->\n"
-		"<!-- <g opacity='50%%' fill='none'>\n"
+		"<!-- <g opacity='0.5' fill='none'>\n"
 			"\t<circle stroke='#000' stroke-width='0.9' r='%s'/>\n"
 			"\t<circle stroke='#FFF' stroke-width='0.3' r='%s'/>\n"
 		"</g> -->\n\n",

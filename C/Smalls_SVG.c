@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, September 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // smalls_SVG.c, in PenroseC
 
@@ -6,7 +6,13 @@
 
 #define almostZero 5E-10  // consistent with %.9lf
 
-char * svgTransform(char * const str,  int const numDecimalPlaces,  double const x,  double const y,  double const angDeg,  short int const angMod )
+char * svgTransform(
+	int const numDecimalPlaces,
+	double const x,
+	double const y,
+	double const angDeg,
+	short int const angMod
+)
 {
 	double angDegNew = angDeg;
 	int8_t i;
@@ -31,28 +37,28 @@ char * svgTransform(char * const str,  int const numDecimalPlaces,  double const
 		if( fabs(angDegNew) <= almostZero )
 		{
 			if( fabs(x) <= almostZero )
-				str[0] = 0;
+				scratchString[0] = 0;
 			else
-				sprintf(str, " transform='translate(%.*lf)'",  numDecimalPlaces, x);
+				snprintf(scratchString, scratchStringLength, " transform='translate(%.*lf)'",  numDecimalPlaces, x);
 		}  // angDegNew == 0
 		else
 		{
 			if( fabs(x) <= almostZero )
-				sprintf(str, " transform='rotate(%.*lf)'",  numDecimalPlaces, angDegNew);
+				snprintf(scratchString, scratchStringLength, " transform='rotate(%.*lf)'",  numDecimalPlaces, angDegNew);
 			else
-				sprintf(str, " transform='translate(%.*lf) rotate(%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, angDegNew);
+				snprintf(scratchString, scratchStringLength, " transform='translate(%.*lf) rotate(%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, angDegNew);
 		}  // angDegNew != 0
 	}  // y == 0
 	else
 	{
 		if( fabs(angDegNew) <= almostZero )
-			sprintf(str, " transform='translate(%.*lf,%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, y);
+			snprintf(scratchString, scratchStringLength, " transform='translate(%.*lf,%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, y);
 		else
-			sprintf(str, " transform='translate(%.*lf,%.*lf) rotate(%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, y,  numDecimalPlaces, angDegNew);
+			snprintf(scratchString, scratchStringLength, " transform='translate(%.*lf,%.*lf) rotate(%.*lf)'",  numDecimalPlaces, x,  numDecimalPlaces, y,  numDecimalPlaces, angDegNew);
 	}  // y != 0
 
 	stringClean(scratchString);
-	return str;
+	return scratchString;
 }  // svgTransform()
 
 
@@ -74,8 +80,8 @@ void exportColourSVG(
 
 	if( ! isFat )
 	{
-		sprintf(strB, "#CCC");
-		sprintf(strA, "fill='%s' opacity='1'>  <!-- Thins: light grey -->", strB);
+		snprintf(strB, colourStr_lengthMax, "#CCC");
+		snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Thins: light grey -->", strB);
 		return ;
 	}
 
@@ -83,79 +89,79 @@ void exportColourSVG(
 	{
 		if( pathLength == 5  &&  pointy )
 		{
-			sprintf(strB, "#9F9");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed PathLength=5 pointy: light green -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#9F9");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed PathLength=5 pointy: light green -->", strB);
 			return ;
 		}  // 5 pointy
 
 		if( pathLength == 5 ) // so round
 		{
 			*isWhiteP = true;
-			sprintf(strB, "#FFF");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed PathLength=5 round: white -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#FFF");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed PathLength=5 round: white -->", strB);
 			return ;
 		}  // 5 round
 
 		if( pathLength == 15 )
 		{
-			sprintf(strB, "#004C00");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=15: very dark green -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#004C00");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=15: very dark green -->", strB);
 			return ;
 		}  // 15 closed
 
 		if( pathLength == 25 )
 		{
-			sprintf(strB, "#009");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=25: dark blue -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#009");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=25: dark blue -->", strB);
 			return ;
 		}  // 25 closed
 
 		if( pathLength == 55 )
 		{
-			sprintf(strB, "#00F");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=55: blue -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#00F");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=55: blue -->", strB);
 			return ;
 		}  // 55 closed
 
 		if( pathLength == 105 )
 		{
-			sprintf(strB, "#F6F");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=105: pink -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#F6F");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=105: pink -->", strB);
 			return ;
 		}  // 105 closed
 
 		if( pathLength == 215 )
 		{
-			sprintf(strB, "#600000");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=215: maroon -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#600000");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=215: maroon -->", strB);
 			return ;
 		}  // 215 closed
 
 		if( pathLength == 425 )
 		{
-			sprintf(strB, "#090");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=425: dark green -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#090");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=425: dark green -->", strB);
 			return ;
 		}  // 425 closed
 
 		if( pathLength == 855 )
 		{
-			sprintf(strB, "#09F");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=855: light blue -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#09F");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=855: light blue -->", strB);
 			return ;
 		}  // 855 closed
 
 		if( pathLength == 1705 )
 		{
-			sprintf(strB, "#F60");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=1705: orange -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#F60");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength=1705: orange -->", strB);
 			return ;
 		}  // 1705 closed
 
 		if( pathLength >= 3415 )
 		{
-			sprintf(strB, "#191919");
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength>=3415: very dark grey -->", strB);
+			snprintf(strB, colourStr_lengthMax, "#191919");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, closed, PathLength>=3415: very dark grey -->", strB);
 			return ;
 		}  // >=3415 closed
 	}  // Closed
@@ -163,21 +169,21 @@ void exportColourSVG(
 	{
 		if( pathLength >= 84 )
 		{
-			sprintf(strB, "#%2X0000", 128  +  ( 73 * ((int)floor(log2(pathLength) + 0.5)) ) % 128 );  // The +0.5 distinguishes the likes of 128 and 253.
-			sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, open, PathLength=%li: shades of red -->", strB, pathLength);
+			snprintf(strB, colourStr_lengthMax, "#%2X0000", 128  +  ( 73 * ((int)floor(log2(pathLength) + 0.5)) ) % 128 );  // The +0.5 distinguishes the likes of 128 and 253.
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, open, PathLength=%li: shades of red -->", strB, pathLength);
 			return ;
 		}  // Open and long
 
 		if( pathLength == 3  ||  pathLength == 4 )
 		{
-			sprintf(strB, "#333");
-			sprintf(strA, "fill='%s' opacity='1' stroke='#000'>  <!-- Fats, open, PathLength=%li: dark grey, to give whole tiling appearance of a serrated edge -->", strB, pathLength);
+			snprintf(strB, colourStr_lengthMax, "#333");
+			snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1' stroke='#000'>  <!-- Fats, open, PathLength=%li: dark grey, to give whole tiling appearance of a serrated edge -->", strB, pathLength);
 			return ;
 		}  // Open, 3 or 4, to give whole tiling appearance of a serrated edge.
 
 		*isWhiteP = true;
-		sprintf(strB, "#FFF");
-		sprintf(strA, "fill='%s' opacity='1'>  <!-- Fats, open PathLength=%li: white -->", strB, pathLength);
+		snprintf(strB, colourStr_lengthMax, "#FFF");
+		snprintf(strA, gStr_lengthMax, "fill='%s' opacity='1'>  <!-- Fats, open PathLength=%li: white -->", strB, pathLength);
 		return ;  // Open, neither long nor 3 nor 4, boringly white.
 
 	} // Open

@@ -1,21 +1,37 @@
+<a name="top"></a>
 # Penrose Tilings: Physical tiling #
 
 ## Contents ##
 
-Documentation pages:&nbsp; 
-&bull;&nbsp;[Introduction](introduction.md);&nbsp; 
-&bull;&nbsp;[Paths](paths.md);&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md);&nbsp; 
-&bull;&nbsp;**Physical&nbsp;tiling**.
+<a name="doc-links"></a>
+*Documentation links*:&nbsp; 
+&#11047;&nbsp;[Introduction](introduction.md);&nbsp; 
+&#11047;&nbsp;[Paths](paths.md);&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
+&#11047;&nbsp;[PostScript](postscript_distillable.md);&nbsp; 
+&#11047;&nbsp;**Physical&nbsp;tiling**.
+
+<a name="internal-links"></a>
+*Internal links*: 
+&#11048;&nbsp;[Top](#top);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;links](#doc-links);&nbsp; 
+&#11048;&nbsp;[Internal&nbsp;links](#internal-links);&nbsp; 
+&#11048;&nbsp;[My&nbsp;kitchen](#kitchen);&nbsp; 
+&#11048;&nbsp;[Advice](#advice)&nbsp; 
+(&#11051;&nbsp;[Map&nbsp;making](#map-making),&nbsp; 
+&#11051;&nbsp;[Tile&nbsp;counting](#tile-counting),&nbsp; 
+&#11051;&nbsp;[Tile&nbsp;laying](#tile-laying),&nbsp; 
+&#11051;&nbsp;[Possible&nbsp;error](#possible-error),&nbsp; 
+&#11051;&nbsp;[Laying many tiles](#many-tiles)); 
+&#11048;&nbsp;[End](#end).
 
 For most users of this repo, its purpose is to finish with a physical tiling. 
 
 
+<a name="kitchen"></a>
 ## My kitchen ##
 
 My kitchen&rsquo;s thins, as in [this picture](../images/20230923_kitchen_tiles.png), are mid&#8209;dark&#8209;grey; but all its fats are near&#8209;white. 
@@ -32,9 +48,11 @@ And I want to see a Penrose tiling with coloured paths: please send pictures of 
 Even better, invite me to visit.
 
 
+<a name="advice"></a>
 ## Advice ##
 
-### Digital ###
+<a name="map-making"></a>
+### Map making ###
 
 If your room size is, in tiles, not much larger than mine, then duplicate one of the files which has a map of my kitchen ([instructions](postscript_distillable.md#kitchen), [SVG&nbsp;image](../images/Penrose_Rh_08_kitchen_zoom.svg), [PostScript&nbsp;code](../postscript_pdf/Kitchen_Rh_09.ps)). 
 (If your room is much larger, then pick an equivalent output from a larger `tilingId`, and transfer over the relevant pieces.) 
@@ -49,7 +67,8 @@ Cool off for a day; review; tinker; re&#8209;review; re&#8209;tinker; repeat; re
 Perhaps send a near-final plan to [me](https://jdawiseman.com/author.html): I might comment (though, busyness etc dependent, I might not).
 
 
-### Counting ###
+<a name="tile-counting"></a>
+### Tile counting ###
 
 How many tiles are needed?
 
@@ -67,7 +86,8 @@ It might help that the [distillable PostScript](postscript_distillable.md#postsc
 
 When ready, order tiles from the manufacturer, which might be [Concrete&#8239;Etc](https://www.concreteetc.co.uk/).
 
-### Laying tiles ###
+<a name="tile-laying"></a>
+### Tile laying ###
 
 The tiler(s) will need a few printed copies of the map, and a felt&#8209;tip pen with which to dot on the map each tile as it is laid. 
 Start in a corner; grow from there. 
@@ -86,10 +106,14 @@ I did; it was necessary; without the active supervision it would have gone very 
 You have been warned; heed this warning.
 
 
+<a name="possible-error"></a>
+
 <img align="right" width="91.39388" height="96" src="../images/round5.svg">
 
+### Possible error ###
+
 One particular type of error can be tricky to find. 
-Observe the round&#8209;5 path and touching thins, which together form a regular decagon. 
+Observe the round&#8209;5 path and touching thins, which together form a regular [decagon](https://en.wikipedia.org/wiki/Decagon). 
 Therefore they could be rotated &plusmn;36&deg;, and would still exactly fit in the same hole. 
 But it would be wrong. 
 In a correct Penrose tiling, never do two parallel fats touch. 
@@ -120,6 +144,7 @@ However, two parallel thins can touch at their 36&deg; vertices ([acknowledgment
 Two such 36&deg;&#8209;vertex&#8209;touching thins compel the placement of forty&#8209;eight nearby tiles, as shown in the diagram on the right, in which north corners are identified by small circles.
 
 
+<a name="many-tiles"></a>
 ### Laying many tiles ###
 
 If your Penrose tiling is to be huge (hurray!), then consider having a machine lay the tiles. 
@@ -132,3 +157,5 @@ But never attempted by me &mdash; if tiled by humans then this is on you; if til
 
 Good luck. 
 Please send images of progress, and of the final result.
+
+<a name="end"></a>

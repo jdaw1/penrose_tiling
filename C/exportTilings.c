@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // exportTilings.c, in PenroseC
 
@@ -32,18 +32,7 @@ void tilings_export(
 	for( i = 0  ;  i < scratchStringLength  ;  i++ )
 		scratchString[i] = 0 ;
 
-	if( PS_data == exportFormat )
-	{
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp, "%%!PS\n\n/Tilings [\n\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp,"<<\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp,"\t%% Concatenate from http://github.com/jdaw1/placemat/blob/main/PostScript/placemat.ps, simplified\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp,"\t/Concatenate {2 copy length exch length dup 3 1 roll add string dup dup 5 3 roll exch putinterval 3 -1 roll 0 exch putinterval} bind\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp,"\t/usertimeStart usertime\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp,">> begin\n\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp, "(At usertime=) usertimeStart 12 string cvs Concatenate (, starting interpretation of Tilings) Concatenate = flush\n\n\n\n");
-		(*numLinesThisFileP) += 14;
-	}
-	else if( JSON == exportFormat )
+	if( JSON == exportFormat )
 	{
 		(*numCharsThisFileP) += fIndent(fp, indentDepth);  (*numCharsThisFileP) += fprintf(fp, "[\n\n\n");
 		(*numLinesThisFileP) += 3;
@@ -73,19 +62,7 @@ void tilings_export(
 	}  // tilingId
 
 
-	if( PS_data == exportFormat )
-	{
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);
-		(*numCharsThisFileP) += fprintf(fp,
-			"\n\n(After ) usertime usertimeStart sub 1000 div 12 string cvs Concatenate "
-			"( seconds execution, finishing interpretation of Tilings) Concatenate = flush\n"
-		);  // fprintf()
-		(*numCharsThisFileP) += fprintf(fp, "end  %% /Concatenate, /usertimeStart\n\n\n");
-		(*numCharsThisFileP) += fIndent(fp, indentDepth);
-		(*numCharsThisFileP) += fprintf(fp, "] def  %% /Tilings\n\n");
-		(*numLinesThisFileP) += 8;
-	}
-	else if( JSON == exportFormat )
+	if( JSON == exportFormat )
 	{
 		(*numCharsThisFileP) += fIndent(fp, indentDepth);
 		(*numCharsThisFileP) += fprintf(fp, "]\n");
@@ -93,4 +70,4 @@ void tilings_export(
 	}
 
 	fflush(fp);
-}  // Tilings_Export
+}  // tilings_export()

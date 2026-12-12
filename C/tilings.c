@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // tilings.c, in PenroseC
 
@@ -11,7 +11,7 @@ void tiling_descendant(
 	Tiling const * const tlngAncestorP
 )
 {
-	int rhId_Ancestor;
+	RhombId rhId_Ancestor, numAtPrevDeduplication = 0;
 	clock_t timeBeginThisTiling, timeBeginPart;
 	RhombId numDeduplications = 0;
 
@@ -35,13 +35,8 @@ void tiling_descendant(
 	tlngDescendantP->numPathsOpen = 0;
 	tlngDescendantP->pathStats_NumMax = 0;
 	tlngDescendantP->pathStat = NULL;
-	tlngDescendantP->wantedPostScriptRhombNum = NULL;
-	tlngDescendantP->wantedPostScriptPathNum = NULL;
 	tlngDescendantP->numPathStats = 0;  // This needed when paths_sort() with pathStat not yet assigned.
 	tlngDescendantP->axisAligned = tlngAncestorP->axisAligned;
-	tlngDescendantP->wantedPostScriptHalfWidth    = 0;
-	tlngDescendantP->wantedPostScriptNumRhombi = 0;
-	tlngDescendantP->wantedPostScriptNumPaths  = 0;
 	tlngDescendantP->populated = false;
 	tlngDescendantP->radiusMax = -1;
 	tlngDescendantP->radiusShortOpen = -1;
@@ -92,14 +87,16 @@ void tiling_descendant(
 		// Typically not have mallod'd space for all with-duplicates descendants. Hence need to purge duplicates when space tight.
 		if( tlngDescendantP->numFats + tlngDescendantP->numThins > tlngDescendantP->rhombi_NumMax - 5 )
 		{
-			rhombi_purgeDuplicates(tlngDescendantP);
+			rhombi_purgeDuplicates(tlngDescendantP, numAtPrevDeduplication);
+			numAtPrevDeduplication = tlngDescendantP->numFats + tlngDescendantP->numThins;
 			numDeduplications ++;
 		}  // if( 'purge needed' )
 
 		rhombus_append_descendants( tlngDescendantP,  tlngAncestorP->rhombi + rhId_Ancestor );
 	}  // for( rhId_Ancestor ... )
 
-	rhombi_purgeDuplicates(tlngDescendantP);
+	rhombi_purgeDuplicates(tlngDescendantP, numAtPrevDeduplication);
+	numAtPrevDeduplication = tlngDescendantP->numFats + tlngDescendantP->numThins;
 	numDeduplications++;
 
 	printf("tiling_descendant(): tilingId=%" PRIi8 ", %.3lfs for %li calls of rhombus_append_descendants(), and %li call%s of rhombi_purgeDuplicates(), resulting in #Fats+#Thins=%li\n",
@@ -126,8 +123,6 @@ void tiling_descendant(
 			((double)clock() - timeBeginPart) / CLOCKS_PER_SEC
 		);  fflush(stdout);
 	}
-	else
-		neighbours_populate(tlngDescendantP);
 
 	timeBeginPart = clock();
 	paths_populate(tlngDescendantP);
@@ -155,8 +150,12 @@ void tiling_descendant(
 		(double)tlngDescendantP->numPathStats / (double)tlngAncestorP->numPathStats
 	);  fflush(stdout);
 
-	rhombi_sort(tlngDescendantP,  &rhombiGt_ByPath,  true);
+	if( 0 == tlngDescendantP->numFats + tlngDescendantP->numThins )
+		return;
+
+	rhombi_sort(tlngDescendantP,  0,  &rhombiGt_ByPath,  true);
 	bounding_box_tiling(tlngDescendantP);
+	suggestedZoom_populate(tlngDescendantP);
 	radii_populate(tlngDescendantP);
 	thins_0T4F_1T3F_count(tlngDescendantP);
 
@@ -176,23 +175,6 @@ void tiling_descendant(
 		tlngDescendantP->tilingId,
 		((double)clock() - timeBeginPart) / CLOCKS_PER_SEC,
 		tlngDescendantP->boundingPathNumVertices
-	);  fflush(stdout);
-
-	tlngDescendantP->wantedPostScriptCentre = wantedPostScriptCentre(tlngDescendantP);
-	tlngDescendantP->wantedPostScriptAspect = max_2(wantedPostScriptAspect(tlngDescendantP), 0.0001);  // Strictly positive, even if wantedPostScriptAspect(0) is hostile
-	wanted_populate(tlngDescendantP);
-	printf(
-		"tiling_descendant(): tilingId=%" PRIi8 ", %.3lfs for wanted_populate(), "
-		"with wantedPostScriptCentreX=%.15G, CentreY=%.15G, Aspect=%.15G "
-		"==> HalfWidth=%.15G, NumRh=%li, NumPaths=%li\n",
-		tlngDescendantP->tilingId,
-		((double)clock() - timeBeginPart) / CLOCKS_PER_SEC,
-		tlngDescendantP->wantedPostScriptCentre.x,
-		tlngDescendantP->wantedPostScriptCentre.y,
-		tlngDescendantP->wantedPostScriptAspect,
-		tlngDescendantP->wantedPostScriptHalfWidth,
-		tlngDescendantP->wantedPostScriptNumRhombi,
-		tlngDescendantP->wantedPostScriptNumPaths
 	);  fflush(stdout);
 
 	tlngDescendantP->populated = true;
@@ -269,15 +251,9 @@ void tiling_initial(Tiling * const tlngP)
 	tlngP->numPathsClosed = 0;
 	tlngP->numPathsOpen   = 0;
 	tlngP->pathStat = NULL;
-	tlngP->wantedPostScriptRhombNum = NULL;
-	tlngP->wantedPostScriptPathNum = NULL;
 	tlngP->numPathStats = 0;  // This needed when paths_sort() with pathStat not yet assigned.
 	tlngP->boundingPathNumVertices  = -1 ;
 	tlngP->populated = false;
-
-	tlngP->wantedPostScriptHalfWidth = 0;
-	tlngP->wantedPostScriptNumRhombi = 0;
-	tlngP->wantedPostScriptNumPaths  = 0;
 
 	tlngP->rhombi_NumMax = 24;
 	tlngP->path_NumMax = 8;
@@ -331,14 +307,14 @@ void tiling_initial(Tiling * const tlngP)
 		if( rhId_new < 0 ) {fprintf(stderr, "!!! Error in tiling_initial(): rhombus_append() failed, round5, 0. !!!\n");  exit(EXIT_FAILURE);}
 
 		yN = -0.5 * tlngP->edgeLength;
-		xN = 1.5388417685876267012851452880184549120033510717688962135195781251874316442475454592272968608335527 * tlngP->edgeLength;  // 2 Cos[36 Degree] * Cos[18 Degree]
+		xN = HalfRoot5Plus2Sqrt5 * tlngP->edgeLength;
 		rhId_new = rhombus_append(tlngP,  true ,  0,  xN, yN, xS, yS);  // false ==> not filled hole
 		if( rhId_new < 0 ) {fprintf(stderr, "!!! Error in tiling_initial(): rhombus_append() failed, round5, 1. !!!\n");  exit(EXIT_FAILURE);}
 		rhId_new = rhombus_append(tlngP,  true ,  0, -xN, yN, xS, yS);  // 0 ==> not filled hole
 		if( rhId_new < 0 ) {fprintf(stderr, "!!! Error in tiling_initial(): rhombus_append() failed, round5, 2. !!!\n");  exit(EXIT_FAILURE);}
 
 		xN = Cos18 * tlngP->edgeLength;
-		yN = 1.30901699437494742410229341718281905886015458990288143106772431135263023140945122485360360209470 * tlngP->edgeLength;  // 2 Cos[36 Degree] * Cos[36 Degree]
+		yN = Quarter3PlusSqrt5 * tlngP->edgeLength;
 		rhId_new = rhombus_append(tlngP,  true ,  0,  xN, yN, xS, yS);  // 0 ==> not filled hole
 		if( rhId_new < 0 ) {fprintf(stderr, "!!! Error in tiling_initial(): rhombus_append() failed, round5, 3. !!!\n");  exit(EXIT_FAILURE);}
 		rhId_new = rhombus_append(tlngP,  true ,  0, -xN, yN, xS, yS);  // 0 ==> not filled hole
@@ -355,10 +331,10 @@ void tiling_initial(Tiling * const tlngP)
 	if( ! tiling_simple_tests(tlngP) )
 		exit(EXIT_FAILURE);
 
-	tlngP->anyPathsVeryClosed = false;
+	double const angMultiple = tlngP->rhombi[0].angleDegrees / 18;
+	tlngP->axisAligned = ( fabs(round(angMultiple) - angMultiple) < MachinePrecision_AngleDegrees );  // Close to a multiple of 18 degrees
 
-	rhombi_sort(tlngP,  &rhombiGt_ByY,  false);
-	rhombi_purgeDuplicates(tlngP);
+	rhombi_purgeDuplicates(tlngP, 0);
 	neighbours_populate(tlngP);
 
 	if( holesFillQ(tlngP) )
@@ -367,8 +343,9 @@ void tiling_initial(Tiling * const tlngP)
 	paths_populate(tlngP);
 	insideness_populate(tlngP);
 	pathStats_populate(tlngP);
-	rhombi_sort(tlngP,  &rhombiGt_ByPath,  true);
+	rhombi_sort(tlngP,  0,  &rhombiGt_ByPath,  true);
 	bounding_box_tiling(tlngP);
+	suggestedZoom_populate(tlngP);
 
 	radii_populate(tlngP);
 	thins_0T4F_1T3F_count(tlngP);
@@ -390,14 +367,6 @@ void tiling_initial(Tiling * const tlngP)
 		exit(EXIT_FAILURE);
 	}
 		
-
-	double const angMultiple = tlngP->rhombi[0].angleDegrees / 18;
-	tlngP->axisAligned = ( fabs(round(angMultiple) - angMultiple) < 0.000005 );  // A multiple of 18 degrees, to within 0.0935 dots across A3 at 3600dpi.
-
-	tlngP->wantedPostScriptCentre = wantedPostScriptCentre(tlngP);
-	tlngP->wantedPostScriptAspect = max_2(wantedPostScriptAspect(tlngP), 0.001);  // Strictly posiitve, even if wantedPostScriptAspect(0 is hostile
-	wanted_populate(tlngP);
-
 	tlngP->populated = true;
 
 	verifyHypothesisedProperties(tlngP);

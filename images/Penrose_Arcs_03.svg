@@ -105,7 +105,7 @@ Z'/> <!-- Outside of tiling of rhombi. -->
 	.cBig   {fill: #FFF;}
 </style>
 
-<!-- pathId=0, length=25, LongestInner=3, centreX=0, centreY=-0 -->
+<!-- pathId=0, length=25, LongestInner=3, centreX=0, centreY=0 -->
 <path class='c25_e sf' d='M 3.665468789 6.663118961
 	A 1 1 0 0 1 3.665468789 5.045084972
 	1 1 0 0 1 5.204310558 5.545084972
@@ -347,7 +347,7 @@ Z'/> <!-- c5p_e, pathId=1 -->
 	1 1 0 0 1 8.645265359 -8.663118961
 Z'/> <!-- c5p_e, pathId=2 -->
 
-<!-- pathId=3, length=5p, ShortestOuter=0, centreX=0, centreY=-0 -->
+<!-- pathId=3, length=5p, ShortestOuter=0, centreX=0, centreY=0 -->
 <path class='c5p_o sf' d='M 0.951056516 2.309016994
 	A 1 1 0 0 0 0 1
 	1 1 0 0 0 -0.951056516 2.309016994

@@ -1,19 +1,39 @@
+<a name="top"></a>
 # Penrose Tilings: SVG output #
 
 ## Contents ##
 
-Documentation pages:&nbsp; 
-&bull;&nbsp;[Introduction](introduction.md);&nbsp; 
-&bull;&nbsp;[Paths](paths.md);&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;**SVG&nbsp;output**;&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md);&nbsp; 
-&bull;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+<a name="doc-links"></a>
+*Documentation links*:&nbsp; 
+&#11047;&nbsp;[Introduction](introduction.md);&nbsp; 
+&#11047;&nbsp;[Paths](paths.md);&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;**SVG&nbsp;output**;&nbsp; 
+&#11047;&nbsp;[PostScript](postscript_distillable.md);&nbsp; 
+&#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
 
+<a name="internal-links"></a>
+*Internal links*: 
+&#11048;&nbsp;[Top](#top);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;pages](#doc-links);&nbsp; 
+&#11048;&nbsp;[Internal&nbsp;links](#internal-links);&nbsp; 
+&#11048;&nbsp;[Some output](#some-output);&nbsp; 
+&#11048;&nbsp;[Arcs](#arcs)&nbsp; 
+(images of 
+&#11051;&nbsp;[explanation](#image-explanation),&nbsp; 
+&#11051;&nbsp;[arcs](#image-arcs),&nbsp; 
+&#11051;&nbsp;[rhombi](#image-rhombi),&nbsp; 
+&#11051;&nbsp;[arcs&nbsp;rhombi&nbsp;overlapped](#image-overlapped));&nbsp; 
+&#11048;&nbsp;[C&nbsp;code](#c-code);&nbsp; 
+&#11048;&nbsp;[SVG&nbsp;code](#svg-code);&nbsp; 
+&#11048;&nbsp;[Kitchen](#kitchen)&nbsp; 
+(&#11051;&nbsp;[zoomed&nbsp;out](#kitchen-zoomed-out),&nbsp; 
+&#11051;&nbsp;[zoomed&nbsp;in](#kitchen-zoomed-in));&nbsp; 
+&#11048;&nbsp;[End](#end).
 
+<a name="some-output"></a>
 ## Some output ##
 
 <table>
@@ -50,15 +70,16 @@ Documentation pages:&nbsp;
 
 Also [kitchen unzoomed](../images/Penrose_Rh_08_kitchen.svg); [kitchen zoomed](../images/Penrose_Rh_08_kitchen_zoom.svg).
 
+<a name="arcs"></a>
 ## Arcs ##
-
 
 Start with a &lsquo;standard&rsquo; Penrose tiling, of rhombi, 72&deg; and 36&deg;. 
 Inside each rhombus, centred on the east and west corners (108&deg; and 36&deg;), draw an arc. 
 
+<a name="image-explanation"></a>
 <div align="center">
 
-![Both_02](../images/Penrose_02.svg)
+![Both_02](../images/Penrose_both_02.svg)
 
 </div>
 
@@ -66,6 +87,7 @@ This has been done in the preceding diagram, for clarity the arcs in the fats be
 And, if done at scale, with rhombi being hidden, this makes elegant swirly patterns.
 Behold the next image.
 
+<a name="image-arcs"></a>
 <div align="center">
 
 ![Arcs_10](../images/Penrose_09_arcs_clipped.svg)
@@ -85,6 +107,7 @@ But in these arc paths the colouration is a fill&#8209;like painting&nbsp;&Doubl
 
 Compare to the same pattern in rhombi space. 
 
+<a name="image-rhombi"></a>
 <div align="center">
 
 ![Rh_09 colour](../images/Penrose_Rh_09_clipped_colour.svg)
@@ -93,7 +116,7 @@ Compare to the same pattern in rhombi space.
 
 Overlapped for easier comparison:
 
-
+<a name="image-overlapped"></a>
 <div align="center">
 
 ![Both_09](../images/Penrose_09_clipped.svg)
@@ -108,13 +131,14 @@ Perhaps open in separate tabs, to control&#8209;page&#8209;up|down between them,
 [arcs](../images/Penrose_09_arcs_clipped.svg).
 
 
+<a name="c-code"></a>
 ## C Code ##
 
 The code for SVG output has some controls in <kbd>controls.c</kbd>. 
 
 For both rhombi and arcs, `svg_toPaint_xMin()`, `svg_toPaint_xMax()`, `svg_toPaint_yMin()`, `svg_toPaint_yMax()` return the wanted bounding box, elements wholly outside not being output. By default these are &pm;999999, but for the above images pictures and others in the documentation, were `-21.0`, `+42.0`, `+59.4`, `+95.9` respectively.
 
-
+<a name="svg-code"></a>
 ## SVG code ##
 
 Arcs painted for the longest paths first, then shorter. 
@@ -154,19 +178,21 @@ Near the end of the rhombi SVGs is, commented out, code showing the circle: if w
 ```
 
 The width and height are measured in screen pixels. 
-The `viewBox`, *left* *bottom* *width* *height*, is measured in the units in which rhombi etc are specified. 
+The `viewBox`, *left* *bottom* *width* *height*, is measured in the units in which rhombi etc are specified, so unit edge length. 
 Because `preserveAspectRatio` is neither `'none'` nor `'slice'`, the two aspect ratios don&rsquo;t need to be the same. 
 Nonetheless, they have been set equal (to within &plusmn;3&#8239;&times;&#8239;10&#8315;&#8312;): 960&nbsp;&divide;&nbsp;913.0172&nbsp;&nbsp;&asymp;&nbsp; 1.0514588&nbsp;&nbsp;&asymp;&nbsp; 989.164927822&nbsp;&divide;&nbsp;940.754809264. 
 
 If zooming in, it might be better to do so using the C (by changing `svg_toPaint_xMin()` etc), as that would prevent the file having artefacts not shown: smaller file size is faster download is SEO happiness.
 
 
+<a name="kitchen"></a>
 ## Kitchen ##
 
 Finally, the next two SVGs show the plan for [my kitchen](../images/20230923_kitchen_tiles.png). 
 
 The first SVG includes, near the end of the file, the kitchen specification, room units being millimeters. 
 
+<a name="kitchen-zoomed-out"></a>
 <div align="center">
 
 ![Kitchen](../images/Penrose_Rh_08_kitchen.svg)
@@ -175,6 +201,7 @@ The first SVG includes, near the end of the file, the kitchen specification, roo
 
 The next file is the same as the previous, except the first line, which has been altered to zoom.
 
+<a name="kitchen-zoomed-in"></a>
 <div align="center">
 
 ![Kitchen](../images/Penrose_Rh_08_kitchen_zoom.svg)
@@ -187,3 +214,5 @@ Indeed, for those tiling a non&#8209;huge space, these SVGs or their [PostScript
 If making a map, both for homeowner to decide on and judge a tiling, and for the tiler to follow, I think [the PostScript](postscript_distillable.md#kitchen) is superior. 
 But if making something for a website, then SVGs better. 
 Horses for courses.
+
+<a name="end"></a>

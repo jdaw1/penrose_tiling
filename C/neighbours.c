@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // neighbours.c, in PenroseC
 
@@ -169,7 +169,7 @@ void neighbours_populate(Tiling * const tlngP)
 		tlngP->rhombi[rhId1].neighbours[3].rhId = -1;
 	}
 
-	rhombi_sort(tlngP,  &rhombiGt_ByY,  false);
+	rhombi_sort(tlngP,  0,  &rhombiGt_ByY,  false);
 
 	for( rhId1 = 1  ;  rhId1 < tlngP->numFats + tlngP->numThins  ;  rhId1++ )
 	{
@@ -193,24 +193,28 @@ void neighbours_populate(Tiling * const tlngP)
 				{
 					extern char scratchString[];
 					FILE * fp;
-					unsigned long int numLinesThisFileP;
-					unsigned long long int numCharsThisFileP;
+					unsigned long      int numLinesThisFile = 0;
+					unsigned long long int numCharsThisFile = 0;
 
 					fprintf(stderr,
 						"\n\nneighbours_populate(): error, need to connect two rhombi, but >=1 already has >=4 neighbours: tilingId=%" PRIi8 ";\n"
-						"\trhId1=%li, numNeighbours=%hi = [%li,%li,%li,%li], centre = (%.9lf, %.9lf);\n"
-						"\trhId2=%li, numNeighbours=%hi = [%li,%li,%li,%li], centre = (%.9lf, %.9lf).\n"
+						"\trhId1=%li, numNeighbours=%" PRIi8 " = [%li,%li,%li,%li], centre = (%.9lf, %.9lf);\n"
+						"\trhId2=%li, numNeighbours=%" PRIi8 " = [%li,%li,%li,%li], centre = (%.9lf, %.9lf).\n"
 						"Too many neighbours likely to be caused by duplicate rhombi. "
 						"This likely because holesFill() has made the same rhombus twice. "
 						"If a type of filling is known to do that, as one is, then, after, it should call rhombi_purgeDuplicates(). "
 						"Believed that this is done sufficiently, but the appearance of this error suggests some optimism of belief. "
 						"Ouch!\n\n",
 						tlngP->tilingId,
-						rhId1,  tlngP->rhombi[rhId1].numNeighbours,  tlngP->rhombi[rhId1].neighbours[0].rhId,  tlngP->rhombi[rhId1].neighbours[1].rhId,  tlngP->rhombi[rhId1].neighbours[2].rhId,  tlngP->rhombi[rhId1].neighbours[3].rhId,  tlngP->rhombi[rhId1].centre.x,  tlngP->rhombi[rhId1].centre.y,
-						rhId2,  tlngP->rhombi[rhId2].numNeighbours,  tlngP->rhombi[rhId2].neighbours[0].rhId,  tlngP->rhombi[rhId2].neighbours[1].rhId,  tlngP->rhombi[rhId2].neighbours[2].rhId,  tlngP->rhombi[rhId2].neighbours[3].rhId,  tlngP->rhombi[rhId2].centre.x,  tlngP->rhombi[rhId2].centre.y
+						rhId1,  tlngP->rhombi[rhId1].numNeighbours,
+						tlngP->rhombi[rhId1].neighbours[0].rhId,  tlngP->rhombi[rhId1].neighbours[1].rhId,  tlngP->rhombi[rhId1].neighbours[2].rhId,  tlngP->rhombi[rhId1].neighbours[3].rhId,
+						tlngP->rhombi[rhId1].centre.x,  tlngP->rhombi[rhId1].centre.y,
+						rhId2,  tlngP->rhombi[rhId2].numNeighbours,
+						tlngP->rhombi[rhId2].neighbours[0].rhId,  tlngP->rhombi[rhId2].neighbours[1].rhId,  tlngP->rhombi[rhId2].neighbours[2].rhId,  tlngP->rhombi[rhId2].neighbours[3].rhId,
+						tlngP->rhombi[rhId2].centre.x,  tlngP->rhombi[rhId2].centre.y
 					);  // fprintf()
 					fflush(stderr);
-					sprintf(scratchString, "%serror_neighbours_populate.tsv", tlngP->filePath);
+					snprintf(scratchString, scratchStringLength, "%serror_neighbours_populate.tsv", tlngP->filePath);
 					fp = file_open(scratchString, "w", "neighbours_populate");
 
 					tiling_export(
@@ -221,13 +225,13 @@ void neighbours_populate(Tiling * const tlngP)
 						0,  // indentDepth,
 						false,  // notLast,
 						tlngP->tilingId,
-						&numLinesThisFileP,
-						&numCharsThisFileP
+						&numLinesThisFile,
+						&numCharsThisFile
 					);  // tiling_export()
 					fflush(fp);
 					fclose(fp);
 					exit(EXIT_FAILURE);
-				}
+				}  // numNeighbours >= 4
 
 				twoRhombi_Neighbourify(tlngP,  rhId1,  rhId2);
 			}  // So close that must be neighbours

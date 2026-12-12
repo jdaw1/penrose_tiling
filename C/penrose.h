@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // penrose.h, in PenroseC
 
@@ -30,6 +30,7 @@ static double const GoldenRatioReciprocal     =  0.61803398874989484820458683436
 static double const HalfRoot5Plus2Sqrt5       =  1.5388417685876267012851452880184549120033510717688962135195781251874316442475454592272968608335527 ;  // Sqrt[2*Sqrt[5] + 5] / 2
 static double const Cos18                     =  0.95105651629515357211643933337938214340569863412575022244730564443015317008519350171879281097081138;  // Sqrt[2*Sqrt[5] + 10] / 4
 static double const Cos36                     =  0.80901699437494742410229341718281905886015458990288143106772431135263023140945122485360360209469557;  // (Sqrt[5] + 1) / 4 = GoldenRatio / 2
+static double const Quarter3PlusSqrt5         =  1.30901699437494742410229341718281905886015458990288143106772431135263023140945122485360360209469557;  // (Sqrt[5] + 3) / 4
 static double const Sin18                     =  0.30901699437494742410229341718281905886015458990288143106772431135263023140945122485360360209469557;  // (Sqrt[5] - 1) / 4 = GoldenRatioReciprocal / 2
 static double const Quarter5MinusSqrt5        =  0.69098300562505257589770658281718094113984541009711856893227568864736976859054877514639639790530443;  // (5 - Sqrt[5]) / 4
 static double const Quarter3MinusSqrt5        =  0.19098300562505257589770658281718094113984541009711856893227568864736976859054877514639639790530443;  // (3 - Sqrt[5]) / 4 = Half3MinusSqrt5 / 2
@@ -38,12 +39,23 @@ static double const Half3MinusSqrt5           =  0.38196601125010515179541316563
 static double const HalfRoot5Minus2Sqrt5      =  0.36327126400268044294773337874030937480804619648260423137503316367287469592284154421028876110807005;  // Sqrt[5 - 2*Sqrt[5]] / 2
 static double const QuarterRoot50Minus22Sqrt5 =  0.22451398828979268622097257589876339378960624116054175969723931708440377823951041329821528875467129;  // Sqrt[50 - 22*Sqrt[5]] / 4
 
+// Machine-precision deemed equivalences.
+static double const MachinePrecision_AngleDegrees = 0.00001;  // Across A3's diagonal at 3600dpi ~= 0.013 dots by ATan(0.00001*Pi()/180) * 3600*Sqrt(420^2 + 297^2)/25.4.
+static double const MachinePrecision_Position_UnitEdge_Tight  = 0.000000001;  // One part in a billion
+static double const MachinePrecision_Position_PropnEdge_Loose = 0.9999;  // One part in ten thousand
+
 static char   const TextURL[]     = "https://github.com/jdaw1/penrose_tiling/";    // No internal double quotes; no unbalanced parentheses;
 static char   const TextAuthor[]  = "Julian D. A. Wiseman of www.jdawiseman.com";  // escaping insufficient to survive output as PostScript etc.
 static char   const TextLicence[] = "GNU General Public License, Version 3, 29 June 2007";
 
-static long int const PostScriptArrayLengthMax = 65535;
+static long int const PostScriptStringLengthMax = 65535;
 
+static size_t const timeString_lengthMax    = 256;
+static size_t const fileName_lengthMax      = 256;
+static size_t const fileExtension_lengthMax =  16;
+static size_t const colourStr_lengthMax     =  64;
+static size_t const gStr_lengthMax          = 256;
+static size_t const seedTypeName_lengthMax  =  32;
 
 // Types
 
@@ -54,9 +66,8 @@ typedef enum {anything,  pathStats,  paths,  rhombi,  boundingPath} ExportWhat;
 typedef enum  // ExportFormat
 {
 	// PostScript, by Adobe, first released 1984, https://en.wikipedia.org/wiki/PostScript , PLRM3 = http://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf
-	PS_data   = 1982,  // Deeply nested arrays and dictionaries, echoing other data formats, for processing by PostScript-as-a-programming-language. But array-size limit is 65535, so typically only subset of rhombi can be output.
-	PS_rhomb  = 1983,  // Directly distillable PostScript, painting rhombi. Some post-C editing and changes possible, but to a much lesser extent than as data. Not as arrays, so not bothered by array-size limit of 65535.
-	PS_arcs   = 1984,  // Directly distillable PostScript, painting arcs. Some post-C editing and changes possible, but to a much lesser extent than as data. Not as arrays, so not bothered by array-size limit of 65535.
+	PS_rhomb  = 1982,  // Directly distillable PostScript, painting rhombi. Some post-C editing and changes possible, but to a much lesser extent than as data. Not as arrays, so not bothered by array-size limit.
+	PS_arcs   = 1983,  // Directly distillable PostScript, painting arcs. Some post-C editing and changes possible, but to a much lesser extent than as data. Not as arrays, so not bothered by array-size limit.
 	SVG_rhomb = 1999,  // Rhombi, browser-viewable Scalable Vector Graphics, so some but only some some post-C editing is feasible. https://en.wikipedia.org/wiki/SVG
 	SVG_arcs  = 2000,  // Arcs, in SVG. https://en.wikipedia.org/wiki/SVG
 	JSON      = 2001,  // JavaScript Object Notation = JSON, April 2001. All the data, for subsequent machine processing. https://en.wikipedia.org/wiki/JSON
@@ -73,9 +84,9 @@ __attribute__ ((__packed__))
 #endif  // MEMORY_FRUGALITY_OUTRANKS_SPEED
 {double x;  double y;} XY;
 
-typedef  long  int  RhombId   ;
-typedef  long  int  PathId    ;
-typedef  short int  PathStatId;
+typedef  signed long  int  RhombId   ;  // Must be able to hold -1, so must be signed.
+typedef  signed long  int  PathId    ;  // Must be able to hold -1, so must be signed.
+typedef  signed short int  PathStatId;
 typedef  int8_t     TilingId  ;
 
 typedef struct  // Neighbour
@@ -126,8 +137,6 @@ __attribute__ ((__packed__))
 
 	bool       closerPathCentreN;
 	bool       closerPathCentreE;
-
-	bool       wantedPostScript;
 } Rhombus;
 
 
@@ -165,11 +174,10 @@ __attribute__ ((__packed__))
 
 	PathStatId  pathStatId;
 
-	int8_t      pathClosedTypeNum;  // -1=open; 1=5r, 2=5p, 3=15, 4=25, 5=55, ...
+	int8_t      pathRank;  // -1=open; 1=5r, 2=5p, 3=15, 4=25, 5=55, ..., and, happily, int8_t is signed.
 	bool        pathClosed;
-	bool        pathVeryClosed;  // All neighbouring tiles have four neightbours. I.e., far from outside of whole tiling.
+	bool        arcLoopGood;  // Path of odd rank, or all neighbouring tiles have four neighbours. I.e., far from outside of whole tiling.
 	bool        pointy;  // If pathClosed && 5==pathLength then: true ==> ten neighbouring thins in a pointy star; false ==> five neighbouring thins lying flat to it.
-	bool        wantedPostScript;  // <==> any of its fats are wanted
 } Path;
 
 
@@ -184,7 +192,8 @@ __attribute__ ((__packed__))
 	double     heightMax;
 	long int   pathLength;
 	PathId     numPaths;
-	PathId     examplePathId ;
+	PathId     pathId_First;
+	PathId     pathId_Last ;
 	RhombId    insideThis_MaxNumFats ;
 	RhombId    insideDeep_MaxNumFats ;
 	RhombId    insideThis_MaxNumThins;
@@ -194,7 +203,7 @@ __attribute__ ((__packed__))
 	RhombId    insideThis_MaxNumThins_Num;
 	RhombId    insideDeep_MaxNumThins_Num;
 	PathStatId pathStatId;
-	int8_t     pathClosedTypeNum;
+	int8_t     pathRank;
 	bool       pathClosed;
 	bool       pointy;  // If pathClosed && 5==pathLength then: true ==> ten neighbouring thins in a pointy star; false ==> five neighbouring thins lying flat to it.
 } PathStats;
@@ -208,11 +217,6 @@ typedef struct  // Tiling, never packed because <=20 of them, yet frequent acces
 	int8_t     numTilings;
 	bool       axisAligned;
 	double     edgeLength;
-	XY         wantedPostScriptCentre;  // As if edge length is 1.
-	double     wantedPostScriptAspect;  // Height over Width
-	double     wantedPostScriptHalfWidth;   // As if edge length is 1; 'wantedPostScriptHalfHeight' = wantedPostScriptHalfWidth * wantedPostScriptAspect
-	long int   wantedPostScriptNumRhombi;
-	long int   wantedPostScriptNumPaths;
 	RhombId    numFats;
 	RhombId    numThins;
 	RhombId    numThins_0T4F;
@@ -235,7 +239,6 @@ typedef struct  // Tiling, never packed because <=20 of them, yet frequent acces
 	PathId     numPathsClosed;
 	PathId     numPathsOpen;
 	Path       * path;
-	bool       anyPathsVeryClosed;
 
 	PathStatId pathStats_NumMax;
 	PathStatId numPathStats;
@@ -245,9 +248,6 @@ typedef struct  // Tiling, never packed because <=20 of them, yet frequent acces
 	struct tm  const * timeData;
 	char       const * timeString;
 
-	RhombId    * wantedPostScriptRhombNum;
-	PathId     * wantedPostScriptPathNum;
-
 	double     SecondsToStartExportFromStartThisTiling;
 	double     SecondsToStartExportFromStartFirstTiling;
 	bool       populated;
@@ -256,6 +256,8 @@ typedef struct  // Tiling, never packed because <=20 of them, yet frequent acces
 
 
 // Functions and sub-routines
+
+int8_t numTilings_Max(void);
 
 FILE * file_open(const char *filename,  const char * mode,  const char * errorString);
 
@@ -300,15 +302,16 @@ void tiling_descendant(
 	Tiling const * const tlngAncestorP
 );  // tiling_descendant()
 
-void   rhombi_sort(
+void rhombi_sort(
 	Tiling * const tlngP,
+	RhombId const numAlreadySorted,
 	int orderedFn(const Rhombus * const, const Rhombus * const),
 	bool const alsoRenumber
 );  // rhombi_sort()
-void     paths_sort(Tiling * const tlngP,  int orderedFn(const Path    * const, const Path    * const) );  // Always renumber
+void paths_sort(Tiling * const tlngP,  int orderedFn(const Path * const,  const Path * const) );  // Always renumber
 void pathStats_sort(Tiling * const tlngP);  // Only one sort function, always renumber
 int rhombiGt_ByY(Rhombus const * const rhP0, Rhombus const * const rhP1);
-void rhombi_purgeDuplicates(Tiling * const tlngP);
+void rhombi_purgeDuplicates(Tiling * const tlngP,  RhombId const numAlreadySorted);
 
 void twoRhombi_Neighbourify(Tiling * const tlngP,  RhombId const rhId_A,  RhombId const rhId_B);
 void oneRhombi_Neighbourify(
@@ -320,6 +323,7 @@ void oneRhombi_Neighbourify(
 );
 void neighbours_populate(Tiling * const tlngP);
 void bounding_box_tiling(Tiling * const tlngP);
+void suggestedZoom_populate(Tiling * const tlngP);
 void radii_populate(Tiling * const tlngP);
 void thins_0T4F_1T3F_count(Tiling * const tlngP);
 
@@ -329,12 +333,12 @@ void holesFill(Tiling * const tlngP);
 void verifyHypothesisedProperties(Tiling const * const tlngP);
 
 
-RhombId NextInPath_RhId(
+RhombId nextInPath_RhId(
 	const Rhombus * const rhombi,
 	const Rhombus * const rhThisP,
 	long int        const pathLength,
 	bool            const direction
-);  // NextInPath_RhId(). Negative return means non-existent. Re direction: true ==> next; false ==> prev.
+);  // nextInPath_RhId(). Negative return means non-existent. Re direction: true ==> next; false ==> prev.
 
 int  neighbourGt(       Neighbour const * const nP0,     Neighbour const * const nP1   );
 int  rhombiGt_ByPath(  Rhombus   const * const rhP0,    Rhombus   const * const rhP1  );
@@ -342,7 +346,7 @@ int  pathGt_ByClosedEtc(Path      const * const pathP0,  Path      const * const
 
 int  path_winding_number(const Path * const pathP_Inner,  const Path * const pathP_Outer,  const Tiling * const tlngP);
 int  point_winding_number(register double const x,  register double const y,  const Path * const pathP_Outer,  const Tiling * const tlngP);
-int8_t pathClosedTypeNum(const bool pathClosed, const long int pathLength, const bool pointy);
+int8_t pathRank(const bool pathClosed, const long int pathLength, const bool pointy);
 void paths_populate(Tiling * const tlngP);
 bool collinear(XY const xy0, XY const xy1, XY const xy2, const Tiling * const tlngP);
 
@@ -350,8 +354,6 @@ int  rhombus_winding_number(const Rhombus * const rhP,  const Path * const pathP
 void insideness_populate(Tiling * const tlngP);
 
 void pathStats_populate(Tiling * const tlngP);
-
-void wanted_populate(Tiling * const tlngP);
 
 extern long int newlinesInString(char const * const str);
 
@@ -412,7 +414,6 @@ void path_export(
 	ExportFormat             const exportFormat,
 	Tiling           const * const tlngP,
 	Path             const * const pathP,
-	int8_t                   const indentDepth,
 	bool                     const notLast,
 	unsigned long int      * const numLinesThisFileP,
 	unsigned long long int * const numCharsThisFileP
@@ -508,7 +509,6 @@ void tiling_export_PaintArcsSVG(
 );  // tiling_export_PaintArcsSVG()
 
 char * svgTransform(
-	char * const str,
 	int const numDecimalPlaces,
 	double const x,
 	double const y,
@@ -516,10 +516,12 @@ char * svgTransform(
 	short int    angMod
 );  // svgTransform()
 
-char * fileExtension_from_ExportFormat(char * const str, ExportFormat const ef);
-char * filename_new_extension(const char * const filenameOld,  char * strNew,  const char * const extensioNew);
-
-XY     wantedPostScriptCentre(Tiling const * const tlngP);
-double wantedPostScriptAspect(Tiling const * const tlngP);
+char * fileExtension_from_ExportFormat(char * const str, size_t const strLength, ExportFormat const ef);
+char * filename_new_extension(
+	const char * const filenameOld,
+	char * strNew,
+	int const fileNamePDF_LengthMax,
+	const char * const extensionNew
+);
 
 char * seed_type_name(char * const nameString,  const SeedType seed);

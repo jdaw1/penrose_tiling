@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_PaintRhPS.c, in PenroseC
 
@@ -8,11 +8,12 @@
 
 /*
 	The ExportFormats export as data: arrays of stuff.
-	But PostScript's maximum array length is 65535.
+	But PostScript's maximum array length is 65535
+	(https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf#page=753  PLRM3, Appendix B, p739, table B.1, row 3).
 	So this code just outputs raw PostScript instructions, one after the other.
 	All painting is determined one rhombus at a time: rhombi are not stored in a way that allows reasoning at a less-local level than one-at-a-time.
 	There is some room for post-C hand editing of the PostScript, but much less flexibly the the other PostScript data format.
-	There limit on the number of rhombi is printer memory and resolution, so much much larger than 2^16.
+	The limit on the number of rhombi is printer memory and resolution, so much much larger than 2^16.
 
 	Because this is just raw PostScript commands, this exporting C code does not have the structure of the other formats' C code.
 	It is different and stand-alone.
@@ -42,7 +43,7 @@ void tiling_export_PaintRhombiPS(
 	preamble_export_PS(fp,  tlngP,  numLinesThisFileP,  numCharsThisFileP);
 
 	// Using \t tabs, because an actual 9-tab might get converted to spaces by an evil IDE.
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"\n\n\n"
 		"/FontName /Helvetica def  %% /TrebuchetMS /GothamNarrow\n"
@@ -52,15 +53,15 @@ void tiling_export_PaintRhombiPS(
 		"/PaperMatrix matrix currentmatrix def\n"
 		"PageWidth 0.5 mul PageHeight 0.5 mul translate  %% User alterable. This has tiling positioned wrt centre of paper page.\n"
 		"ScaleFactor dup scale\n"
-		"Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  %% User alterable. Optional specification of which point in tiling is to be in the specifed point of page.\n"
+		"Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  %% User alterable. Optional specification of which point in tiling is to be in the specified point of page.\n"
 		"%% 0 rotate  %% User alterable. Optional rotation, angle in degrees, positive rotating image anti-clockise. By default commented out.\n"
 		"/TileMatrix matrix currentmatrix def\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"mark\n"
 			"\t/CreationDate (D:%04d%02d%02d%02d%02d%02d)\n"
 			"\t/Title (Penrose tiling)\n"
@@ -72,11 +73,11 @@ void tiling_export_PaintRhombiPS(
 		"\n",
 		(1900 + tlngP->timeData->tm_year),  (1 + tlngP->timeData->tm_mon),  tlngP->timeData->tm_mday,
 		tlngP->timeData->tm_hour,  tlngP->timeData->tm_min,  (int)(tlngP->timeData->tm_sec)
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
-	sprintf(scratchString, "\n/ShowTileCounts false def\n\n");
+	snprintf(scratchString, scratchStringLength, "\n/ShowTileCounts false def\n\n");
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
@@ -115,7 +116,7 @@ void tiling_export_PaintRhombiPS(
 		}  // for( pathStatId ... )
 	}  // !deBugMode
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"flush\n"
 		"\n"
@@ -256,10 +257,10 @@ void tiling_export_PaintRhombiPS(
 					"\t\t\t0 setgray  PaperMatrix setmatrix  stroke\n"
 				"\t\t} if  %% stroking diagonal\n"
 			"\t} if  %% Inside Wanted box\n"
-			"\tend  %% 15 dict\n"
+			"\tend  %% 17 dict\n"
 		"} bind def  %% /PaintByRhombus\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
@@ -275,7 +276,7 @@ void tiling_export_PaintRhombiPS(
 			0,
 			numLinesThisFileP,numCharsThisFileP
 		);  // tiling_export_PaintBoundary()
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"closepath\n"
 			"gsave\n"
 				"\tPaperMatrix setmatrix\n"
@@ -286,20 +287,20 @@ void tiling_export_PaintRhombiPS(
 				"\tstroke\n"
 			"grestore\n"
 			"1 setgray  fill\n"
-		);  // sprintf()
+		);  // snprintf()
 		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 		(*numLinesThisFileP) += newlinesInString(scratchString);
 	}  // if boundingPath
 
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"\n"
 		"%% Formats for Thin and Fat rhombi:\n"
 		"\t%% WestX WestY SouthX SouthY EastX EastY NorthX NorthY Angle /RhId false  PaintByRhombus  %% ==> Thin\n"
 		"\t%% WestX WestY SouthX SouthY EastX EastY NorthX NorthY Angle PathClosed PathLength Pointy WithinPathNum /PathStatId /PathId /RhId true  PaintByRhombus  %% ==> Fat\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
@@ -313,7 +314,7 @@ void tiling_export_PaintRhombiPS(
 		&&  rhThisP->yMax > toPaint_yMin
 		&&  rhThisP->yMin < toPaint_yMax )
 		{
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"%.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.10lf",
 				rhThisP->west.x  / tlngP->edgeLength,
 				rhThisP->west.y  / tlngP->edgeLength,
@@ -324,7 +325,7 @@ void tiling_export_PaintRhombiPS(
 				rhThisP->north.x / tlngP->edgeLength,
 				rhThisP->north.y / tlngP->edgeLength,
 				rhThisP->angleDegrees
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp,
 				"%s %" PRIi8 " %" PRIi8 " %li false PaintByRhombus\n",
@@ -341,8 +342,7 @@ void tiling_export_PaintRhombiPS(
 	pathStatP = NULL;
 	for( pathStatId = (deBugMode ? 0 : tlngP->numPathStats - 1)  ;  pathStatId >= 0  ;  pathStatId -- )
 	{
-		if( !deBugMode )
-			pathStatP = &(tlngP->pathStat[pathStatId]) ;
+		pathStatP = &(tlngP->pathStat[pathStatId]) ;
 
 		for( rhId_This = tlngP->numFats + tlngP->numThins - 1 ;  rhId_This >= 0  ;  rhId_This -- )
 		{
@@ -358,7 +358,7 @@ void tiling_export_PaintRhombiPS(
 				&&  rhThisP->yMax > toPaint_yMin
 				&&  rhThisP->yMin < toPaint_yMax )
 				{
-					sprintf(scratchString,
+					snprintf(scratchString, scratchStringLength,
 						"%.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.9lf %.10lf",
 						rhThisP->west.x  / tlngP->edgeLength,
 						rhThisP->west.y  / tlngP->edgeLength,
@@ -369,7 +369,7 @@ void tiling_export_PaintRhombiPS(
 						rhThisP->north.x / tlngP->edgeLength,
 						rhThisP->north.y / tlngP->edgeLength,
 						rhThisP->angleDegrees
-					);  // sprintf()
+					);  // snprintf()
 					stringClean(scratchString);
 					(*numCharsThisFileP) += fprintf(fp,
 						"%s %" PRIi8 " %" PRIi8 " %s %li %s %li %hi %li %li true PaintByRhombus\n",
@@ -378,7 +378,7 @@ void tiling_export_PaintRhombiPS(
 						deBugMode ? "true" : (pathP->pathClosed ? "true" : "false"),
 						deBugMode ? 0 : (pathP->pathLength),
 						deBugMode ? "false" : ((5 == pathP->pathLength && pathP->pathClosed && pathP->pointy) ? "true" : "false"),
-						deBugMode ? -1 : rhThisP->withinPathNum,
+						(signed long int)(deBugMode ? -1 : rhThisP->withinPathNum),
 						pathStatId, rhThisP->pathId, rhId_This
 					);  // fprintf()
 					(*numLinesThisFileP) ++;
@@ -387,7 +387,7 @@ void tiling_export_PaintRhombiPS(
 		}  // for( rhId_This ... )
 	}  // for( pathStatId ... )
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"false   SeedType /Round_5 eq and  RadiusShortOpen 0 gt and  %% Boolean: paint circle excluding fats in short open paths\n"
 		"{\n"
 			"\tTileMatrix setmatrix   0 30 330 {/ang exch def  0  0  RadiusShortOpen  ang  dup 30 add  arc} for  %% 30 degree pieces for pointless accuracy.\n"
@@ -395,13 +395,13 @@ void tiling_export_PaintRhombiPS(
 			"\tgsave 3 setlinewidth 1 setgray stroke grestore\n"
 			"\t1 setlinewidth 0 setgray stroke\n"
 		"} if  %% circle bounding interesting well-populated rhombii\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 	tiling_export_Gridlines(fp,  tlngP,  PS_rhomb,  numLinesThisFileP,  numCharsThisFileP);  // Code always present; whether or not active controlled by showGridlines()
 			
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"TilingId -9 eq  %% Boolean: paint kitchen? Perhaps change \"-9\" to \"9\".\n"
 		"{\n"
 			"\t4 dict begin\n\n"
@@ -526,12 +526,12 @@ void tiling_export_PaintRhombiPS(
 			"\tgrestore\n"
 			"\tend\n"
 		"} if  %% Paint kitchen?\n\n\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"false   %% Boolean: label orientation, do or don\'t?\n"
 		"{\n"
 			"\t1 dict begin\n"
@@ -559,12 +559,12 @@ void tiling_export_PaintRhombiPS(
 
 			"\tend\n"
 		"} if   %% Show label orientations?\n\n\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"false   %% Boolean: decorative text, do or don\'t?\n"
 		"{\n"
 			"\t7 dict begin\n"
@@ -592,6 +592,7 @@ void tiling_export_PaintRhombiPS(
 				"\t\t[ {indent      (105) StringWidthGeneral sub 0 rmoveto}      (105 = pink;)]\n"
 				"\t\t[ {indent      (215) StringWidthGeneral sub 0 rmoveto}      (215 = maroon;)]\n"
 				"\t\t[ {indent      (425) StringWidthGeneral sub 0 rmoveto}      (425 = medium green;)]\n"
+				"\t\t[ {indent      (855) StringWidthGeneral sub 0 rmoveto}      (855 = light blue;)]\n"
 				"\t\t[ {indent     (1705) StringWidthGeneral sub 0 rmoveto}     (1705 = orange;)]\n"
 				"\t\t[ {indent     (Open) StringWidthGeneral sub 0 rmoveto}     (Open = bright red.)]\n"
 				"\t\t[]\n"
@@ -609,12 +610,12 @@ void tiling_export_PaintRhombiPS(
 			"\t} for  %% lineNum\n"
 			"\tend\n"
 		"} if  %% Show decorative text?\n\n\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"showpage\n\n\n"
 
 
@@ -642,7 +643,7 @@ void tiling_export_PaintRhombiPS(
 		"count 0 gt {(+pstack) = pstack (-pstack) =} if\n"
 		"\n"
 		"{countdictstack 3 gt {8 {() =} repeat currentdict {exch == =} forall end} {exit} ifelse} bind loop  %% Final debugging\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 

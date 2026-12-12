@@ -1,11 +1,8 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // main.c, in PenroseC
 
 #include "penrose.h"
-
-// Hard-wired contraint to catch CPU-expensive mistyping. Limit sensible for 16 GiB machine.
-static int8_t const numTilings_Max = 16;  // Do you really need more than 37,306,500 rhombi? Really?
 
 char scratchString[scratchStringLength] ;  // Mostly used for post-processing of doubles: removal of trailing 0s and trailing decimal points. Size harmlessly generous: 6k would have been sufficient, the boundary need being the preamble in tiling_export_PaintRhombiPS.
 
@@ -14,17 +11,22 @@ int main(void)
 	/* Seed thin rhombus. No need to change. */
 	int8_t numTilings;
 
-	// User-changeable constants above.
-
+	int fsf;
 	Tiling *tlngs;
 	FILE *fp;
 	TilingId tilingId;
 	time_t prog_start;
 	struct tm *timeData;
-	char timeString[250], fileName[256], fileExtension[16];
+	char timeString[timeString_lengthMax], fileName[fileName_lengthMax], fileExtension[fileExtension_lengthMax];
 	PathStatId pathStatNum,  numPathStatsClosed;
 	double totalTimeSeconds;
 	size_t sumsummallocs = 0;
+
+	int8_t const numTilings_Max_in_main = numTilings_Max();
+
+	// Types RhombId and PathId must be signed, otherwise infinite loops. For robustness, these small unit tests, in separate scopes.
+	{ RhombId UnitTest_0 = 0, UnitTest_Neg1; UnitTest_Neg1 = UnitTest_0 - 1;  if(UnitTest_Neg1 >= UnitTest_0) {fprintf(stderr, "\n\n!!!  RhombId must be signed !!!\n\n"); exit(EXIT_FAILURE);} }
+	{ PathId  UnitTest_0 = 0, UnitTest_Neg1; UnitTest_Neg1 = UnitTest_0 - 1;  if(UnitTest_Neg1 >= UnitTest_0) {fprintf(stderr, "\n\n!!!  PathId must be signed !!!\n\n" ); exit(EXIT_FAILURE);} }
 
 	printf(
 		// https://stackoverflow.com/questions/15610053/correct-printf-format-specifier-for-size-t-zu-or-iu
@@ -41,10 +43,11 @@ int main(void)
 	);  fflush(stdout);
 	do
 	{
-		printf("Compile-time constraint: must be >=1 && <=%" PRIi8 ".\n", (int8_t)numTilings_Max);  fflush(stdout);
-		fscanf(stdin, "%" SCNi8, &numTilings);
-	}
-	while( numTilings < 1  ||  numTilings > numTilings_Max );
+		printf("Compile-time constraint: must be >=1 && <=%" PRIi8 ".\n", (int8_t)numTilings_Max_in_main);  fflush(stdout);
+		fsf = fscanf(stdin, "%" SCNi8, &numTilings);
+		if( fsf == EOF  ||  fsf <= 0 )
+			numTilings = -127;
+	} while( numTilings < 1  ||  numTilings > numTilings_Max_in_main );
 
 	printf("\nChosen at stdin: numTilings = %" PRIi8 ", hence tilingId = 0 to %" PRIi8 ".\n\n\n",  numTilings,  numTilings - 1);
 
@@ -84,8 +87,6 @@ int main(void)
 		tlngs[tilingId].rhombi                   = (Rhombus   *)NULL;
 		tlngs[tilingId].path                     = (Path      *)NULL;
 		tlngs[tilingId].pathStat                 = (PathStats *)NULL;
-		tlngs[tilingId].wantedPostScriptRhombNum = (RhombId   *)NULL;
-		tlngs[tilingId].wantedPostScriptPathNum  = (PathId    *)NULL;
 		tlngs[tilingId].filePath                 = filePath();
 		tlngs[tilingId].timeData                 = timeData;
 		tlngs[tilingId].timeString               = timeString;
@@ -97,6 +98,13 @@ int main(void)
 	);  fflush(stdout);
 	for( tilingId = 0;  tilingId < numTilings;  tilingId++ )
 	{
+		printf("main(): starting tilingId=%02" PRIi8, tilingId);
+		if( tilingId == numTilings - 1 )
+			printf(", the last.\n");
+		else
+			printf("; last will be %02" PRIi8 ", so (including this) %i to be done.\n", numTilings - 1, (int)(numTilings - tilingId) );
+		fflush(stdout);
+
 		if( tilingId == 0 )
 		{
 			tlngs[tilingId].seedType = initial_Tiling_Layout();
@@ -129,8 +137,8 @@ int main(void)
 		int ef_num;
 
 		// If ExportFormat acquires other possibilites, give attention to the next two lines, which define exportFormat[] and numExportFormats.
-		const ExportFormat exportFormat[] = {TSV, PS_data, JSON};
-		const int numExportFormats = 3;
+		const ExportFormat exportFormat[] = {TSV, JSON};
+		const int numExportFormats = 2;
 
 		for( ef_num = 0  ;  ef_num < numExportFormats  ; ef_num++ )
 		{
@@ -149,11 +157,11 @@ int main(void)
 
 			if( anythingToExport )
 			{
-				sprintf(fileName,
+				snprintf(fileName, fileName_lengthMax,
 					"%sPenrose%s_Rhombi_%02" PRIi8 ".%s",
 					tlngs[tilingId].filePath,  timeString,  tilingId,
-					fileExtension_from_ExportFormat(fileExtension, ef)
-				);  // sprintf()
+					fileExtension_from_ExportFormat(fileExtension, fileExtension_lengthMax, ef)
+				);  // snprintf()
 				numLinesThisFile = 0;
 				fp = file_open(fileName, "w", "main");
 				tilings_export(
@@ -181,23 +189,6 @@ int main(void)
 				numPathStatsClosed ++;
 
 		fprintf(stdout,  "main(): tId=%02" PRIi8 " constructed and exported:\n",  tilingId);
-		fprintf(stdout,
-			"tId=%02" PRIi8 ": #Fats=%li; #Thins=%li; F+T=%li",
-			tilingId,  tlngs[tilingId].numFats,  tlngs[tilingId].numThins,  tlngs[tilingId].numFats + tlngs[tilingId].numThins
-		);  // fprintf()
-		if( tlngs[tilingId].numFats + tlngs[tilingId].numThins >= 250000 )
-			fprintf(stdout, "~=%.1lfm", ((double)tlngs[tilingId].numFats + (double)tlngs[tilingId].numThins) / 1000000.0);
-		if( tlngs[tilingId].numFats + tlngs[tilingId].numThins >= 250000000 )
-			fprintf(stdout, "~=%.1lfb", ((double)tlngs[tilingId].numFats + (double)tlngs[tilingId].numThins) / 1000000000.0);
-		fprintf(stdout,
-			";  #PathsClosed=%li; #PathsOpen=%li; C+O=%li;"
-			"  #PathStats=%hi;  #PathStats(C)=%hi;  #PathStats(O)=%hi;"
-			"  LongestPathClosed=%li; #LongestPathOpen=%li;  boundingPathNumVertices=%lli.\n",
-			tlngs[tilingId].numPathsClosed,  tlngs[tilingId].numPathsOpen,  tlngs[tilingId].numPathsClosed + tlngs[tilingId].numPathsOpen,
-			tlngs[tilingId].numPathStats,  numPathStatsClosed,  tlngs[tilingId].numPathStats - numPathStatsClosed,
-			longestPathClosed,  longestPathOpen,
-			tlngs[tilingId].boundingPathNumVertices
-		);  // fprintf()
 
 		fprintf(stdout,
 			"main(): tId=%02" PRIi8 ", malloc()'s = %zu",
@@ -219,27 +210,47 @@ int main(void)
 		);  // fprintf()
 		if( sumsummallocs > (size_t)256 )
 			fprintf(stdout, " ~= %.1lfKiB", (double)sumsummallocs / 1024.0);
-		if( sumsummallocs > (size_t)256 * (size_t)1024 )
+		if( sumsummallocs > 256.0 * 1024.0 )
 			fprintf(stdout, " ~= %.1lfMiB", (double)sumsummallocs / 1024.0 / 1024.0);
-		if( sumsummallocs > (size_t)256 * (size_t)1024 * (size_t)1024 )
+		if( sumsummallocs > 256.0 * 1024.0 * 1024.0 )
 			fprintf(stdout, " ~= %.1lfGiB", (double)sumsummallocs / 1024.0 / 1024.0 / 1024.0);
-		if( sumsummallocs > (size_t)256 * (size_t)1024 * (size_t)1024 * (size_t)1024 )
+		if( sumsummallocs > 256.0 * 1024.0 * 1024.0 * 1024.0 )
 			fprintf(stdout, " ~= %.1lfTiB", (double)sumsummallocs / 1024.0 / 1024.0 / 1024.0 / 1024.0);
 		fprintf(stdout, ", ignoring boundary and page alignments\n");
 		fflush(stdout);
 
 		fprintf(stdout,
-			"tId=%02" PRIi8 ": xMin = %0.6lf;  xMax = %0.6lf;  yMin = %0.6lf;  yMax = %0.6lf.\n", tilingId,
+			"main(): tId=%02" PRIi8 ": #Fats=%li; #Thins=%li; F+T=%li",
+			tilingId,  tlngs[tilingId].numFats,  tlngs[tilingId].numThins,  tlngs[tilingId].numFats + tlngs[tilingId].numThins
+		);  // fprintf()
+		if( tlngs[tilingId].numFats + tlngs[tilingId].numThins >= 250000 )
+			fprintf(stdout, "~=%.1lfm", ((double)tlngs[tilingId].numFats + (double)tlngs[tilingId].numThins) / 1000000.0);
+		if( tlngs[tilingId].numFats + tlngs[tilingId].numThins >= 250000000 )
+			fprintf(stdout, "~=%.1lfb", ((double)tlngs[tilingId].numFats + (double)tlngs[tilingId].numThins) / 1000000000.0);
+		fprintf(stdout,
+			";  #PathsClosed=%li; #PathsOpen=%li; C+O=%li;"
+			"  #PathStats=%hi;  #PathStats(C)=%hi;  #PathStats(O)=%hi;"
+			"  LongestPathClosed=%li; LongestPathOpen=%li;  boundingPathNumVertices=%lli.\n",
+			tlngs[tilingId].numPathsClosed,  tlngs[tilingId].numPathsOpen,  tlngs[tilingId].numPathsClosed + tlngs[tilingId].numPathsOpen,
+			tlngs[tilingId].numPathStats,  numPathStatsClosed,  tlngs[tilingId].numPathStats - numPathStatsClosed,
+			longestPathClosed,  longestPathOpen,
+			tlngs[tilingId].boundingPathNumVertices
+		);  // fprintf()
+
+		fprintf(stdout,
+			"main(): tId=%02" PRIi8 ": xMin = %0.6lf;  xMax = %0.6lf;  yMin = %0.6lf;  yMax = %0.6lf.\n", tilingId,
 			tlngs[tilingId].rhombi[ tlngs[tilingId].xMin_rhId ].xMin / tlngs[tilingId].edgeLength,
 			tlngs[tilingId].rhombi[ tlngs[tilingId].xMax_rhId ].xMax / tlngs[tilingId].edgeLength,
 			tlngs[tilingId].rhombi[ tlngs[tilingId].yMin_rhId ].yMin / tlngs[tilingId].edgeLength,
 			tlngs[tilingId].rhombi[ tlngs[tilingId].yMax_rhId ].yMax / tlngs[tilingId].edgeLength
 		);  // fprintf()
+
 		totalTimeSeconds = ((double)clock() - timeBeginConstruction) / CLOCKS_PER_SEC;
 		fprintf(stdout,
-			"Over all tilings with tilngId <= %02" PRIi8 ", total execution time = %.3lfs ~= %.3lf minutes ~= %.3lf hours ~= %.3lf days\n\n\n",
+			"main(): over all tilings with tilingId <= %02" PRIi8 ", total execution time = %.3lfs ~= %.3lf minutes ~= %.3lf hours ~= %.3lf days\n\n\n",
 			tilingId,   totalTimeSeconds,   totalTimeSeconds / 60.0,   totalTimeSeconds / 60.0 / 60.0,   totalTimeSeconds / 60.0 / 60.0 / 24.0
 		);  // fprintf()
+
 		fflush(stdout);
 	}  // for( tilingId ... )
 
@@ -249,7 +260,11 @@ int main(void)
 	free(tlngs);
 	tlngs = NULL;
 
-	printf("main(): finished.\n");  fflush(stdout);
-	return EXIT_SUCCESS;
+	printf(
+		"main(): finished the %" PRIi8 " tilings, Id=0 to Id=%" PRIi8 "; output with timeString=\"%s\".\n",
+		numTilings,  numTilings - 1,  timeString
+	);  // printf()
+	fflush(stdout);
 
+	return EXIT_SUCCESS;
 }  // main()

@@ -1,6 +1,6 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
-// pathStats.c, in PenroseC
+// sortPathStats.c, in PenroseC
 
 #include "penrose.h"
 
@@ -54,7 +54,10 @@ void pathStats_sort(Tiling * const tlngP)
 	}  // scope mallocThis
 
 	for( pathStatId = 0  ;  pathStatId < tlngP->numPathStats  ;  pathStatId++ )
+	{
 		pathStatIdsNew[ tlngP->pathStat[pathStatId].pathStatId ] = pathStatId;
+		tlngP->pathStat[pathStatId].pathStatId = pathStatId;
+	}
 
 	for( pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId++ )
 		tlngP->path[pathId].pathStatId = pathStatIdsNew[ tlngP->path[pathId].pathStatId ];

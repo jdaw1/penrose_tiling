@@ -41,7 +41,7 @@ endobj
 endobj
 9 0 obj
 <</Type/Metadata
-/Subtype/XML/Length 1803>>stream
+/Subtype/XML/Length 1798>>stream
 <?xpacket begin='﻿' id='W5M0MpCehiHzreSzNTczkc9d'?>
 <?adobe-xap-filters esc="CRLF"?>
 <x:xmpmeta xmlns:x='adobe:ns:meta/' x:xmptk='XMP toolkit 2.9.1-13, framework 1.6'>
@@ -49,11 +49,11 @@ endobj
 <rdf:Description rdf:about="" xmlns:pdf='http://ns.adobe.com/pdf/1.3/'><pdf:Producer>GPL Ghostscript 10.06.0</pdf:Producer>
 <pdf:Keywords>Penrose tiling rhombi</pdf:Keywords>
 </rdf:Description>
-<rdf:Description rdf:about="" xmlns:xmp='http://ns.adobe.com/xap/1.0/'><xmp:ModifyDate>2026-08-30T13:53:15+01:00</xmp:ModifyDate>
-<xmp:CreateDate>2026-08-30T00:03:08Z</xmp:CreateDate>
-<xmp:MetadataDate>2026-08-30T00:03:08Z</xmp:MetadataDate>
+<rdf:Description rdf:about="" xmlns:xmp='http://ns.adobe.com/xap/1.0/'><xmp:ModifyDate>2026-12-12T10:59:38Z</xmp:ModifyDate>
+<xmp:CreateDate>2026-12-12T10:56:46Z</xmp:CreateDate>
+<xmp:MetadataDate>2026-12-12T10:56:46Z</xmp:MetadataDate>
 <xmp:CreatorTool>C and PostScript coded by Julian D. A. Wiseman of www.jdawiseman.com/author.html</xmp:CreatorTool></rdf:Description>
-<rdf:Description rdf:about="" xmlns:xmpMM='http://ns.adobe.com/xap/1.0/mm/' xmpMM:DocumentID='uuid:50c9c6ef-dc8e-11fc-0000-f78340a653a3'/>
+<rdf:Description rdf:about="" xmlns:xmpMM='http://ns.adobe.com/xap/1.0/mm/' xmpMM:DocumentID='uuid:ac817f2b-2e37-11fd-0000-f78340a653a3'/>
 <rdf:Description rdf:about="" xmlns:xmpMM='http://ns.adobe.com/xap/1.0/mm/' xmpMM:RenditionClass='default'/>
 <rdf:Description rdf:about="" xmlns:xmpMM='http://ns.adobe.com/xap/1.0/mm/' xmpMM:VersionID='1'/>
 <rdf:Description rdf:about="" xmlns:dc='http://purl.org/dc/elements/1.1/' dc:format='application/pdf'><dc:title><rdf:Alt><rdf:li xml:lang='x-default'>Penrose tiling</rdf:li></rdf:Alt></dc:title><dc:creator><rdf:Seq><rdf:li>Julian D. A. Wiseman</rdf:li></rdf:Seq></dc:creator><dc:description><rdf:Alt><rdf:li xml:lang='x-default'>http://github.com/jdaw1/penrose_tiling/</rdf:li></rdf:Alt></dc:description></rdf:Description>
@@ -66,8 +66,8 @@ endstream
 endobj
 2 0 obj
 <</Producer(GPL Ghostscript 10.06.0)
-/CreationDate(D:20260830000308)
-/ModDate(D:20260830135315+01'00')
+/CreationDate(D:20261212105646)
+/ModDate(D:20261212105938Z00'00')
 /Title(Penrose tiling)
 /Author(Julian D. A. Wiseman)
 /Subject(http://github.com/jdaw1/penrose_tiling/)
@@ -77,7 +77,7 @@ xref
 0 10
 0000000000 65535 f 
 0000001268 00000 n 
-0000003284 00000 n 
+0000003279 00000 n 
 0000001209 00000 n 
 0000001071 00000 n 
 0000000318 00000 n 
@@ -87,8 +87,8 @@ xref
 0000001405 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 2 0 R
-/ID [<AA46AE1B27341CBE9A3D37DDE2A15C8E><AA46AE1B27341CBE9A3D37DDE2A15C8E>]
+/ID [<EBB43684E5FAB06197228F50B96C1F0B><EBB43684E5FAB06197228F50B96C1F0B>]
 >>
 startxref
-3630
+3625
 %%EOF

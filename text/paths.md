@@ -1,18 +1,34 @@
+<a name="top"></a>
 # Penrose Tilings: Paths #
 
 ## Contents ##
 
-Documentation pages:&nbsp; 
-&bull;&nbsp;[Introduction](introduction.md);&nbsp; 
-&bull;&nbsp;**Paths**;&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md);&nbsp; 
-&bull;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+<a name="doc-links"></a>
+*Documentation links*:&nbsp; 
+&#11047;&nbsp;[Introduction](introduction.md);&nbsp; 
+&#11047;&nbsp;**Paths**;&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
+&#11047;&nbsp;[PostScript](postscript_distillable.md);&nbsp; 
+&#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
 
+<a name="internal-links"></a>
+*Internal links*: 
+&#11048;&nbsp;[Top](#top);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;links](#doc-links);&nbsp; 
+&#11048;&nbsp;[Internal&nbsp;links](#internal-links);&nbsp; 
+&#11048;&nbsp;[Paths](#paths);&nbsp; 
+&#11048;&nbsp;[Closed&nbsp;paths](#closed-paths);&nbsp; 
+&#11048;&nbsp;[Specific&nbsp;closed&nbsp;paths](#specific-closed-paths);&nbsp; 
+&#11048;&nbsp;[Dimensionality](#dimensionality);&nbsp; 
+&#11048;&nbsp;[Counts&nbsp;of&nbsp;closed&nbsp;paths](#counts);&nbsp; 
+&#11048;&nbsp;[Average&nbsp;lengths](#average-lengths);&nbsp; 
+&#10008;&nbsp;[Bug,&nbsp;Chromium&nbsp;|&nbsp;Git&nbsp;markdown](#rendering-bug);&nbsp; 
+&#11048;&nbsp;[End](#end).
+
+<a name="paths"></a>
 ## Paths ##
 
 My hope is that somewhere somebody makes a big Penrose tiling, in which paths are coloured by length. 
@@ -44,6 +60,7 @@ Do search for and play with the three lines containing that &mdash; for thin til
 The output really is user&#8209;changeable.)
 
 
+<a name="closed-paths"></a>
 ## Closed paths ##
 
 Paths that don&rsquo;t reach the edge are closed, and there are such paths only of particular lengths:&nbsp;&nbsp; 5,&nbsp;&nbsp; 5 (two types of 5&#8209;path),&nbsp;&nbsp; 15,&nbsp;&nbsp; 25,&nbsp;&nbsp; 55,&nbsp;&nbsp; 105,&nbsp;&nbsp; 215,&nbsp;&nbsp; 425,&nbsp;&nbsp; 855,&nbsp;&nbsp; 1,705,&nbsp;&nbsp; 3,415,&nbsp;&nbsp; 6,825,&nbsp;&nbsp; 13,655,&nbsp;&nbsp; 27,305,&nbsp;&nbsp; 54,615,&nbsp;&nbsp; 109,225,&nbsp;&nbsp; 218,455,&nbsp;&nbsp; 436,905,&nbsp;&nbsp; 873,815,&nbsp;&nbsp; 1,747,625,&nbsp;&nbsp;&nbsp;&hellip;,&nbsp;&nbsp; [<i>n</i>&#8239;&minus;&#8239;2]&#8239;&times;&#8239;2&nbsp;+&nbsp;[<i>n</i>&#8239;&minus;&#8239;1]&nbsp; =&nbsp;&nbsp;(2<small><sup><i>n</i></sup></small>&nbsp;&minus;&nbsp;(&minus;1)<small><sup><i>n</i></sup></small>)&#8239;&times;&#8239;5&frasl;3. 
@@ -52,6 +69,7 @@ All closed paths have rotational symmetry of order&nbsp;5, and have lines of ref
 Within a closed path of rank <i>n</i>&nbsp;&ge;&nbsp;3, the largest enclosed path is of rank <i>n</i>&nbsp;&minus;&nbsp;2, of which there is only one.
 Inside the <i>n</i> are none of the <i>n</i>&nbsp;&minus;&nbsp;1; none of the <i>n</i>&nbsp;&minus;&nbsp;3; and, assuming <i>n</i>&nbsp;&ge;&nbsp;5, of the <i>n</i>&nbsp;&minus;&nbsp;4 there are six, being five directly inside and one inside the <i>n</i>&nbsp;&minus;&nbsp;2.
 
+<a name="specific-closed-paths"></a>
 ## Specific closed paths ##
 
 The next table contains much about such closed paths. 
@@ -94,6 +112,7 @@ For odd|even paths, by Pythagorus, the radius to the extremal vertex is, from th
 =&nbsp;&nbsp;&radic;(&nbsp;&frac58;&#8239;+&#8239;&frac18;&radic;5&#8239;+&#8239;(<i>r</i><small><sub><i>n</i>&mp;2</sub></small>&#8239;&pm;&#8239;&frac12;)&sup2;&nbsp;), which will not much simplify.
 
 
+<a name="dimensionality"></a>
 ## Dimensionality ##
 
 <img align="right" width="256" height="256" src="../images/dimension_ln7or8_ln4.svg">
@@ -108,6 +127,7 @@ So a long fat&#8209;tile path has limiting dimension between these two.
 Better Sierpi&nacute;ski approximations include [ln(20)&#8239;/&#8239;ln(8)](../images/dimension_ln20_ln8.svg), ln(2507)&#8239;/&#8239;ln(229), and ln(22356)&#8239;/&#8239;ln(1046).
 
 
+<a name="counts"></a>
 ## Counts of closed paths ##
 
 In the generated tilings (listed on [C&nbsp;code](c.md) page), `tilingId`&#8239;&ge;&#8239;4, the observed data is consistent with there being:  
@@ -136,6 +156,7 @@ A proof or disproof would be welcomed.
 Working in the reverse direction, starting at the count of the round&#8209;5s which are &asymp;&#8239;62% of all paths, the number of closed paths of each greater rank, until the longest few, is thus close to [geometrically distributed](http://en.wikipedia.org/wiki/Geometric_distribution) with decay &phi;<small><sup>&minus;2</sup></small>&nbsp;&asymp;&nbsp;0.38.
 
 
+<a name="average-lengths"></a>
 ## Average lengths ##
 
 If true, then the average of the lengths of paths tends to 5&nbsp;+&nbsp;2&radic;5 &asymp;&nbsp;9.472.
@@ -149,6 +170,7 @@ As comparison, for `tilingId`&#8239;=&#8239;14, expected length &asymp;&nbsp;677
 
 ---
 
+<a name="rendering-bug"></a>
 ## Bug, Chromium or Git markdown ##
 
 Bug, [Chromium](https://issues.chromium.org/issues/576944523) or [Git markdown](https://github.com/orgs/community/discussions/206814): <code>&amp;frasl;</code> works outside tables, not inside. 
@@ -166,3 +188,5 @@ Observe that fractions work outside tables (5&frasl;3, 25&frasl;66, 5&frasl;6, 5
 </div>
 
 Hopefully, one day this comment will be removed.
+
+<a name="end"></a>

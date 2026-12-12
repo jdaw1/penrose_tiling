@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // windingNumber.c, in PenroseC
 
@@ -41,7 +41,7 @@ int point_winding_number(register double const x,  register double const y,  con
 	for( rhXXX_WithinPath = 0  ;  rhXXX_WithinPath < pathP_Outer->pathLength ;  rhXXX_WithinPath++ )  // This technique will include the final edge, from length-1 to 0.
 	{
 		rhThisP  =  &(tlngP->rhombi[ rhId_This ]) ;
-		rhId_Next = NextInPath_RhId(tlngP->rhombi, rhThisP, pathP_Outer->pathLength, true) ;
+		rhId_Next = nextInPath_RhId(tlngP->rhombi, rhThisP, pathP_Outer->pathLength, true) ;
 		if( rhId_Next < 0 )
 			break;
 
@@ -77,7 +77,7 @@ int rhombus_winding_number(const Rhombus * const rhP,  const Path * const pathP_
 	if( pathP_Outer->pathLength < 15  ||  !pathP_Outer->pathClosed )
 		return 0;
 
-	const double paddingThreshold = 0.9999 * tlngP->edgeLength;  // Mathematically exactly 1, but minus epsilon for machine-precision failures.
+	const double paddingThreshold = MachinePrecision_Position_PropnEdge_Loose * tlngP->edgeLength;  // Mathematically exactly 1, but minus epsilon for machine-precision failures.
 	if(rhP->xMin < tlngP->rhombi[ pathP_Outer->xMin_rhId ].xMin + paddingThreshold
 	|| rhP->xMax > tlngP->rhombi[ pathP_Outer->xMax_rhId ].xMax - paddingThreshold
 	|| rhP->yMin < tlngP->rhombi[ pathP_Outer->yMin_rhId ].yMin + paddingThreshold
@@ -102,19 +102,16 @@ int path_winding_number(
 )
 {
 	// Easy tests to dispose of easy cases.
+	// Equivalent conditions might be embedded in calling code. Fast, so repetition is low-cost.
+	// Path of rank n contains none of length n-1, nor n-3.
 
-	// These conditions might be embedded in calling code. Fast, so repetition is low-cost.
-	if( pathP_Outer->pathLength < 3 * pathP_Inner->pathLength  // Boundary case is 15,5.
-	||  ( ! pathP_Outer->pathClosed )
-	||  ( ! pathP_Inner->pathClosed )
-	||  (
-		pathP_Inner->pathLength ==  5  &&
-		pathP_Outer->pathLength <= 55  &&  // passing this line ==> outer is 15, 25, or 55
-		(pathP_Outer->pathLength == 25) != pathP_Inner->pointy
-	)  )
+	if((! pathP_Outer->pathClosed )
+	|| (! pathP_Inner->pathClosed )
+	|| (  pathP_Inner->pathRank >= pathP_Outer->pathRank - 1)
+	|| (  pathP_Inner->pathRank == pathP_Outer->pathRank - 3) )
 		return 0;  // Outside
 
-	const double paddingThreshold = 0.99 * tlngP->edgeLength;  // Mathematically exactly 1, but minus epsilon for machine-precision failures.
+	const double paddingThreshold = MachinePrecision_Position_PropnEdge_Loose * tlngP->edgeLength;  // Mathematically exactly 1, but minus epsilon for machine-precision failures.
 	if( tlngP->rhombi[ pathP_Inner->xMin_rhId ].xMin < tlngP->rhombi[ pathP_Outer->xMin_rhId ].xMin + paddingThreshold
 	||  tlngP->rhombi[ pathP_Inner->xMax_rhId ].xMax > tlngP->rhombi[ pathP_Outer->xMax_rhId ].xMax - paddingThreshold
 	||  tlngP->rhombi[ pathP_Inner->yMin_rhId ].yMin < tlngP->rhombi[ pathP_Outer->yMin_rhId ].yMin + paddingThreshold

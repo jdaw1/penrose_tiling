@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, September 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // exportPathStats.c, in PenroseC
 
@@ -18,7 +18,7 @@ void pathStat_export(
 {
 	extern char scratchString[];
 	PathId   pathId;
-	long int Paths_MaxPerLine, NumOutputablePaths, pathNumOutput;
+	long int Paths_MaxPerLine, pathNumOutput;
 	bool multiLine;
 
 	switch(exportFormat)
@@ -28,109 +28,6 @@ void pathStat_export(
 	case SVG_rhomb:
 	case SVG_arcs:
 		break;  // Not applicable here.
-
-	case PS_data:
-			if( NULL == pathStatP )
-				break ;  // from PS  (inside pathStat_export, NULL == pathStatP)
-			// Count NumOutputablePaths
-			for( NumOutputablePaths = pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId ++ )
-			{
-				if(
-					tlngP->path[pathId].wantedPostScript  &&
-					tlngP->path[pathId].pathLength == pathStatP->pathLength  &&
-					tlngP->path[pathId].pathClosed == pathStatP->pathClosed  &&
-					(
-						5 != pathStatP->pathLength  ||
-						(! pathStatP->pathClosed)  ||
-						tlngP->path[pathId].pointy == pathStatP->pointy
-					)
-				)
-					NumOutputablePaths ++ ;
-			}
-
-			Paths_MaxPerLine = 48;
-			if( NumOutputablePaths > 0 )
-			{
-				(*numCharsThisFileP) += fIndent(fp, 2 + indentDepth);
-				(*numCharsThisFileP) += fprintf(fp, "<< /PathClosed %s  /PathLength %li",  pathStatP->pathClosed ? "true" : "false",  pathStatP->pathLength);
-				if( 5 == pathStatP->pathLength  &&  pathStatP->pathClosed )
-					(*numCharsThisFileP) += fprintf(fp, "  /Pointy %s",  pathStatP->pointy ? "true" : "false");
-
-				if( pathStatP -> pathClosed )
-				{
-					(*numCharsThisFileP) += fprintf(fp,
-						"  /Rank %" PRIi8 "  /NumPaths %li  /MaxNumThisFats %li  /MaxNumDeepFats %li  /MaxNumThisThins %li  /MaxNumDeepThins %li",
-						pathStatP->pathClosedTypeNum,
-						pathStatP->numPaths,
-						pathStatP->insideThis_MaxNumFats,
-						pathStatP->insideDeep_MaxNumFats,
-						pathStatP->insideThis_MaxNumThins,
-						pathStatP->insideDeep_MaxNumThins
-					);  // fprintf()
-
-					sprintf(scratchString,
-						"  /WidthMax %.12lf  /HeightMax %.12lf  /RadiusMinMin %.12lf  /RadiusMaxMax %.12lf",
-						pathStatP->widthMax  / tlngP->edgeLength,
-						pathStatP->heightMax / tlngP->edgeLength,
-						pathStatP->radiusMin / tlngP->edgeLength,
-						pathStatP->radiusMax / tlngP->edgeLength
-					);  // sprintf()
-					stringClean(scratchString);
-					(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
-				}  // Closed
-
-
-				multiLine = ( NumOutputablePaths > Paths_MaxPerLine / 2 );  // Divide by two as already much on line.
-
-				(*numCharsThisFileP) += fprintf(fp, "  /Paths_WantedPostScript [");
-				for( pathNumOutput = pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId ++ )
-				{
-					if(
-						tlngP->path[pathId].wantedPostScript  &&
-						tlngP->path[pathId].pathLength == pathStatP->pathLength  &&
-						tlngP->path[pathId].pathClosed == pathStatP->pathClosed  &&
-						(
-							5 != pathStatP->pathLength  ||
-							(! pathStatP->pathClosed)  ||
-							tlngP->path[pathId].pointy == pathStatP->pointy
-						)
-					)
-					{
-						if(multiLine  &&  0 == pathNumOutput % Paths_MaxPerLine)
-						{
-							(*numCharsThisFileP) += fprintf(fp,"\n");
-							(*numLinesThisFileP) ++;
-							(*numCharsThisFileP) += fIndent(fp, 3 + indentDepth);
-							(*numCharsThisFileP) += fprintf(fp, "%li", tlngP->wantedPostScriptPathNum[ pathId ]);
-						}
-						else
-						{
-							(*numCharsThisFileP) += fprintf(fp, " %li", pathId);
-						}
-
-						pathNumOutput ++ ;
-					}
-				}  // pathId
-				if(multiLine)
-				{
-					(*numCharsThisFileP) += fprintf(fp,"\n");
-					(*numLinesThisFileP) ++;
-					(*numCharsThisFileP) += fIndent(fp, 2 + indentDepth);
-					(*numCharsThisFileP) += fprintf(fp, "] >>  %% PathClosed=%s, PathLength=%li",  pathStatP->pathClosed ? "true" : "false",  pathStatP->pathLength);
-					if( 5 == pathStatP->pathLength  &&  pathStatP->pathClosed )
-						(*numCharsThisFileP) += fprintf(fp, ", Pointy=%s",  pathStatP->pointy ? "true" : "false");
-					(*numCharsThisFileP) += fprintf(fp, ": NumPaths=%li\n", pathStatP->numPaths);
-					(*numLinesThisFileP) ++;
-				}
-				else
-				{
-					(*numCharsThisFileP) += fprintf(fp, " ] >>\n");
-					(*numLinesThisFileP) ++;
-				}  // multiLine
-			}  // NumOutputablePaths > 0
-
-			break;  // from PS in pathStat_export
-
 
 		case JSON:
 			if( NULL == pathStatP )
@@ -144,32 +41,38 @@ void pathStat_export(
 				pathStatP->pathClosed ? "true" : "false",
 				pathStatP->pathLength
 			);  // fprintf()
+	
 			if( 5 == pathStatP->pathLength  &&  pathStatP->pathClosed )
 				(*numCharsThisFileP) += fprintf(fp, ", \"Pointy\":%s",  pathStatP->pointy ? "true" : "false");
+	
 			(*numCharsThisFileP) += fprintf(fp,
-				", \"Rank\":%" PRIi8 ", \"NumPaths\":%li, \"MaxNumThisFats\":%li, \"MaxNumDeepFats\":%li, \"MaxNumThisThins\":%li, \"MaxNumDeepThins\":%li",
-				pathStatP->pathClosedTypeNum,
-				pathStatP->numPaths,
-				pathStatP->insideThis_MaxNumFats,
-				pathStatP->insideDeep_MaxNumFats,
-				pathStatP->insideThis_MaxNumThins,
-				pathStatP->insideDeep_MaxNumThins
+				", \"Rank\":%" PRIi8 ", \"NumPaths\":%li,  \"PathId_First\":%li,  \"PathId_Last\":%li",
+				pathStatP->pathRank,  pathStatP->numPaths,  pathStatP->pathId_First,  pathStatP->pathId_Last
 			);  // fprintf()
 
-			sprintf(scratchString,
-				",  \"WidthMax\":%.12lf,  \"HeightMax\":%.12lf",
+			if( pathStatP->pathClosed )
+				(*numCharsThisFileP) += fprintf(fp,
+					", \"MaxNumThisFats\":%li, \"MaxNumDeepFats\":%li, \"MaxNumThisThins\":%li, \"MaxNumDeepThins\":%li",
+					pathStatP->insideThis_MaxNumFats,
+					pathStatP->insideDeep_MaxNumFats,
+					pathStatP->insideThis_MaxNumThins,
+					pathStatP->insideDeep_MaxNumThins
+				);  // fprintf()
+
+			snprintf(scratchString, scratchStringLength,
+				",  \"WidthMax\":%.9lf,  \"HeightMax\":%.9lf",
 				pathStatP->widthMax  / tlngP->edgeLength,
 				pathStatP->heightMax / tlngP->edgeLength
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 			if( pathStatP->pathClosed)
 			{
-				sprintf(scratchString,
-					",  \"RadiusMin\":%.12lf,  \"RadiusMax\":%.12lf",
+				snprintf(scratchString, scratchStringLength,
+					",  \"RadiusMin\":%.9lf,  \"RadiusMax\":%.9lf",
 					pathStatP->radiusMin / tlngP->edgeLength,
 					pathStatP->radiusMax / tlngP->edgeLength
-				);  // sprintf()
+				);  // snprintf()
 				stringClean(scratchString);
 				(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 			}  // Closed
@@ -238,29 +141,49 @@ void pathStat_export(
 				// These strings are intended to be unique range names for creation and use within Excel (Formula > Defined Names > Create from Selection).
 				(*numCharsThisFileP) += fprintf(fp,
 					"PthStat_%02" PRIi8 ".TilingId"  "\tPthStat_%02" PRIi8 ".PathStatId"  "\tPthStat_%02" PRIi8 ".PathClosed"  "\tPthStat_%02" PRIi8 ".PathLength"  "\tPthStat_%02" PRIi8 ".Pointy"  "\tPthStat_%02" PRIi8 ".Rank"
-					"\tPthStat_%02" PRIi8 ".NumPaths"  "\tPthStat_%02" PRIi8 ".MaxNumThisFats"  "\tPthStat_%02" PRIi8 ".MaxNumThisThins"  "\tPthStat_%02" PRIi8 ".MaxNumDeepFats"  "\tPthStat_%02" PRIi8 ".MaxNumDeepThins"
+					"\tPthStat_%02" PRIi8 ".NumPaths"  "\tPthStat_%02" PRIi8 ".PathId_First"  "\tPthStat_%02" PRIi8 ".PathId_Last"
 					"\tPthStat_%02" PRIi8 ".WidthMax"  "\tPthStat_%02" PRIi8 ".HeightMax"  "\tPthStat_%02" PRIi8 ".RadiusMin"  "\tPthStat_%02" PRIi8 ".RadiusMax"
+					"\tPthStat_%02" PRIi8 ".MaxNumThisFats"  "\tPthStat_%02" PRIi8 ".MaxNumThisThins"  "\tPthStat_%02" PRIi8 ".MaxNumDeepFats"  "\tPthStat_%02" PRIi8 ".MaxNumDeepThins"
 					"\tPthStat_%02" PRIi8 ".InteriorsConsistent",
 					tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId,
-					tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId,
+					tlngP->tilingId, tlngP->tilingId, tlngP->tilingId,
+					tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId,
 					tlngP->tilingId, tlngP->tilingId, tlngP->tilingId, tlngP->tilingId,
 					tlngP->tilingId
 				);  // fprintf()
 			}  // if( NULL == pathStatP )
 			else
 			{
-				(*numCharsThisFileP) += fprintf(fp, "%" PRIi8  "\t%hi"  "\t%s"  "\t%li"  "\t%s"  "\t%" PRIi8  "\t%li",
+				(*numCharsThisFileP) += fprintf(fp, "%" PRIi8  "\t%hi"  "\t%s"  "\t%li"  "\t%s"  "\t%" PRIi8  "\t%li"  "\t%li"  "\t%li",
 					tlngP->tilingId,
 					pathStatP->pathStatId,
 					pathStatP->pathClosed ? "TRUE" : "FALSE",
 					pathStatP->pathLength,
 					( pathStatP->pathClosed  &&  5==pathStatP->pathLength ) ? (pathStatP->pointy?"TRUE":"FALSE") : "#N/A",  // #N/A as Excel awkward about CountIfs() blanks.
-					pathStatP->pathClosedTypeNum,
-					pathStatP->numPaths
+					pathStatP->pathRank,
+					pathStatP->numPaths,
+					pathStatP->pathId_First,
+					pathStatP->pathId_Last
 				);  // fprintf()
+
+				snprintf(scratchString, scratchStringLength,
+					"\t%.9lf\t%.9lf",
+					pathStatP->widthMax  / tlngP->edgeLength,
+					pathStatP->heightMax / tlngP->edgeLength
+				);  // snprintf()
+				stringClean(scratchString);
+				(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 
 				if( pathStatP->pathClosed)
 				{
+					snprintf(scratchString, scratchStringLength,
+						"\t%.9lf\t%.9lf",
+						pathStatP->radiusMin / tlngP->edgeLength,
+						pathStatP->radiusMax / tlngP->edgeLength
+					);  // snprintf()
+					stringClean(scratchString);
+					(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+
 					(*numCharsThisFileP) += fprintf(fp,
 						"\t%li"  "\t%li"  "\t%li"  "\t%li",
 						pathStatP->insideThis_MaxNumFats,
@@ -268,16 +191,6 @@ void pathStat_export(
 						pathStatP->insideDeep_MaxNumFats,
 						pathStatP->insideDeep_MaxNumThins
 					);  // fprintf()
-
-					sprintf(scratchString,
-						"\t%.12lf\t%.12lf\t%.12lf\t%.12lf",
-						pathStatP->widthMax  / tlngP->edgeLength,
-						pathStatP->heightMax / tlngP->edgeLength,
-						pathStatP->radiusMin / tlngP->edgeLength,
-						pathStatP->radiusMax / tlngP->edgeLength
-					);  // sprintf()
-					stringClean(scratchString);
-					(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 
 					(*numCharsThisFileP) += fprintf(fp,
 						"\t%s",
@@ -289,8 +202,8 @@ void pathStat_export(
 				}
 				else  // re open paths
 					(*numCharsThisFileP) += fprintf(fp,
+						"\t#N/A"  "\t#N/A"                      // radiusMin, radiusMax
 						"\t#N/A"  "\t#N/A"  "\t#N/A"  "\t#N/A"  // inside..._MaxNum...
-						"\t#N/A"  "\t#N/A"  "\t#N/A"  "\t#N/A"  // radiusMin, radiusMax, widthMax, heightMax
 						"\tOpen"  // InteriorsConsistent. String rather than Boolean faciltates Excel AND() function.
 					);  // fprintf()
 			}  // pathStatP is or isn't NULL

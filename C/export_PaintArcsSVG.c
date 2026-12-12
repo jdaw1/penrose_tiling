@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_PaintArcsSVG.c, in PenroseC
 
@@ -109,7 +109,7 @@ void tiling_export_PaintArcsSVG(
 
 	// Output preamble
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<svg width='%.4lf' height='%.4lf' viewBox='%.9lf %.9lf %.9lf %.9lf'",
 		displayWidth,
 		displayWidth * (actual_yMax - actual_yMin) / (actual_xMax - actual_xMin),
@@ -117,7 +117,7 @@ void tiling_export_PaintArcsSVG(
 		(-actual_yMax) / tlngP->edgeLength,  // This applied before reflection, so needs -yMax.
 		(actual_xMax - actual_xMin) / tlngP->edgeLength,
 		(actual_yMax - actual_yMin) / tlngP->edgeLength
-	);  // sprintf()
+	);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,
 		"%s preserveAspectRatio='xMidYMid meet' id='Penrose_Arcs_%02" PRIi8 "' xmlns='http://www.w3.org/2000/svg'>\n",
@@ -132,30 +132,30 @@ void tiling_export_PaintArcsSVG(
 		TextLicence, TextURL, TextAuthor  // Do not stringClean() these.
 	);  // fprintf()
 	(*numLinesThisFileP) += 2 ;
-	sprintf(scratchString, tlngP->edgeLength >= 0.1 ? "%.15lf" : "%.15E", tlngP->edgeLength);
+	snprintf(scratchString, scratchStringLength, tlngP->edgeLength >= 0.1 ? "%.15lf" : "%.15E", tlngP->edgeLength);
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp,  "<!-- EdgeLength = %s -->\n",  scratchString);
 	(*numLinesThisFileP) ++;
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<!-- Browser fail for large SVG? Bug report at https://issues.chromium.org/issues/390969197 -->\n"
 		"\n"
 		"<g transform='scale(1,-1)'> <!-- PostScript and Excel positive y goes up the page, SVG it goes down. This reflection makes SVG behave as PostScript and Excel. -->\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 	if( exportQ(boundingPath, SVG_arcs, tlngP, *numLinesThisFileP) )
 	{
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"<!-- This path traces the outside of the rhombi, intended to be fill'able as a background colour to the arcs. -->\n"
 			"<!-- The viewBox is almost tight to the arcs, but is a slight subset of the rhombi. -->\n"
 			"<!-- If, as default, filling this path with a neutral background colour, e.g. white, it works as-is. -->\n"
 			"<!-- But if manually editing so that path stroke'd, or fill'd dramatically, then slightly enlarge the viewBox. -->\n"
 			"<!-- Enlargement amount depends on whether vector-effect='non-scaling-stroke', on stroke-width, and slightly on stroke-linejoin. -->\n"
 			"<path fill='#FFF'  stroke='none' vector-effect='non-scaling-stroke' stroke-width='2px' stroke-linejoin='round'  d='\n"
-		);  // sprintf()
+		);  // snprintf()
 		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 		(*numLinesThisFileP) += newlinesInString(scratchString);
 		tiling_export_PaintBoundary(
@@ -173,7 +173,7 @@ void tiling_export_PaintArcsSVG(
 	(*numCharsThisFileP) += fprintf(fp, "<g transform='scale(0.5)'> <!-- 1/2, so that all arc radii are precisely 1, lessening file size -->\n\n");
 	(*numLinesThisFileP) += 2 ;
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"<style>\n"
 			"\t.sf {stroke: #000;  stroke-width: 0.1;  paint-order: fill stroke markers;} <!-- sf = stroke's formatting -->\n"
 			"\t.c5r_o  {fill: #FFF;}\n"
@@ -194,7 +194,7 @@ void tiling_export_PaintArcsSVG(
 
 			"\t.cBig   {fill: #FFF;}\n"
 		"</style>\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
@@ -204,18 +204,18 @@ void tiling_export_PaintArcsSVG(
 	{
 		pathP = &(tlngP->path[pathId]);
 
-		if( (! pathP->pathClosed)  ||  pathP->pathClosedTypeNum < 2 )  // open, or 5r. But 5 closed passes.
+		if( (! pathP->pathClosed)  ||  pathP->pathRank < 2 )  // open, or 5r. But 5 closed passes.
 			break ;
 
-		boundaryAdjustment  =  tlngP->edgeLength * ( 0 == pathP->pathClosedTypeNum % 2  ?  0.691  :  -0.49998 );  // 1.5 - cos(36), with a small machine-precision wobble.
-		if( (! pathP->pathVeryClosed)  // Close to edge, such that arc might not be complete
+		boundaryAdjustment  =  tlngP->edgeLength * ( 0 == pathP->pathRank % 2  ?  0.691  :  -0.49998 );  // 1.5 - cos(36), with a small machine-precision wobble.
+		if( (! pathP->arcLoopGood)  // Close to edge, such that arc might not be complete
 		||  tlngP->rhombi[ pathP->xMin_rhId ].xMin  -  boundaryAdjustment > actual_xMax
 		||  tlngP->rhombi[ pathP->xMax_rhId ].xMax  +  boundaryAdjustment < actual_xMin
 		||  tlngP->rhombi[ pathP->yMin_rhId ].yMin  -  boundaryAdjustment > actual_yMax
 		||  tlngP->rhombi[ pathP->yMax_rhId ].yMax  +  boundaryAdjustment < actual_yMin )
 			continue;  // pathId loop
 
-		if( 1 == pathP->pathClosedTypeNum % 2 )
+		if( 1 == pathP->pathRank % 2 )
 		{
 			rhIdStart = rhId = pathP->rhId_PathCentreClosest;
 			rhP = &(tlngP->rhombi[rhIdStart]);
@@ -258,7 +258,7 @@ void tiling_export_PaintArcsSVG(
 			(*numCharsThisFileP) += fprintf(fp, ", ShortestOuter=%li", pathP->pathId_ShortestOuter);
 		if( pathP->pathId_LongestInner  >= 0 )
 			(*numCharsThisFileP) += fprintf(fp, ", LongestInner=%li" , pathP->pathId_LongestInner );
-		sprintf(scratchString,  ", centreX=%.9lf, centreY=%.9lf",  pathP->centre.x,  pathP->centre.y);
+		snprintf(scratchString, scratchStringLength,  ", centreX=%.9lf, centreY=%.9lf",  pathP->centre.x,  pathP->centre.y);
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fprintf(fp, "%s -->\n", scratchString);
 		(*numLinesThisFileP) ++ ;
@@ -273,10 +273,10 @@ void tiling_export_PaintArcsSVG(
 		else
 			(*numCharsThisFileP) += fprintf(fp, "<path class='cBig sf'");
 
-		sprintf(scratchString, " d='M %.9lf %.9lf\n",
+		snprintf(scratchString, scratchStringLength, " d='M %.9lf %.9lf\n",
 			( (edgeN ? rhP->north.x : rhP->south.x)  +  (edgeE ? rhP->east.x : rhP->west.x) ) / tlngP->edgeLength,
 			( (edgeN ? rhP->north.y : rhP->south.y)  +  (edgeE ? rhP->east.y : rhP->west.y) ) / tlngP->edgeLength
-		);  // sprintf()
+		);  // snprintf()
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fprintf(fp, "%s",scratchString);
 		(*numLinesThisFileP) ++ ;
@@ -303,20 +303,20 @@ void tiling_export_PaintArcsSVG(
 
 			// https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths#arcs
 			// A rx ry x-axis-rotation large-arc-flag sweep-flag x y
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"\t%s1 1 0 0 %i %.9lf %.9lf",
 				firstArc ? "A " : "",
 				edgeN == edgeE ? 1 : 0,
 				( (edgeN ? rhP->south.x : rhP->north.x) + (edgeE ? rhP->east.x : rhP->west.x) ) / tlngP->edgeLength,
 				( (edgeN ? rhP->south.y : rhP->north.y) + (edgeE ? rhP->east.y : rhP->west.y) ) / tlngP->edgeLength
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp, "%s\n",scratchString);
 			(*numLinesThisFileP) ++;
 			firstArc = false;
 
 			foundNeighbour = false;
-			for( nghbrNum = 0  ;  nghbrNum < rhP->numNeighbours  ;  nghbrNum++ )  // VeryClosed  ==>  4==numNeighbours
+			for( nghbrNum = 0  ;  nghbrNum < rhP->numNeighbours  ;  nghbrNum++ )  // ArcLoopGood  ==>  4==numNeighbours
 			{
 				if( edgeN != rhP->neighbours[nghbrNum].touchesN  // Because exit N|S is opposite to entry N|S
 				&&  edgeE == rhP->neighbours[nghbrNum].touchesE )
@@ -334,14 +334,16 @@ void tiling_export_PaintArcsSVG(
 			if( ! foundNeighbour )
 			{
 				fprintf(stderr,
-					"tiling_export_PaintArcsPS(): !!! impossible failure to find neighbour, pathId=%li, rhId=%li, numNeighbours=%" PRIi8 " !!!\n",
+					"tiling_export_PaintArcsSVG(): !!! impossible failure to find neighbour, pathId=%li, rhId=%li, numNeighbours=%" PRIi8 " !!!\n",
 					pathId, rhId, rhP->numNeighbours
 				);  // fprintf()
 				fflush(stderr);
 				fflush(fp);
 				fclose(fp);
+				if( NULL != arcdEast ) {free(arcdEast);  arcdEast = NULL;}
+				if( NULL != arcdWest ) {free(arcdWest);  arcdWest = NULL;}
 				exit(EXIT_FAILURE);
-			}
+			}  //  ! foundNeighbour
 
 		}  // do
 		while( rhIdStart != rhId  ||  edgeStartE != edgeE);
@@ -386,7 +388,7 @@ void tiling_export_PaintArcsSVG(
 				y = (rhP->east.y + rhP->south.y) / tlngP->edgeLength;
 				if( fabs(currentpoint.x - x) > 4E-10  ||  fabs(currentpoint.y - y)  > 4E-10 )
 				{
-					sprintf(scratchString, "M %.9lf %.9lf ", x, y);
+					snprintf(scratchString, scratchStringLength, "M %.9lf %.9lf ", x, y);
 					stringClean(scratchString);
 					(*numCharsThisFileP) += fprintf(fp, "\t%s",scratchString);
 				}
@@ -394,7 +396,7 @@ void tiling_export_PaintArcsSVG(
 					(*numCharsThisFileP) += fprintf(fp, "\t");
 				currentpoint.x = (rhP->east.x + rhP->north.x) / tlngP->edgeLength;
 				currentpoint.y = (rhP->east.y + rhP->north.y) / tlngP->edgeLength;
-				sprintf(scratchString, "A 1 1 0 0 0 %.9lf %.9lf", currentpoint.x, currentpoint.y);
+				snprintf(scratchString, scratchStringLength, "A 1 1 0 0 0 %.9lf %.9lf", currentpoint.x, currentpoint.y);
 				stringClean(scratchString);
 				(*numCharsThisFileP) += fprintf(fp, "%s\n",scratchString);
 				(*numLinesThisFileP) ++;
@@ -406,7 +408,7 @@ void tiling_export_PaintArcsSVG(
 				y = (rhP->west.y + rhP->north.y) / tlngP->edgeLength;
 				if( fabs(currentpoint.x - x) > 4E-10  ||  fabs(currentpoint.y - y)  > 4E-10 )
 				{
-					sprintf(scratchString, "M %.9lf %.9lf ", x, y);
+					snprintf(scratchString, scratchStringLength, "M %.9lf %.9lf ", x, y);
 					stringClean(scratchString);
 					(*numCharsThisFileP) += fprintf(fp, "\t%s",scratchString);
 				}
@@ -414,7 +416,7 @@ void tiling_export_PaintArcsSVG(
 					(*numCharsThisFileP) += fprintf(fp, "\t");
 				currentpoint.x = (rhP->west.x + rhP->south.x) / tlngP->edgeLength;
 				currentpoint.y = (rhP->west.y + rhP->south.y) / tlngP->edgeLength;
-				sprintf(scratchString, "A 1 1 0 0 0 %.9lf %.9lf", currentpoint.x, currentpoint.y);
+				snprintf(scratchString, scratchStringLength, "A 1 1 0 0 0 %.9lf %.9lf", currentpoint.x, currentpoint.y);
 				stringClean(scratchString);
 				(*numCharsThisFileP) += fprintf(fp, "%s\n",scratchString);
 				(*numLinesThisFileP) ++;

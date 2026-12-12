@@ -18,28 +18,20 @@
 /YMax 45.978713764 def
 /RadiusMax 45.978713764 def
 /RadiusShortOpen 32.652475842 def
-/DataAsOf (D:20260830135126) def
-/SecondsToStartExportFromStartFirstTiling 0.019220 def
-/SecondsToStartExportFromStartThisTiling 0.019220 def
+/DataAsOf (D:20261212105646) def
+/SecondsToStartExportFromStartFirstTiling 0.013875 def
+/SecondsToStartExportFromStartThisTiling 0.013875 def
 /InternalToC_EdgeLength 0.05572809000084125 def
 /Licence (GNU General Public License, Version 3, 29 June 2007) def
 /URL (https://github.com/jdaw1/penrose_tiling/) def
 /Author (Julian D. A. Wiseman of www.jdawiseman.com) def
-/WantedPostScriptCentreX 7.832076748 def
-/WantedPostScriptCentreY 0 def
-/WantedPostScriptHalfWidth 925.214413118 def
-/WantedPostScriptHalfHeight 1332.30875489 def
-/WantedPostScriptAspect 1.44 def
-/wantedPostScriptNumRhombi 6210 def
-/wantedPostScriptNumPaths 454 def
-
 
 % Next four user changeable, for zoom. Commented suggestions are:  original enclosing all tiles;  maximum elegant area,
 % enclosing the 1 closed path of length 215 and the 6 of length 55;  and for my kitchen.
-/ToPaint_XMin -44 def  % -44  or  -33.623143  or  -57.5  % Last column works with my kitchen, tilingId==9.
-/ToPaint_XMax  44 def  %  44  or   26.648170  or  -10.0
-/ToPaint_YMin -38 def  % -38  or  -36.061289  or  -53.0
-/ToPaint_YMax  46 def  %  46  or   34.097764  or   17.0
+/ToPaint_XMin -44 def  % -44  or  -33.656505  or  -57.5  % Last column works with my kitchen, tilingId==9.
+/ToPaint_XMax  44 def  %  44  or   33.656505  or  -10.0
+/ToPaint_YMin -38 def  % -38  or  -32.306984  or  -53.0
+/ToPaint_YMax  46 def  %  46  or   34.425018  or   17.0
 
 
 
@@ -52,14 +44,13 @@
 /Actual_XMax  XMax ToPaint_XMax  2 copy gt {exch} if pop  def
 /Actual_YMax  YMax ToPaint_YMax  2 copy gt {exch} if pop  def
 /ScaleFactor
-	PageWidth  Margin 2 mul sub  Actual_XMax Actual_XMin sub  div  % Tight-fiting x.
-	PageHeight Margin 2 mul sub  Actual_YMax Actual_YMin sub  div  % Tight-fiting y.
+	PageWidth  Margin 2 mul sub  Actual_XMax Actual_XMin sub  div  % Tight-fitting x.
+	PageHeight Margin 2 mul sub  Actual_YMax Actual_YMin sub  div  % Tight-fitting y.
 	2 copy gt {exch} if pop  % Lesser of them.
 	% pop 150  % For endpapers, on A3, with TilingId=9,  perhaps choose X -3.4 to 2.4,  Y -4 to 4,  then scaling of 150. But YMMV.
 def  % /ScaleFactor. User alterable. Could be of form "6 EdgeLength div", making an edge be 6pt on the paper.
-/R 0.5 def
 
-/LongestPathToBeFilled 215 def  % User alterable If being increased, might need to add more colours to PaintPath
+/LongestPathToBeFilled 855 def  % User alterable. If being increased, might need to add more colours to PaintPath.
 
 
 /OnPageTileCentreX PageWidth  0.5 mul def  % User alterable. This has tiling positioned wrt centre of paper page.
@@ -68,7 +59,7 @@ def  % /ScaleFactor. User alterable. Could be of form "6 EdgeLength div", making
 << /PageSize [PageWidth PageHeight] >> setpagedevice
 /PaperMatrix matrix currentmatrix def
 OnPageTileCentreX OnPageTileCentreY translate   ScaleFactor dup scale
-Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  % User alterable. Optional specification of which point in tiling is to be in the specifed point of page.
+Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  % User alterable. Optional specification of which point in tiling is to be in the specified point of page.
 % 0 rotate  % User alterable. Optional rotation, angle in degrees, positive rotating image anti-clockise. By default commented out.
 /TileMatrix matrix currentmatrix def
 
@@ -83,7 +74,7 @@ Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translat
 } bind def  % StrokeMulti
 
 mark
-	/CreationDate (D:20260830135126)
+	/CreationDate (D:20261212105646)
 	/Title (Penrose tiling)
 	/Author (Julian D. A. Wiseman)
 	/Subject (http://github.com/jdaw1/penrose_tiling/)
@@ -96,8 +87,8 @@ mark
 {
 	1 dict begin  dup type cvlit /Type exch def
 	1 {
-		Type /integertype  eq {11 string cvs exit ( ) Concatenate} if
-		Type /realtype     eq {16 string cvs exit ( ) Concatenate} if
+		Type /integertype  eq {11 string cvs exit} if
+		Type /realtype     eq {16 string cvs exit} if
 		Type /nametype     eq {dup length string cvs exit} if
 		Type /stringtype   eq {exit} if
 		Type /booleantype  eq {5 string cvs exit} if
@@ -130,6 +121,66 @@ mark
 	end
 } bind def  % /ConcatenateToMark
 
+
+
+
+% Computes the path of a glyph, with the charpath-style boolean flag, moving the currentpoint as if after a show.
+/GlyphPathMoveto
+{
+	2 dict begin
+	/bln exch def
+	/GlyphNameThis exch def
+	currentfont
+	currentfont length dict begin
+	currentfont {1 index /FID ne {def} {pop pop} ifelse} forall
+	/Encoding [ 256 {/.notdef} repeat ] def
+	Encoding 97 GlyphNameThis put  % ASCII a = 97
+	currentdict
+	end
+	/TemporaryFont exch definefont pop
+	/TemporaryFont 1 selectfont
+	currentpoint exch (a) stringwidth pop add exch
+	(a) bln charpath % (a) has been redefined
+	moveto
+	setfont
+	/TemporaryFont undefinefont
+	end
+} bind def  % /GlyphPathMoveto
+
+% http://groups.google.com/g/comp.lang.postscript/c/hZmiLPonDl8  "Possible bug in Mac Distiller's charpath?", 16 Feb 2008
+% There is a current point.
+% CompoundString bool  CharPathGeneral  -
+/CharPathGeneral
+{
+	2 dict begin
+	/bln exch def
+	/param exch def
+	1 {
+		/param load xcheck {[ param ]     bln CharPathGeneral         exit} if  % executable
+		param type /arraytype  eq {param {bln CharPathGeneral} forall exit} if  % array
+		param type /stringtype eq {param  bln                charpath exit} if  % string
+		param type /nametype   eq {param  bln GlyphPathMoveto         exit} if  % glyph
+		(
+CharPathGeneral: type error. Continuing.) = param == (
+) =
+	} repeat  % 1
+	end
+} bind def  % /CharPathGeneral
+
+/StringWidthGeneral {gsave nulldevice 0 0 moveto true CharPathGeneral currentpoint pop grestore} bind def
+
+% FontName FontSize CompoundString  ShowOutlined  -
+/ShowOutlined
+{
+	3 dict begin
+	/CompoundString exch def  /FontSize exch def  /FontName exch def
+	FontName FontSize selectfont
+	CompoundString true CharPathGeneral
+	gsave FontSize 8 div setlinewidth 1 setgray 1 setlinejoin stroke grestore 0 setgray fill
+	end
+} bind def  % /ShowOutlined
+
+
 () =
 /NumRhombi NumFats NumThins add def
 [/TilingId /DataAsOf /NumFats /NumThins /NumRhombi /EdgeLength  /XMin /XMax /YMin /YMax  /ToPaint_XMin /ToPaint_XMax /ToPaint_YMin /ToPaint_YMax]
@@ -143,7 +194,7 @@ mark   (PageHeight = ) PageHeight (pt = ) PageHeight 72 div (" = ) PageHeight 12
 mark (T, B, L, and R margins each = ) Margin (pt = ) Margin 72 div (" = ) Margin 127 mul 360 div (mm) ConcatenateToMark =
 mark (ScaleFactor = ) ScaleFactor ConcatenateToMark =
 mark (On paper, length of an edge is ) EdgeLength ScaleFactor mul (pt = ) 1 index 72 div (" = 1"/) 1 2 index div ( = ) 5 index 127 mul 360 div (mm = 1mm/) 1 2 index div ConcatenateToMark =
-mark (Actual_XMin = ) Actual_XMin (;  Actual_XMax = ) Actual_XMax (;  Actual_YMin = ) Actual_YMin (;  Actual_YMax = ) Actual_YMax ConcatenateToMark =
+
 
 false  % Testing
 {
@@ -156,6 +207,11 @@ false  % Testing
 	grestore
 } if   % Testing
 
+
+/ColouredPaintCounts << >> def
+/ColouredPaintCounts_Append {//ColouredPaintCounts exch 2 copy known {2 copy get 1 add} {1} ifelse put} bind def
+
+/R 0.5 def
 
 /PaintPath
 {
@@ -176,14 +232,20 @@ false  % Testing
 		1 {
 			LengthsGoingOut 0 get  //LongestPathToBeFilled  gt {exit} if
 			LengthsGoingOut length 2 mod 0 eq       {gsave 0 0 0 0 setcmykcolor fill grestore exit} if
+
+			LengthsGoingOut 0 get  ColouredPaintCounts_Append
+
 			% Because of odd-even rules, colours never touch +-2 that are strictly longer than 5. All other pairs can neighbour.
-			%                                  Cyan Mgnt Ylw Blk
-			LengthsGoingOut 0 get   5 eq {gsave 1    0.6  0  0.4  setcmykcolor fill grestore exit} if  % Dark blue
-			LengthsGoingOut 0 get  15 eq {gsave 0    1    1  0.3  setcmykcolor fill grestore exit} if  % Dark red
-			LengthsGoingOut 0 get  25 eq {gsave 1    0    1  0    setcmykcolor fill grestore exit} if  % Green
-			LengthsGoingOut 0 get  55 eq {gsave 0    0.2  1  0    setcmykcolor fill grestore exit} if  % Yellow-gold
-			LengthsGoingOut 0 get 105 eq {gsave 0.7  0    0  0    setcmykcolor fill grestore exit} if  % Light cyan
-			LengthsGoingOut 0 get 215 eq {gsave 0    0.1  0  0.3  setcmykcolor fill grestore exit} if  % Grey-grey-red
+			%                                   Cyan Mgnt Ylw  Blk
+			LengthsGoingOut 0 get    5 eq {gsave 1    0.6  0   0.4  setcmykcolor fill grestore exit} if  % Dark blue
+			LengthsGoingOut 0 get   15 eq {gsave 0    1    1   0.3  setcmykcolor fill grestore exit} if  % Dark red
+			LengthsGoingOut 0 get   25 eq {gsave 1    0    1   0    setcmykcolor fill grestore exit} if  % Green
+			LengthsGoingOut 0 get   55 eq {gsave 0    0.2  1   0    setcmykcolor fill grestore exit} if  % Yellow-gold
+			LengthsGoingOut 0 get  105 eq {gsave 0.7  0    0   0    setcmykcolor fill grestore exit} if  % Light cyan
+			LengthsGoingOut 0 get  215 eq {gsave 0    0.25 0   0.3  setcmykcolor fill grestore exit} if  % Grey-grey-red
+			LengthsGoingOut 0 get  425 eq {gsave 0    0.6  1   0.1  setcmykcolor fill grestore exit} if  % Orange
+			LengthsGoingOut 0 get  855 eq {gsave 0.5  0.2  0   0.2  setcmykcolor fill grestore exit} if  % Metallic blue-grey
+			LengthsGoingOut 0 get 1705 eq {gsave 0.5  0    0.5 0.5  setcmykcolor fill grestore exit} if  % Dark green
 			% This list needs to go as far as LongestPathToBeFilled ==> bigger LongestPathToBeFilled can require more colours here.
 		} repeat  % 1, as exit'able.
 		StrokeMulti
@@ -284,7 +346,7 @@ false  % Testing
 -13.037276677 35.88854382 lineto  % 3782n
 -13.988333193 36.197560814 lineto  % 3779w
 -14.576118445 35.38854382 lineto  % 3779s
--15.527174962 35.079526826 lineto  % 3928e
+-15.527174962 35.079526826 lineto  % 3927e
 -16.114960214 34.270509831 lineto  % 3939s
 -17.06601673 33.961492837 lineto  % 3292e
 -17.06601673 32.961492837 lineto  % 3292n
@@ -292,12 +354,12 @@ false  % Testing
 -18.604858499 32.461492837 lineto  % 3843s
 -19.555915015 32.152475842 lineto  % 3845e
 -19.555915015 31.152475842 lineto  % 3845n
--20.506971531 31.461492837 lineto  % 3703w
--21.094756784 30.652475842 lineto  % 3703s
+-20.506971531 31.461492837 lineto  % 3693w
+-21.094756784 30.652475842 lineto  % 3693s
 -22.0458133 30.343458848 lineto  % 4010e
--22.633598552 29.534441854 lineto  % 4035s
--23.584655069 29.225424859 lineto  % 3693e
--23.584655069 28.225424859 lineto  % 3693n
+-22.633598552 29.534441854 lineto  % 4034s
+-23.584655069 29.225424859 lineto  % 3703e
+-23.584655069 28.225424859 lineto  % 3703n
 -24.535711585 28.534441854 lineto  % 3837w
 -25.123496837 27.725424859 lineto  % 3837s
 -26.074553353 27.416407865 lineto  % 3839e
@@ -305,7 +367,7 @@ false  % Testing
 -27.02560987 26.725424859 lineto  % 3375w
 -27.613395122 25.916407865 lineto  % 3375s
 -28.564451638 25.607390871 lineto  % 4126e
--29.152236891 24.798373876 lineto  % 4145s
+-29.152236891 24.798373876 lineto  % 4143s
 -30.103293407 24.489356882 lineto  % 3774e
 -30.103293407 23.489356882 lineto  % 3774n
 -31.054349923 23.798373876 lineto  % 3771w
@@ -352,8 +414,8 @@ false  % Testing
 -38.160773514 -2.927050983 lineto  % 3750s
 -38.160773514 -3.927050983 lineto  % 5154e
 -37.572988262 -4.736067977 lineto  % 5202s
--37.572988262 -5.736067977 lineto  % 3207e
--36.621931745 -6.045084972 lineto  % 3207n
+-37.572988262 -5.736067977 lineto  % 3124e
+-36.621931745 -6.045084972 lineto  % 3124n
 -37.209716998 -6.854101966 lineto  % 3819w
 -36.621931745 -7.663118961 lineto  % 3819s
 -36.621931745 -8.663118961 lineto  % 3821e
@@ -368,8 +430,8 @@ false  % Testing
 -34.13203346 -15.326237921 lineto  % 3813s
 -34.13203346 -16.326237921 lineto  % 3815e
 -33.180976944 -16.635254916 lineto  % 3815n
--33.768762196 -17.44427191 lineto  % 3124w
--33.180976944 -18.253288904 lineto  % 3124s
+-33.768762196 -17.44427191 lineto  % 3207w
+-33.180976944 -18.253288904 lineto  % 3207s
 -33.180976944 -19.253288904 lineto  % 5664e
 -32.593191692 -20.062305899 lineto  % 5712s
 -32.593191692 -21.062305899 lineto  % 3739e
@@ -477,12 +539,12 @@ false  % Testing
 31.054349923 -25.798373876 lineto  % 3520w
 31.054349923 -24.798373876 lineto  % 3520s
 31.642135175 -23.989356882 lineto  % 5859e
-31.642135175 -22.989356882 lineto  % 5825s
+31.642135175 -22.989356882 lineto  % 5824s
 32.229920428 -22.180339887 lineto  % 3746e
 31.642135175 -21.371322893 lineto  % 3746n
 32.593191692 -21.062305899 lineto  % 3743w
 32.593191692 -20.062305899 lineto  % 3743s
-33.180976944 -19.253288904 lineto  % 5725e
+33.180976944 -19.253288904 lineto  % 5726e
 33.180976944 -18.253288904 lineto  % 5691s
 33.768762196 -17.44427191 lineto  % 3291e
 33.180976944 -16.635254916 lineto  % 3291n
@@ -525,7 +587,7 @@ false  % Testing
 43.140570084 11.399186938 lineto  % 3759w
 43.140570084 12.399186938 lineto  % 3759s
 43.728355336 13.208203932 lineto  % 4567e
-newpath  % gsave 0.8 setgray fill grestore 0.4 setgray 1 setlinejoin PaperMatrix setmatrix 1.92 setlinewidth stroke 
+1 setgray fill  % gsave 0.8 setgray fill grestore 0.4 setgray 1 setlinejoin PaperMatrix setmatrix 1.92 setlinewidth stroke 
 
 TileMatrix setmatrix  0.475528258 7.317627458 moveto  % pathId=0, length=215
 0 7.472135955 R -18 90 arc
@@ -4376,40 +4438,7 @@ TileMatrix setmatrix  -20.619228525 1.463525492 moveto  % pathId=32, length=15
 -21.094756784 1.618033989 R -54 -18 arc
 closepath  -23.133598552 -1.809016994 -19.055915015 2.118033989  32  [ 15 ]  PaintPath
 
-TileMatrix setmatrix  0.475528258 1.463525492 moveto  % pathId=33, length=15, pathId_ShortestOuter=3 of length 55
-0 1.618033989 R -18 90 arc
-0 1.618033989 R 90 198 arc
-0 1.618033989 R -162 -126 arc
--0.587785252 0.809016994 R 54 -54 arcn
--0.587785252 0.809016994 R -54 -162 arcn
--1.538841769 0.5 R 18 54 arc
--1.538841769 0.5 R 54 162 arc
--1.538841769 0.5 R 162 270 arc
--1.538841769 0.5 R -90 -54 arc
--0.951056516 -0.309016994 R 126 18 arcn
--0.951056516 -0.309016994 R 18 -90 arcn
--0.951056516 -1.309016994 R 90 126 arc
--0.951056516 -1.309016994 R 126 234 arc
--0.951056516 -1.309016994 R -126 -18 arc
--0.951056516 -1.309016994 R -18 18 arc
-0 -1 R -162 -270 arcn
-0 -1 R 90 -18 arcn
-0.951056516 -1.309016994 R 162 198 arc
-0.951056516 -1.309016994 R -162 -54 arc
-0.951056516 -1.309016994 R -54 54 arc
-0.951056516 -1.309016994 R 54 90 arc
-0.951056516 -0.309016994 R -90 -198 arcn
-0.951056516 -0.309016994 R 162 54 arcn
-1.538841769 0.5 R -126 -90 arc
-1.538841769 0.5 R -90 18 arc
-1.538841769 0.5 R 18 126 arc
-1.538841769 0.5 R 126 162 arc
-0.587785252 0.809016994 R -18 -126 arcn
-0.587785252 0.809016994 R -126 -234 arcn
-0 1.618033989 R -54 -18 arc
-closepath  -2.038841769 -1.809016994 2.038841769 2.118033989  33  [ 15 55 215 ]  PaintPath
-
-TileMatrix setmatrix  21.570285042 1.463525492 moveto  % pathId=34, length=15
+TileMatrix setmatrix  21.570285042 1.463525492 moveto  % pathId=33, length=15
 21.094756784 1.618033989 R -18 90 arc
 21.094756784 1.618033989 R 90 198 arc
 21.094756784 1.618033989 R -162 -126 arc
@@ -4440,7 +4469,40 @@ TileMatrix setmatrix  21.570285042 1.463525492 moveto  % pathId=34, length=15
 21.682542036 0.809016994 R -18 -126 arcn
 21.682542036 0.809016994 R -126 -234 arcn
 21.094756784 1.618033989 R -54 -18 arc
-closepath  19.055915015 -1.809016994 23.133598552 2.118033989  34  [ 15 ]  PaintPath
+closepath  19.055915015 -1.809016994 23.133598552 2.118033989  33  [ 15 ]  PaintPath
+
+TileMatrix setmatrix  0.475528258 1.463525492 moveto  % pathId=34, length=15, pathId_ShortestOuter=3 of length 55
+0 1.618033989 R -18 90 arc
+0 1.618033989 R 90 198 arc
+0 1.618033989 R -162 -126 arc
+-0.587785252 0.809016994 R 54 -54 arcn
+-0.587785252 0.809016994 R -54 -162 arcn
+-1.538841769 0.5 R 18 54 arc
+-1.538841769 0.5 R 54 162 arc
+-1.538841769 0.5 R 162 270 arc
+-1.538841769 0.5 R -90 -54 arc
+-0.951056516 -0.309016994 R 126 18 arcn
+-0.951056516 -0.309016994 R 18 -90 arcn
+-0.951056516 -1.309016994 R 90 126 arc
+-0.951056516 -1.309016994 R 126 234 arc
+-0.951056516 -1.309016994 R -126 -18 arc
+-0.951056516 -1.309016994 R -18 18 arc
+0 -1 R -162 -270 arcn
+0 -1 R 90 -18 arcn
+0.951056516 -1.309016994 R 162 198 arc
+0.951056516 -1.309016994 R -162 -54 arc
+0.951056516 -1.309016994 R -54 54 arc
+0.951056516 -1.309016994 R 54 90 arc
+0.951056516 -0.309016994 R -90 -198 arcn
+0.951056516 -0.309016994 R 162 54 arcn
+1.538841769 0.5 R -126 -90 arc
+1.538841769 0.5 R -90 18 arc
+1.538841769 0.5 R 18 126 arc
+1.538841769 0.5 R 126 162 arc
+0.587785252 0.809016994 R -18 -126 arcn
+0.587785252 0.809016994 R -126 -234 arcn
+0 1.618033989 R -54 -18 arc
+closepath  -2.038841769 -1.809016994 2.038841769 2.118033989  34  [ 15 55 215 ]  PaintPath
 
 TileMatrix setmatrix  -33.656505202 1.463525492 moveto  % pathId=35, length=15
 -34.13203346 1.618033989 R -18 90 arc
@@ -5990,166 +6052,7 @@ TileMatrix setmatrix  24.060183327 -20.216814396 moveto  % pathId=70, length=5 p
 23.584655069 -20.371322893 R 54 18 arcn
 closepath  20.594756784 -24.489356882 26.574553353 -18.753288904  70  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -3.077683537 -15.826237921 moveto  % pathId=71, length=5 pointy
--3.077683537 -16.326237921 R 90 198 arc
--3.077683537 -16.326237921 R -162 -54 arc
--3.077683537 -16.326237921 R -54 -18 arc
--2.126627021 -16.635254916 R 162 54 arcn
--2.126627021 -16.635254916 R 54 -54 arcn
--1.538841769 -17.44427191 R 126 162 arc
--1.538841769 -17.44427191 R 162 198 arc
--2.489898285 -17.753288904 R 18 -90 arcn
--2.489898285 -17.753288904 R -90 -198 arcn
--3.440954801 -17.44427191 R -18 18 arc
--3.440954801 -17.44427191 R 18 126 arc
--3.440954801 -17.44427191 R 126 234 arc
--3.440954801 -17.44427191 R -126 -90 arc
--3.440954801 -18.44427191 R 90 -18 arcn
--3.440954801 -18.44427191 R -18 -126 arcn
--4.028740053 -19.253288904 R 54 90 arc
--4.028740053 -19.253288904 R 90 126 arc
--4.616525306 -18.44427191 R -54 -162 arcn
--4.616525306 -18.44427191 R -162 -270 arcn
--4.616525306 -17.44427191 R -90 -54 arc
--4.616525306 -17.44427191 R -54 54 arc
--4.616525306 -17.44427191 R 54 162 arc
--4.616525306 -17.44427191 R 162 198 arc
--5.567581822 -17.753288904 R 18 -90 arcn
--5.567581822 -17.753288904 R -90 -198 arcn
--6.518638338 -17.44427191 R -18 18 arc
--6.518638338 -17.44427191 R 18 54 arc
--5.930853086 -16.635254916 R -126 -234 arcn
--5.930853086 -16.635254916 R 126 18 arcn
--4.97979657 -16.326237921 R -162 -126 arc
--4.97979657 -16.326237921 R -126 -18 arc
--4.97979657 -16.326237921 R -18 90 arc
--4.97979657 -16.326237921 R 90 126 arc
--5.567581822 -15.517220927 R -54 -162 arcn
--5.567581822 -15.517220927 R -162 -270 arcn
--5.567581822 -14.517220927 R -90 -54 arc
--5.567581822 -14.517220927 R -54 -18 arc
--4.616525306 -14.826237921 R 162 54 arcn
--4.616525306 -14.826237921 R 54 -54 arcn
--4.028740053 -15.635254916 R 126 162 arc
--4.028740053 -15.635254916 R 162 270 arc
--4.028740053 -15.635254916 R -90 18 arc
--4.028740053 -15.635254916 R 18 54 arc
--3.440954801 -14.826237921 R -126 -234 arcn
--3.440954801 -14.826237921 R 126 18 arcn
--2.489898285 -14.517220927 R -162 -126 arc
--2.489898285 -14.517220927 R -126 -90 arc
--2.489898285 -15.517220927 R 90 -18 arcn
--2.489898285 -15.517220927 R -18 -126 arcn
--3.077683537 -16.326237921 R 54 90 arc
-closepath  -7.018638338 -19.753288904 -1.038841769 -14.017220927  71  [ 5 ]  PaintPath
-
-TileMatrix setmatrix  4.97979657 -15.826237921 moveto  % pathId=72, length=5 pointy
-4.97979657 -16.326237921 R 90 198 arc
-4.97979657 -16.326237921 R -162 -54 arc
-4.97979657 -16.326237921 R -54 -18 arc
-5.930853086 -16.635254916 R 162 54 arcn
-5.930853086 -16.635254916 R 54 -54 arcn
-6.518638338 -17.44427191 R 126 162 arc
-6.518638338 -17.44427191 R 162 198 arc
-5.567581822 -17.753288904 R 18 -90 arcn
-5.567581822 -17.753288904 R -90 -198 arcn
-4.616525306 -17.44427191 R -18 18 arc
-4.616525306 -17.44427191 R 18 126 arc
-4.616525306 -17.44427191 R 126 234 arc
-4.616525306 -17.44427191 R -126 -90 arc
-4.616525306 -18.44427191 R 90 -18 arcn
-4.616525306 -18.44427191 R -18 -126 arcn
-4.028740053 -19.253288904 R 54 90 arc
-4.028740053 -19.253288904 R 90 126 arc
-3.440954801 -18.44427191 R -54 -162 arcn
-3.440954801 -18.44427191 R -162 -270 arcn
-3.440954801 -17.44427191 R -90 -54 arc
-3.440954801 -17.44427191 R -54 54 arc
-3.440954801 -17.44427191 R 54 162 arc
-3.440954801 -17.44427191 R 162 198 arc
-2.489898285 -17.753288904 R 18 -90 arcn
-2.489898285 -17.753288904 R -90 -198 arcn
-1.538841769 -17.44427191 R -18 18 arc
-1.538841769 -17.44427191 R 18 54 arc
-2.126627021 -16.635254916 R -126 -234 arcn
-2.126627021 -16.635254916 R 126 18 arcn
-3.077683537 -16.326237921 R -162 -126 arc
-3.077683537 -16.326237921 R -126 -18 arc
-3.077683537 -16.326237921 R -18 90 arc
-3.077683537 -16.326237921 R 90 126 arc
-2.489898285 -15.517220927 R -54 -162 arcn
-2.489898285 -15.517220927 R -162 -270 arcn
-2.489898285 -14.517220927 R -90 -54 arc
-2.489898285 -14.517220927 R -54 -18 arc
-3.440954801 -14.826237921 R 162 54 arcn
-3.440954801 -14.826237921 R 54 -54 arcn
-4.028740053 -15.635254916 R 126 162 arc
-4.028740053 -15.635254916 R 162 270 arc
-4.028740053 -15.635254916 R -90 18 arc
-4.028740053 -15.635254916 R 18 54 arc
-4.616525306 -14.826237921 R -126 -234 arcn
-4.616525306 -14.826237921 R 126 18 arcn
-5.567581822 -14.517220927 R -162 -126 arc
-5.567581822 -14.517220927 R -126 -90 arc
-5.567581822 -15.517220927 R 90 -18 arcn
-5.567581822 -15.517220927 R -18 -126 arcn
-4.97979657 -16.326237921 R 54 90 arc
-closepath  1.038841769 -19.753288904 7.018638338 -14.017220927  72  [ 5 ]  PaintPath
-
-TileMatrix setmatrix  17.541544988 -15.480746418 moveto  % pathId=73, length=5 pointy
-17.06601673 -15.635254916 R 18 -90 arcn
-17.06601673 -15.635254916 R -90 -198 arcn
-17.06601673 -15.635254916 R 162 126 arcn
-16.478231478 -14.826237921 R -54 54 arc
-16.478231478 -14.826237921 R 54 162 arc
-15.527174962 -14.517220927 R -18 -54 arcn
-15.527174962 -14.517220927 R -54 -90 arcn
-15.527174962 -15.517220927 R 90 198 arc
-15.527174962 -15.517220927 R -162 -54 arc
-16.114960214 -16.326237921 R 126 90 arcn
-16.114960214 -16.326237921 R 90 -18 arcn
-16.114960214 -16.326237921 R -18 -126 arcn
-16.114960214 -16.326237921 R -126 -162 arcn
-15.163903698 -16.635254916 R 18 126 arc
-15.163903698 -16.635254916 R 126 234 arc
-14.576118445 -17.44427191 R 54 18 arcn
-14.576118445 -17.44427191 R 18 -18 arcn
-15.527174962 -17.753288904 R 162 270 arc
-15.527174962 -17.753288904 R -90 18 arc
-16.478231478 -17.44427191 R -162 -198 arcn
-16.478231478 -17.44427191 R 162 54 arcn
-16.478231478 -17.44427191 R 54 -54 arcn
-16.478231478 -17.44427191 R -54 -90 arcn
-16.478231478 -18.44427191 R 90 198 arc
-16.478231478 -18.44427191 R -162 -54 arc
-17.06601673 -19.253288904 R 126 90 arcn
-17.06601673 -19.253288904 R 90 54 arcn
-17.653801982 -18.44427191 R -126 -18 arc
-17.653801982 -18.44427191 R -18 90 arc
-17.653801982 -17.44427191 R -90 -126 arcn
-17.653801982 -17.44427191 R -126 -234 arcn
-17.653801982 -17.44427191 R 126 18 arcn
-17.653801982 -17.44427191 R 18 -18 arcn
-18.604858499 -17.753288904 R 162 270 arc
-18.604858499 -17.753288904 R -90 18 arc
-19.555915015 -17.44427191 R -162 -198 arcn
-19.555915015 -17.44427191 R 162 126 arcn
-18.968129763 -16.635254916 R -54 54 arc
-18.968129763 -16.635254916 R 54 162 arc
-18.017073246 -16.326237921 R -18 -54 arcn
-18.017073246 -16.326237921 R -54 -162 arcn
-18.017073246 -16.326237921 R -162 -270 arcn
-18.017073246 -16.326237921 R 90 54 arcn
-18.604858499 -15.517220927 R -126 -18 arc
-18.604858499 -15.517220927 R -18 90 arc
-18.604858499 -14.517220927 R -90 -126 arcn
-18.604858499 -14.517220927 R -126 -162 arcn
-17.653801982 -14.826237921 R 18 126 arc
-17.653801982 -14.826237921 R 126 234 arc
-17.06601673 -15.635254916 R 54 18 arcn
-closepath  14.076118445 -19.753288904 20.055915015 -14.017220927  73  [ 5 ]  PaintPath
-
-TileMatrix setmatrix  -16.114960214 -15.826237921 moveto  % pathId=74, length=5 pointy
+TileMatrix setmatrix  -16.114960214 -15.826237921 moveto  % pathId=71, length=5 pointy
 -16.114960214 -16.326237921 R 90 198 arc
 -16.114960214 -16.326237921 R -162 -54 arc
 -16.114960214 -16.326237921 R -54 -18 arc
@@ -6200,7 +6103,166 @@ TileMatrix setmatrix  -16.114960214 -15.826237921 moveto  % pathId=74, length=5 
 -15.527174962 -15.517220927 R 90 -18 arcn
 -15.527174962 -15.517220927 R -18 -126 arcn
 -16.114960214 -16.326237921 R 54 90 arc
-closepath  -20.055915015 -19.753288904 -14.076118445 -14.017220927  74  [ 5 ]  PaintPath
+closepath  -20.055915015 -19.753288904 -14.076118445 -14.017220927  71  [ 5 ]  PaintPath
+
+TileMatrix setmatrix  -3.077683537 -15.826237921 moveto  % pathId=72, length=5 pointy
+-3.077683537 -16.326237921 R 90 198 arc
+-3.077683537 -16.326237921 R -162 -54 arc
+-3.077683537 -16.326237921 R -54 -18 arc
+-2.126627021 -16.635254916 R 162 54 arcn
+-2.126627021 -16.635254916 R 54 -54 arcn
+-1.538841769 -17.44427191 R 126 162 arc
+-1.538841769 -17.44427191 R 162 198 arc
+-2.489898285 -17.753288904 R 18 -90 arcn
+-2.489898285 -17.753288904 R -90 -198 arcn
+-3.440954801 -17.44427191 R -18 18 arc
+-3.440954801 -17.44427191 R 18 126 arc
+-3.440954801 -17.44427191 R 126 234 arc
+-3.440954801 -17.44427191 R -126 -90 arc
+-3.440954801 -18.44427191 R 90 -18 arcn
+-3.440954801 -18.44427191 R -18 -126 arcn
+-4.028740053 -19.253288904 R 54 90 arc
+-4.028740053 -19.253288904 R 90 126 arc
+-4.616525306 -18.44427191 R -54 -162 arcn
+-4.616525306 -18.44427191 R -162 -270 arcn
+-4.616525306 -17.44427191 R -90 -54 arc
+-4.616525306 -17.44427191 R -54 54 arc
+-4.616525306 -17.44427191 R 54 162 arc
+-4.616525306 -17.44427191 R 162 198 arc
+-5.567581822 -17.753288904 R 18 -90 arcn
+-5.567581822 -17.753288904 R -90 -198 arcn
+-6.518638338 -17.44427191 R -18 18 arc
+-6.518638338 -17.44427191 R 18 54 arc
+-5.930853086 -16.635254916 R -126 -234 arcn
+-5.930853086 -16.635254916 R 126 18 arcn
+-4.97979657 -16.326237921 R -162 -126 arc
+-4.97979657 -16.326237921 R -126 -18 arc
+-4.97979657 -16.326237921 R -18 90 arc
+-4.97979657 -16.326237921 R 90 126 arc
+-5.567581822 -15.517220927 R -54 -162 arcn
+-5.567581822 -15.517220927 R -162 -270 arcn
+-5.567581822 -14.517220927 R -90 -54 arc
+-5.567581822 -14.517220927 R -54 -18 arc
+-4.616525306 -14.826237921 R 162 54 arcn
+-4.616525306 -14.826237921 R 54 -54 arcn
+-4.028740053 -15.635254916 R 126 162 arc
+-4.028740053 -15.635254916 R 162 270 arc
+-4.028740053 -15.635254916 R -90 18 arc
+-4.028740053 -15.635254916 R 18 54 arc
+-3.440954801 -14.826237921 R -126 -234 arcn
+-3.440954801 -14.826237921 R 126 18 arcn
+-2.489898285 -14.517220927 R -162 -126 arc
+-2.489898285 -14.517220927 R -126 -90 arc
+-2.489898285 -15.517220927 R 90 -18 arcn
+-2.489898285 -15.517220927 R -18 -126 arcn
+-3.077683537 -16.326237921 R 54 90 arc
+closepath  -7.018638338 -19.753288904 -1.038841769 -14.017220927  72  [ 5 ]  PaintPath
+
+TileMatrix setmatrix  4.97979657 -15.826237921 moveto  % pathId=73, length=5 pointy
+4.97979657 -16.326237921 R 90 198 arc
+4.97979657 -16.326237921 R -162 -54 arc
+4.97979657 -16.326237921 R -54 -18 arc
+5.930853086 -16.635254916 R 162 54 arcn
+5.930853086 -16.635254916 R 54 -54 arcn
+6.518638338 -17.44427191 R 126 162 arc
+6.518638338 -17.44427191 R 162 198 arc
+5.567581822 -17.753288904 R 18 -90 arcn
+5.567581822 -17.753288904 R -90 -198 arcn
+4.616525306 -17.44427191 R -18 18 arc
+4.616525306 -17.44427191 R 18 126 arc
+4.616525306 -17.44427191 R 126 234 arc
+4.616525306 -17.44427191 R -126 -90 arc
+4.616525306 -18.44427191 R 90 -18 arcn
+4.616525306 -18.44427191 R -18 -126 arcn
+4.028740053 -19.253288904 R 54 90 arc
+4.028740053 -19.253288904 R 90 126 arc
+3.440954801 -18.44427191 R -54 -162 arcn
+3.440954801 -18.44427191 R -162 -270 arcn
+3.440954801 -17.44427191 R -90 -54 arc
+3.440954801 -17.44427191 R -54 54 arc
+3.440954801 -17.44427191 R 54 162 arc
+3.440954801 -17.44427191 R 162 198 arc
+2.489898285 -17.753288904 R 18 -90 arcn
+2.489898285 -17.753288904 R -90 -198 arcn
+1.538841769 -17.44427191 R -18 18 arc
+1.538841769 -17.44427191 R 18 54 arc
+2.126627021 -16.635254916 R -126 -234 arcn
+2.126627021 -16.635254916 R 126 18 arcn
+3.077683537 -16.326237921 R -162 -126 arc
+3.077683537 -16.326237921 R -126 -18 arc
+3.077683537 -16.326237921 R -18 90 arc
+3.077683537 -16.326237921 R 90 126 arc
+2.489898285 -15.517220927 R -54 -162 arcn
+2.489898285 -15.517220927 R -162 -270 arcn
+2.489898285 -14.517220927 R -90 -54 arc
+2.489898285 -14.517220927 R -54 -18 arc
+3.440954801 -14.826237921 R 162 54 arcn
+3.440954801 -14.826237921 R 54 -54 arcn
+4.028740053 -15.635254916 R 126 162 arc
+4.028740053 -15.635254916 R 162 270 arc
+4.028740053 -15.635254916 R -90 18 arc
+4.028740053 -15.635254916 R 18 54 arc
+4.616525306 -14.826237921 R -126 -234 arcn
+4.616525306 -14.826237921 R 126 18 arcn
+5.567581822 -14.517220927 R -162 -126 arc
+5.567581822 -14.517220927 R -126 -90 arc
+5.567581822 -15.517220927 R 90 -18 arcn
+5.567581822 -15.517220927 R -18 -126 arcn
+4.97979657 -16.326237921 R 54 90 arc
+closepath  1.038841769 -19.753288904 7.018638338 -14.017220927  73  [ 5 ]  PaintPath
+
+TileMatrix setmatrix  18.017073246 -15.826237921 moveto  % pathId=74, length=5 pointy
+18.017073246 -16.326237921 R 90 198 arc
+18.017073246 -16.326237921 R -162 -54 arc
+18.017073246 -16.326237921 R -54 -18 arc
+18.968129763 -16.635254916 R 162 54 arcn
+18.968129763 -16.635254916 R 54 -54 arcn
+19.555915015 -17.44427191 R 126 162 arc
+19.555915015 -17.44427191 R 162 198 arc
+18.604858499 -17.753288904 R 18 -90 arcn
+18.604858499 -17.753288904 R -90 -198 arcn
+17.653801982 -17.44427191 R -18 18 arc
+17.653801982 -17.44427191 R 18 126 arc
+17.653801982 -17.44427191 R 126 234 arc
+17.653801982 -17.44427191 R -126 -90 arc
+17.653801982 -18.44427191 R 90 -18 arcn
+17.653801982 -18.44427191 R -18 -126 arcn
+17.06601673 -19.253288904 R 54 90 arc
+17.06601673 -19.253288904 R 90 126 arc
+16.478231478 -18.44427191 R -54 -162 arcn
+16.478231478 -18.44427191 R -162 -270 arcn
+16.478231478 -17.44427191 R -90 -54 arc
+16.478231478 -17.44427191 R -54 54 arc
+16.478231478 -17.44427191 R 54 162 arc
+16.478231478 -17.44427191 R 162 198 arc
+15.527174962 -17.753288904 R 18 -90 arcn
+15.527174962 -17.753288904 R -90 -198 arcn
+14.576118445 -17.44427191 R -18 18 arc
+14.576118445 -17.44427191 R 18 54 arc
+15.163903698 -16.635254916 R -126 -234 arcn
+15.163903698 -16.635254916 R 126 18 arcn
+16.114960214 -16.326237921 R -162 -126 arc
+16.114960214 -16.326237921 R -126 -18 arc
+16.114960214 -16.326237921 R -18 90 arc
+16.114960214 -16.326237921 R 90 126 arc
+15.527174962 -15.517220927 R -54 -162 arcn
+15.527174962 -15.517220927 R -162 -270 arcn
+15.527174962 -14.517220927 R -90 -54 arc
+15.527174962 -14.517220927 R -54 -18 arc
+16.478231478 -14.826237921 R 162 54 arcn
+16.478231478 -14.826237921 R 54 -54 arcn
+17.06601673 -15.635254916 R 126 162 arc
+17.06601673 -15.635254916 R 162 270 arc
+17.06601673 -15.635254916 R -90 18 arc
+17.06601673 -15.635254916 R 18 54 arc
+17.653801982 -14.826237921 R -126 -234 arcn
+17.653801982 -14.826237921 R 126 18 arcn
+18.604858499 -14.517220927 R -162 -126 arc
+18.604858499 -14.517220927 R -126 -90 arc
+18.604858499 -15.517220927 R 90 -18 arcn
+18.604858499 -15.517220927 R -18 -126 arcn
+18.017073246 -16.326237921 R 54 90 arc
+closepath  14.076118445 -19.753288904 20.055915015 -14.017220927  74  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  10.253485766 -13.303695435 moveto  % pathId=75, length=5 pointy, pathId_ShortestOuter=8 of length 25
 9.95959314 -13.708203932 R 54 -54 arcn
@@ -6573,60 +6635,7 @@ TileMatrix setmatrix  -13.625061929 -8.163118961 moveto  % pathId=81, length=5 p
 -13.625061929 -8.663118961 R 54 90 arc
 closepath  -17.566016730 -12.090169944 -11.586220160 -6.354101966  81  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -6.04311008 -7.817627458 moveto  % pathId=82, length=5 pointy
--6.518638338 -7.972135955 R 18 -90 arcn
--6.518638338 -7.972135955 R -90 -198 arcn
--6.518638338 -7.972135955 R 162 126 arcn
--7.106423591 -7.163118961 R -54 54 arc
--7.106423591 -7.163118961 R 54 162 arc
--8.057480107 -6.854101966 R -18 -54 arcn
--8.057480107 -6.854101966 R -54 -90 arcn
--8.057480107 -7.854101966 R 90 198 arc
--8.057480107 -7.854101966 R -162 -54 arc
--7.469694855 -8.663118961 R 126 90 arcn
--7.469694855 -8.663118961 R 90 -18 arcn
--7.469694855 -8.663118961 R -18 -126 arcn
--7.469694855 -8.663118961 R -126 -162 arcn
--8.420751371 -8.972135955 R 18 126 arc
--8.420751371 -8.972135955 R 126 234 arc
--9.008536623 -9.781152949 R 54 18 arcn
--9.008536623 -9.781152949 R 18 -18 arcn
--8.057480107 -10.090169944 R 162 270 arc
--8.057480107 -10.090169944 R -90 18 arc
--7.106423591 -9.781152949 R -162 -198 arcn
--7.106423591 -9.781152949 R 162 54 arcn
--7.106423591 -9.781152949 R 54 -54 arcn
--7.106423591 -9.781152949 R -54 -90 arcn
--7.106423591 -10.781152949 R 90 198 arc
--7.106423591 -10.781152949 R -162 -54 arc
--6.518638338 -11.590169944 R 126 90 arcn
--6.518638338 -11.590169944 R 90 54 arcn
--5.930853086 -10.781152949 R -126 -18 arc
--5.930853086 -10.781152949 R -18 90 arc
--5.930853086 -9.781152949 R -90 -126 arcn
--5.930853086 -9.781152949 R -126 -234 arcn
--5.930853086 -9.781152949 R 126 18 arcn
--5.930853086 -9.781152949 R 18 -18 arcn
--4.97979657 -10.090169944 R 162 270 arc
--4.97979657 -10.090169944 R -90 18 arc
--4.028740053 -9.781152949 R -162 -198 arcn
--4.028740053 -9.781152949 R 162 126 arcn
--4.616525306 -8.972135955 R -54 54 arc
--4.616525306 -8.972135955 R 54 162 arc
--5.567581822 -8.663118961 R -18 -54 arcn
--5.567581822 -8.663118961 R -54 -162 arcn
--5.567581822 -8.663118961 R -162 -270 arcn
--5.567581822 -8.663118961 R 90 54 arcn
--4.97979657 -7.854101966 R -126 -18 arc
--4.97979657 -7.854101966 R -18 90 arc
--4.97979657 -6.854101966 R -90 -126 arcn
--4.97979657 -6.854101966 R -126 -162 arcn
--5.930853086 -7.163118961 R 18 126 arc
--5.930853086 -7.163118961 R 126 234 arc
--6.518638338 -7.972135955 R 54 18 arcn
-closepath  -9.508536623 -12.090169944 -3.528740053 -6.354101966  82  [ 5 ]  PaintPath
-
-TileMatrix setmatrix  15.051646703 -7.817627458 moveto  % pathId=83, length=5 pointy
+TileMatrix setmatrix  15.051646703 -7.817627458 moveto  % pathId=82, length=5 pointy
 14.576118445 -7.972135955 R 18 -90 arcn
 14.576118445 -7.972135955 R -90 -198 arcn
 14.576118445 -7.972135955 R 162 126 arcn
@@ -6677,9 +6686,9 @@ TileMatrix setmatrix  15.051646703 -7.817627458 moveto  % pathId=83, length=5 po
 15.163903698 -7.163118961 R 18 126 arc
 15.163903698 -7.163118961 R 126 234 arc
 14.576118445 -7.972135955 R 54 18 arcn
-closepath  11.586220160 -12.090169944 17.566016730 -6.354101966  83  [ 5 ]  PaintPath
+closepath  11.586220160 -12.090169944 17.566016730 -6.354101966  82  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -26.662338606 -8.163118961 moveto  % pathId=84, length=5 pointy, pathId_ShortestOuter=10 of length 25
+TileMatrix setmatrix  -26.662338606 -8.163118961 moveto  % pathId=83, length=5 pointy, pathId_ShortestOuter=10 of length 25
 -26.662338606 -8.663118961 R 90 198 arc
 -26.662338606 -8.663118961 R -162 -54 arc
 -26.662338606 -8.663118961 R -54 -18 arc
@@ -6730,7 +6739,60 @@ TileMatrix setmatrix  -26.662338606 -8.163118961 moveto  % pathId=84, length=5 p
 -26.074553353 -7.854101966 R 90 -18 arcn
 -26.074553353 -7.854101966 R -18 -126 arcn
 -26.662338606 -8.663118961 R 54 90 arc
-closepath  -30.603293407 -12.090169944 -24.623496837 -6.354101966  84  [ 5 25 ]  PaintPath
+closepath  -30.603293407 -12.090169944 -24.623496837 -6.354101966  83  [ 5 25 ]  PaintPath
+
+TileMatrix setmatrix  -5.567581822 -8.163118961 moveto  % pathId=84, length=5 pointy
+-5.567581822 -8.663118961 R 90 198 arc
+-5.567581822 -8.663118961 R -162 -54 arc
+-5.567581822 -8.663118961 R -54 -18 arc
+-4.616525306 -8.972135955 R 162 54 arcn
+-4.616525306 -8.972135955 R 54 -54 arcn
+-4.028740053 -9.781152949 R 126 162 arc
+-4.028740053 -9.781152949 R 162 198 arc
+-4.97979657 -10.090169944 R 18 -90 arcn
+-4.97979657 -10.090169944 R -90 -198 arcn
+-5.930853086 -9.781152949 R -18 18 arc
+-5.930853086 -9.781152949 R 18 126 arc
+-5.930853086 -9.781152949 R 126 234 arc
+-5.930853086 -9.781152949 R -126 -90 arc
+-5.930853086 -10.781152949 R 90 -18 arcn
+-5.930853086 -10.781152949 R -18 -126 arcn
+-6.518638338 -11.590169944 R 54 90 arc
+-6.518638338 -11.590169944 R 90 126 arc
+-7.106423591 -10.781152949 R -54 -162 arcn
+-7.106423591 -10.781152949 R -162 -270 arcn
+-7.106423591 -9.781152949 R -90 -54 arc
+-7.106423591 -9.781152949 R -54 54 arc
+-7.106423591 -9.781152949 R 54 162 arc
+-7.106423591 -9.781152949 R 162 198 arc
+-8.057480107 -10.090169944 R 18 -90 arcn
+-8.057480107 -10.090169944 R -90 -198 arcn
+-9.008536623 -9.781152949 R -18 18 arc
+-9.008536623 -9.781152949 R 18 54 arc
+-8.420751371 -8.972135955 R -126 -234 arcn
+-8.420751371 -8.972135955 R 126 18 arcn
+-7.469694855 -8.663118961 R -162 -126 arc
+-7.469694855 -8.663118961 R -126 -18 arc
+-7.469694855 -8.663118961 R -18 90 arc
+-7.469694855 -8.663118961 R 90 126 arc
+-8.057480107 -7.854101966 R -54 -162 arcn
+-8.057480107 -7.854101966 R -162 -270 arcn
+-8.057480107 -6.854101966 R -90 -54 arc
+-8.057480107 -6.854101966 R -54 -18 arc
+-7.106423591 -7.163118961 R 162 54 arcn
+-7.106423591 -7.163118961 R 54 -54 arcn
+-6.518638338 -7.972135955 R 126 162 arc
+-6.518638338 -7.972135955 R 162 270 arc
+-6.518638338 -7.972135955 R -90 18 arc
+-6.518638338 -7.972135955 R 18 54 arc
+-5.930853086 -7.163118961 R -126 -234 arcn
+-5.930853086 -7.163118961 R 126 18 arcn
+-4.97979657 -6.854101966 R -162 -126 arc
+-4.97979657 -6.854101966 R -126 -90 arc
+-4.97979657 -7.854101966 R 90 -18 arcn
+-4.97979657 -7.854101966 R -18 -126 arcn
+-5.567581822 -8.663118961 R 54 90 arc
+closepath  -9.508536623 -12.090169944 -3.528740053 -6.354101966  84  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  7.469694855 -8.163118961 moveto  % pathId=85, length=5 pointy
 7.469694855 -8.663118961 R 90 198 arc
@@ -7315,57 +7377,57 @@ TileMatrix setmatrix  27.319502496 -0.904508497 moveto  % pathId=95, length=5 po
 27.02560987 -1.309016994 R 90 54 arcn
 closepath  24.623496837 -4.736067977 30.603293407 1.000000000  95  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -16.590488472 -0.154508497 moveto  % pathId=96, length=5 pointy
--17.06601673 -0.309016994 R 18 -90 arcn
--17.06601673 -0.309016994 R -90 -198 arcn
--17.06601673 -0.309016994 R 162 126 arcn
--17.653801982 0.5 R -54 54 arc
--17.653801982 0.5 R 54 162 arc
--18.604858499 0.809016994 R -18 -54 arcn
--18.604858499 0.809016994 R -54 -90 arcn
--18.604858499 -0.190983006 R 90 198 arc
--18.604858499 -0.190983006 R -162 -54 arc
--18.017073246 -1 R 126 90 arcn
--18.017073246 -1 R 90 -18 arcn
--18.017073246 -1 R -18 -126 arcn
--18.017073246 -1 R -126 -162 arcn
--18.968129763 -1.309016994 R 18 126 arc
--18.968129763 -1.309016994 R 126 234 arc
--19.555915015 -2.118033989 R 54 18 arcn
--19.555915015 -2.118033989 R 18 -18 arcn
--18.604858499 -2.427050983 R 162 270 arc
--18.604858499 -2.427050983 R -90 18 arc
--17.653801982 -2.118033989 R -162 -198 arcn
--17.653801982 -2.118033989 R 162 54 arcn
--17.653801982 -2.118033989 R 54 -54 arcn
--17.653801982 -2.118033989 R -54 -90 arcn
--17.653801982 -3.118033989 R 90 198 arc
--17.653801982 -3.118033989 R -162 -54 arc
--17.06601673 -3.927050983 R 126 90 arcn
--17.06601673 -3.927050983 R 90 54 arcn
--16.478231478 -3.118033989 R -126 -18 arc
--16.478231478 -3.118033989 R -18 90 arc
--16.478231478 -2.118033989 R -90 -126 arcn
--16.478231478 -2.118033989 R -126 -234 arcn
--16.478231478 -2.118033989 R 126 18 arcn
--16.478231478 -2.118033989 R 18 -18 arcn
--15.527174962 -2.427050983 R 162 270 arc
--15.527174962 -2.427050983 R -90 18 arc
--14.576118445 -2.118033989 R -162 -198 arcn
--14.576118445 -2.118033989 R 162 126 arcn
--15.163903698 -1.309016994 R -54 54 arc
--15.163903698 -1.309016994 R 54 162 arc
--16.114960214 -1 R -18 -54 arcn
--16.114960214 -1 R -54 -162 arcn
--16.114960214 -1 R -162 -270 arcn
--16.114960214 -1 R 90 54 arcn
--15.527174962 -0.190983006 R -126 -18 arc
--15.527174962 -0.190983006 R -18 90 arc
--15.527174962 0.809016994 R -90 -126 arcn
--15.527174962 0.809016994 R -126 -162 arcn
--16.478231478 0.5 R 18 126 arc
--16.478231478 0.5 R 126 234 arc
--17.06601673 -0.309016994 R 54 18 arcn
+TileMatrix setmatrix  -16.114960214 -0.5 moveto  % pathId=96, length=5 pointy
+-16.114960214 -1 R 90 198 arc
+-16.114960214 -1 R -162 -54 arc
+-16.114960214 -1 R -54 -18 arc
+-15.163903698 -1.309016994 R 162 54 arcn
+-15.163903698 -1.309016994 R 54 -54 arcn
+-14.576118445 -2.118033989 R 126 162 arc
+-14.576118445 -2.118033989 R 162 198 arc
+-15.527174962 -2.427050983 R 18 -90 arcn
+-15.527174962 -2.427050983 R -90 -198 arcn
+-16.478231478 -2.118033989 R -18 18 arc
+-16.478231478 -2.118033989 R 18 126 arc
+-16.478231478 -2.118033989 R 126 234 arc
+-16.478231478 -2.118033989 R -126 -90 arc
+-16.478231478 -3.118033989 R 90 -18 arcn
+-16.478231478 -3.118033989 R -18 -126 arcn
+-17.06601673 -3.927050983 R 54 90 arc
+-17.06601673 -3.927050983 R 90 126 arc
+-17.653801982 -3.118033989 R -54 -162 arcn
+-17.653801982 -3.118033989 R -162 -270 arcn
+-17.653801982 -2.118033989 R -90 -54 arc
+-17.653801982 -2.118033989 R -54 54 arc
+-17.653801982 -2.118033989 R 54 162 arc
+-17.653801982 -2.118033989 R 162 198 arc
+-18.604858499 -2.427050983 R 18 -90 arcn
+-18.604858499 -2.427050983 R -90 -198 arcn
+-19.555915015 -2.118033989 R -18 18 arc
+-19.555915015 -2.118033989 R 18 54 arc
+-18.968129763 -1.309016994 R -126 -234 arcn
+-18.968129763 -1.309016994 R 126 18 arcn
+-18.017073246 -1 R -162 -126 arc
+-18.017073246 -1 R -126 -18 arc
+-18.017073246 -1 R -18 90 arc
+-18.017073246 -1 R 90 126 arc
+-18.604858499 -0.190983006 R -54 -162 arcn
+-18.604858499 -0.190983006 R -162 -270 arcn
+-18.604858499 0.809016994 R -90 -54 arc
+-18.604858499 0.809016994 R -54 -18 arc
+-17.653801982 0.5 R 162 54 arcn
+-17.653801982 0.5 R 54 -54 arcn
+-17.06601673 -0.309016994 R 126 162 arc
+-17.06601673 -0.309016994 R 162 270 arc
+-17.06601673 -0.309016994 R -90 18 arc
+-17.06601673 -0.309016994 R 18 54 arc
+-16.478231478 0.5 R -126 -234 arcn
+-16.478231478 0.5 R 126 18 arcn
+-15.527174962 0.809016994 R -162 -126 arc
+-15.527174962 0.809016994 R -126 -90 arc
+-15.527174962 -0.190983006 R 90 -18 arcn
+-15.527174962 -0.190983006 R -18 -126 arcn
+-16.114960214 -1 R 54 90 arc
 closepath  -20.055915015 -4.427050983 -14.076118445 1.309016994  96  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  17.541544988 -0.154508497 moveto  % pathId=97, length=5 pointy
@@ -8057,60 +8119,7 @@ TileMatrix setmatrix  3.734847427 6.758610463 moveto  % pathId=109, length=5 poi
 3.440954801 6.354101966 R 90 54 arcn
 closepath  1.038841769 2.927050983 7.018638338 8.663118961  109  [ 5 215 ]  PaintPath
 
-TileMatrix setmatrix  35.083089977 11.899186938 moveto  % pathId=110, length=5 pointy
-35.083089977 11.399186938 R 90 198 arc
-35.083089977 11.399186938 R -162 -54 arc
-35.083089977 11.399186938 R -54 -18 arc
-36.034146493 11.090169944 R 162 54 arcn
-36.034146493 11.090169944 R 54 -54 arcn
-36.621931745 10.281152949 R 126 162 arc
-36.621931745 10.281152949 R 162 198 arc
-35.670875229 9.972135955 R 18 -90 arcn
-35.670875229 9.972135955 R -90 -198 arcn
-34.719818713 10.281152949 R -18 18 arc
-34.719818713 10.281152949 R 18 126 arc
-34.719818713 10.281152949 R 126 234 arc
-34.719818713 10.281152949 R -126 -90 arc
-34.719818713 9.281152949 R 90 -18 arcn
-34.719818713 9.281152949 R -18 -126 arcn
-34.13203346 8.472135955 R 54 90 arc
-34.13203346 8.472135955 R 90 126 arc
-33.544248208 9.281152949 R -54 -162 arcn
-33.544248208 9.281152949 R -162 -270 arcn
-33.544248208 10.281152949 R -90 -54 arc
-33.544248208 10.281152949 R -54 54 arc
-33.544248208 10.281152949 R 54 162 arc
-33.544248208 10.281152949 R 162 198 arc
-32.593191692 9.972135955 R 18 -90 arcn
-32.593191692 9.972135955 R -90 -198 arcn
-31.642135175 10.281152949 R -18 18 arc
-31.642135175 10.281152949 R 18 54 arc
-32.229920428 11.090169944 R -126 -234 arcn
-32.229920428 11.090169944 R 126 18 arcn
-33.180976944 11.399186938 R -162 -126 arc
-33.180976944 11.399186938 R -126 -18 arc
-33.180976944 11.399186938 R -18 90 arc
-33.180976944 11.399186938 R 90 126 arc
-32.593191692 12.208203932 R -54 -162 arcn
-32.593191692 12.208203932 R -162 -270 arcn
-32.593191692 13.208203932 R -90 -54 arc
-32.593191692 13.208203932 R -54 -18 arc
-33.544248208 12.899186938 R 162 54 arcn
-33.544248208 12.899186938 R 54 -54 arcn
-34.13203346 12.090169944 R 126 162 arc
-34.13203346 12.090169944 R 162 270 arc
-34.13203346 12.090169944 R -90 18 arc
-34.13203346 12.090169944 R 18 54 arc
-34.719818713 12.899186938 R -126 -234 arcn
-34.719818713 12.899186938 R 126 18 arcn
-35.670875229 13.208203932 R -162 -126 arc
-35.670875229 13.208203932 R -126 -90 arc
-35.670875229 12.208203932 R 90 -18 arcn
-35.670875229 12.208203932 R -18 -126 arcn
-35.083089977 11.399186938 R 54 90 arc
-closepath  31.142135175 7.972135955 37.121931745 13.708203932  110  [ 5 ]  PaintPath
-
-TileMatrix setmatrix  -33.656505202 12.244678441 moveto  % pathId=111, length=5 pointy
+TileMatrix setmatrix  -33.656505202 12.244678441 moveto  % pathId=110, length=5 pointy
 -34.13203346 12.090169944 R 18 -90 arcn
 -34.13203346 12.090169944 R -90 -198 arcn
 -34.13203346 12.090169944 R 162 126 arcn
@@ -8161,7 +8170,60 @@ TileMatrix setmatrix  -33.656505202 12.244678441 moveto  % pathId=111, length=5 
 -33.544248208 12.899186938 R 18 126 arc
 -33.544248208 12.899186938 R 126 234 arc
 -34.13203346 12.090169944 R 54 18 arcn
-closepath  -37.121931745 7.972135955 -31.142135175 13.708203932  111  [ 5 ]  PaintPath
+closepath  -37.121931745 7.972135955 -31.142135175 13.708203932  110  [ 5 ]  PaintPath
+
+TileMatrix setmatrix  35.083089977 11.899186938 moveto  % pathId=111, length=5 pointy
+35.083089977 11.399186938 R 90 198 arc
+35.083089977 11.399186938 R -162 -54 arc
+35.083089977 11.399186938 R -54 -18 arc
+36.034146493 11.090169944 R 162 54 arcn
+36.034146493 11.090169944 R 54 -54 arcn
+36.621931745 10.281152949 R 126 162 arc
+36.621931745 10.281152949 R 162 198 arc
+35.670875229 9.972135955 R 18 -90 arcn
+35.670875229 9.972135955 R -90 -198 arcn
+34.719818713 10.281152949 R -18 18 arc
+34.719818713 10.281152949 R 18 126 arc
+34.719818713 10.281152949 R 126 234 arc
+34.719818713 10.281152949 R -126 -90 arc
+34.719818713 9.281152949 R 90 -18 arcn
+34.719818713 9.281152949 R -18 -126 arcn
+34.13203346 8.472135955 R 54 90 arc
+34.13203346 8.472135955 R 90 126 arc
+33.544248208 9.281152949 R -54 -162 arcn
+33.544248208 9.281152949 R -162 -270 arcn
+33.544248208 10.281152949 R -90 -54 arc
+33.544248208 10.281152949 R -54 54 arc
+33.544248208 10.281152949 R 54 162 arc
+33.544248208 10.281152949 R 162 198 arc
+32.593191692 9.972135955 R 18 -90 arcn
+32.593191692 9.972135955 R -90 -198 arcn
+31.642135175 10.281152949 R -18 18 arc
+31.642135175 10.281152949 R 18 54 arc
+32.229920428 11.090169944 R -126 -234 arcn
+32.229920428 11.090169944 R 126 18 arcn
+33.180976944 11.399186938 R -162 -126 arc
+33.180976944 11.399186938 R -126 -18 arc
+33.180976944 11.399186938 R -18 90 arc
+33.180976944 11.399186938 R 90 126 arc
+32.593191692 12.208203932 R -54 -162 arcn
+32.593191692 12.208203932 R -162 -270 arcn
+32.593191692 13.208203932 R -90 -54 arc
+32.593191692 13.208203932 R -54 -18 arc
+33.544248208 12.899186938 R 162 54 arcn
+33.544248208 12.899186938 R 54 -54 arcn
+34.13203346 12.090169944 R 126 162 arc
+34.13203346 12.090169944 R 162 270 arc
+34.13203346 12.090169944 R -90 18 arc
+34.13203346 12.090169944 R 18 54 arc
+34.719818713 12.899186938 R -126 -234 arcn
+34.719818713 12.899186938 R 126 18 arcn
+35.670875229 13.208203932 R -162 -126 arc
+35.670875229 13.208203932 R -126 -90 arc
+35.670875229 12.208203932 R 90 -18 arcn
+35.670875229 12.208203932 R -18 -126 arcn
+35.083089977 11.399186938 R 54 90 arc
+closepath  31.142135175 7.972135955 37.121931745 13.708203932  111  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  -20.619228525 12.244678441 moveto  % pathId=112, length=5 pointy
 -21.094756784 12.090169944 R 18 -90 arcn
@@ -8428,57 +8490,57 @@ TileMatrix setmatrix  13.512804935 12.244678441 moveto  % pathId=116, length=5 p
 13.037276677 12.090169944 R 54 18 arcn
 closepath  10.047378392 7.972135955 16.027174962 13.708203932  116  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -27.137866864 16.980746418 moveto  % pathId=117, length=5 pointy
--27.613395122 16.826237921 R 18 -90 arcn
--27.613395122 16.826237921 R -90 -198 arcn
--27.613395122 16.826237921 R 162 126 arcn
--28.201180374 17.635254916 R -54 54 arc
--28.201180374 17.635254916 R 54 162 arc
--29.152236891 17.94427191 R -18 -54 arcn
--29.152236891 17.94427191 R -54 -90 arcn
--29.152236891 16.94427191 R 90 198 arc
--29.152236891 16.94427191 R -162 -54 arc
--28.564451638 16.135254916 R 126 90 arcn
--28.564451638 16.135254916 R 90 -18 arcn
--28.564451638 16.135254916 R -18 -126 arcn
--28.564451638 16.135254916 R -126 -162 arcn
--29.515508155 15.826237921 R 18 126 arc
--29.515508155 15.826237921 R 126 234 arc
--30.103293407 15.017220927 R 54 18 arcn
--30.103293407 15.017220927 R 18 -18 arcn
--29.152236891 14.708203932 R 162 270 arc
--29.152236891 14.708203932 R -90 18 arc
--28.201180374 15.017220927 R -162 -198 arcn
--28.201180374 15.017220927 R 162 54 arcn
--28.201180374 15.017220927 R 54 -54 arcn
--28.201180374 15.017220927 R -54 -90 arcn
--28.201180374 14.017220927 R 90 198 arc
--28.201180374 14.017220927 R -162 -54 arc
--27.613395122 13.208203932 R 126 90 arcn
--27.613395122 13.208203932 R 90 54 arcn
--27.02560987 14.017220927 R -126 -18 arc
--27.02560987 14.017220927 R -18 90 arc
--27.02560987 15.017220927 R -90 -126 arcn
--27.02560987 15.017220927 R -126 -234 arcn
--27.02560987 15.017220927 R 126 18 arcn
--27.02560987 15.017220927 R 18 -18 arcn
--26.074553353 14.708203932 R 162 270 arc
--26.074553353 14.708203932 R -90 18 arc
--25.123496837 15.017220927 R -162 -198 arcn
--25.123496837 15.017220927 R 162 126 arcn
--25.711282089 15.826237921 R -54 54 arc
--25.711282089 15.826237921 R 54 162 arc
--26.662338606 16.135254916 R -18 -54 arcn
--26.662338606 16.135254916 R -54 -162 arcn
--26.662338606 16.135254916 R -162 -270 arcn
--26.662338606 16.135254916 R 90 54 arcn
--26.074553353 16.94427191 R -126 -18 arc
--26.074553353 16.94427191 R -18 90 arc
--26.074553353 17.94427191 R -90 -126 arcn
--26.074553353 17.94427191 R -126 -162 arcn
--27.02560987 17.635254916 R 18 126 arc
--27.02560987 17.635254916 R 126 234 arc
--27.613395122 16.826237921 R 54 18 arcn
+TileMatrix setmatrix  -26.662338606 16.635254916 moveto  % pathId=117, length=5 pointy
+-26.662338606 16.135254916 R 90 198 arc
+-26.662338606 16.135254916 R -162 -54 arc
+-26.662338606 16.135254916 R -54 -18 arc
+-25.711282089 15.826237921 R 162 54 arcn
+-25.711282089 15.826237921 R 54 -54 arcn
+-25.123496837 15.017220927 R 126 162 arc
+-25.123496837 15.017220927 R 162 198 arc
+-26.074553353 14.708203932 R 18 -90 arcn
+-26.074553353 14.708203932 R -90 -198 arcn
+-27.02560987 15.017220927 R -18 18 arc
+-27.02560987 15.017220927 R 18 126 arc
+-27.02560987 15.017220927 R 126 234 arc
+-27.02560987 15.017220927 R -126 -90 arc
+-27.02560987 14.017220927 R 90 -18 arcn
+-27.02560987 14.017220927 R -18 -126 arcn
+-27.613395122 13.208203932 R 54 90 arc
+-27.613395122 13.208203932 R 90 126 arc
+-28.201180374 14.017220927 R -54 -162 arcn
+-28.201180374 14.017220927 R -162 -270 arcn
+-28.201180374 15.017220927 R -90 -54 arc
+-28.201180374 15.017220927 R -54 54 arc
+-28.201180374 15.017220927 R 54 162 arc
+-28.201180374 15.017220927 R 162 198 arc
+-29.152236891 14.708203932 R 18 -90 arcn
+-29.152236891 14.708203932 R -90 -198 arcn
+-30.103293407 15.017220927 R -18 18 arc
+-30.103293407 15.017220927 R 18 54 arc
+-29.515508155 15.826237921 R -126 -234 arcn
+-29.515508155 15.826237921 R 126 18 arcn
+-28.564451638 16.135254916 R -162 -126 arc
+-28.564451638 16.135254916 R -126 -18 arc
+-28.564451638 16.135254916 R -18 90 arc
+-28.564451638 16.135254916 R 90 126 arc
+-29.152236891 16.94427191 R -54 -162 arcn
+-29.152236891 16.94427191 R -162 -270 arcn
+-29.152236891 17.94427191 R -90 -54 arc
+-29.152236891 17.94427191 R -54 -18 arc
+-28.201180374 17.635254916 R 162 54 arcn
+-28.201180374 17.635254916 R 54 -54 arcn
+-27.613395122 16.826237921 R 126 162 arc
+-27.613395122 16.826237921 R 162 270 arc
+-27.613395122 16.826237921 R -90 18 arc
+-27.613395122 16.826237921 R 18 54 arc
+-27.02560987 17.635254916 R -126 -234 arcn
+-27.02560987 17.635254916 R 126 18 arcn
+-26.074553353 17.94427191 R -162 -126 arc
+-26.074553353 17.94427191 R -126 -90 arc
+-26.074553353 16.94427191 R 90 -18 arcn
+-26.074553353 16.94427191 R -18 -126 arcn
+-26.662338606 16.135254916 R 54 90 arc
 closepath  -30.603293407 12.708203932 -24.623496837 18.444271910  117  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  -5.567581822 16.635254916 moveto  % pathId=118, length=5 pointy
@@ -9594,57 +9656,57 @@ TileMatrix setmatrix  -5.567581822 31.961492837 moveto  % pathId=138, length=5 p
 -5.567581822 31.461492837 R 54 90 arc
 closepath  -9.508536623 28.034441854 -3.528740053 33.770509831  138  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  6.994166597 32.30698434 moveto  % pathId=139, length=5 pointy
-6.518638338 32.152475842 R 18 -90 arcn
-6.518638338 32.152475842 R -90 -198 arcn
-6.518638338 32.152475842 R 162 126 arcn
-5.930853086 32.961492837 R -54 54 arc
-5.930853086 32.961492837 R 54 162 arc
-4.97979657 33.270509831 R -18 -54 arcn
-4.97979657 33.270509831 R -54 -90 arcn
-4.97979657 32.270509831 R 90 198 arc
-4.97979657 32.270509831 R -162 -54 arc
-5.567581822 31.461492837 R 126 90 arcn
-5.567581822 31.461492837 R 90 -18 arcn
-5.567581822 31.461492837 R -18 -126 arcn
-5.567581822 31.461492837 R -126 -162 arcn
-4.616525306 31.152475842 R 18 126 arc
-4.616525306 31.152475842 R 126 234 arc
-4.028740053 30.343458848 R 54 18 arcn
-4.028740053 30.343458848 R 18 -18 arcn
-4.97979657 30.034441854 R 162 270 arc
-4.97979657 30.034441854 R -90 18 arc
-5.930853086 30.343458848 R -162 -198 arcn
-5.930853086 30.343458848 R 162 54 arcn
-5.930853086 30.343458848 R 54 -54 arcn
-5.930853086 30.343458848 R -54 -90 arcn
-5.930853086 29.343458848 R 90 198 arc
-5.930853086 29.343458848 R -162 -54 arc
-6.518638338 28.534441854 R 126 90 arcn
-6.518638338 28.534441854 R 90 54 arcn
-7.106423591 29.343458848 R -126 -18 arc
-7.106423591 29.343458848 R -18 90 arc
-7.106423591 30.343458848 R -90 -126 arcn
-7.106423591 30.343458848 R -126 -234 arcn
-7.106423591 30.343458848 R 126 18 arcn
-7.106423591 30.343458848 R 18 -18 arcn
-8.057480107 30.034441854 R 162 270 arc
-8.057480107 30.034441854 R -90 18 arc
-9.008536623 30.343458848 R -162 -198 arcn
-9.008536623 30.343458848 R 162 126 arcn
-8.420751371 31.152475842 R -54 54 arc
-8.420751371 31.152475842 R 54 162 arc
-7.469694855 31.461492837 R -18 -54 arcn
-7.469694855 31.461492837 R -54 -162 arcn
-7.469694855 31.461492837 R -162 -270 arcn
-7.469694855 31.461492837 R 90 54 arcn
-8.057480107 32.270509831 R -126 -18 arc
-8.057480107 32.270509831 R -18 90 arc
-8.057480107 33.270509831 R -90 -126 arcn
-8.057480107 33.270509831 R -126 -162 arcn
-7.106423591 32.961492837 R 18 126 arc
-7.106423591 32.961492837 R 126 234 arc
-6.518638338 32.152475842 R 54 18 arcn
+TileMatrix setmatrix  7.469694855 31.961492837 moveto  % pathId=139, length=5 pointy
+7.469694855 31.461492837 R 90 198 arc
+7.469694855 31.461492837 R -162 -54 arc
+7.469694855 31.461492837 R -54 -18 arc
+8.420751371 31.152475842 R 162 54 arcn
+8.420751371 31.152475842 R 54 -54 arcn
+9.008536623 30.343458848 R 126 162 arc
+9.008536623 30.343458848 R 162 198 arc
+8.057480107 30.034441854 R 18 -90 arcn
+8.057480107 30.034441854 R -90 -198 arcn
+7.106423591 30.343458848 R -18 18 arc
+7.106423591 30.343458848 R 18 126 arc
+7.106423591 30.343458848 R 126 234 arc
+7.106423591 30.343458848 R -126 -90 arc
+7.106423591 29.343458848 R 90 -18 arcn
+7.106423591 29.343458848 R -18 -126 arcn
+6.518638338 28.534441854 R 54 90 arc
+6.518638338 28.534441854 R 90 126 arc
+5.930853086 29.343458848 R -54 -162 arcn
+5.930853086 29.343458848 R -162 -270 arcn
+5.930853086 30.343458848 R -90 -54 arc
+5.930853086 30.343458848 R -54 54 arc
+5.930853086 30.343458848 R 54 162 arc
+5.930853086 30.343458848 R 162 198 arc
+4.97979657 30.034441854 R 18 -90 arcn
+4.97979657 30.034441854 R -90 -198 arcn
+4.028740053 30.343458848 R -18 18 arc
+4.028740053 30.343458848 R 18 54 arc
+4.616525306 31.152475842 R -126 -234 arcn
+4.616525306 31.152475842 R 126 18 arcn
+5.567581822 31.461492837 R -162 -126 arc
+5.567581822 31.461492837 R -126 -18 arc
+5.567581822 31.461492837 R -18 90 arc
+5.567581822 31.461492837 R 90 126 arc
+4.97979657 32.270509831 R -54 -162 arcn
+4.97979657 32.270509831 R -162 -270 arcn
+4.97979657 33.270509831 R -90 -54 arc
+4.97979657 33.270509831 R -54 -18 arc
+5.930853086 32.961492837 R 162 54 arcn
+5.930853086 32.961492837 R 54 -54 arcn
+6.518638338 32.152475842 R 126 162 arc
+6.518638338 32.152475842 R 162 270 arc
+6.518638338 32.152475842 R -90 18 arc
+6.518638338 32.152475842 R 18 54 arc
+7.106423591 32.961492837 R -126 -234 arcn
+7.106423591 32.961492837 R 126 18 arcn
+8.057480107 33.270509831 R -162 -126 arc
+8.057480107 33.270509831 R -126 -90 arc
+8.057480107 32.270509831 R 90 -18 arcn
+8.057480107 32.270509831 R -18 -126 arcn
+7.469694855 31.461492837 R 54 90 arc
 closepath  3.528740053 28.034441854 9.508536623 33.770509831  139  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  0.951056516 36.697560814 moveto  % pathId=140, length=5 pointy
@@ -9700,57 +9762,57 @@ TileMatrix setmatrix  0.951056516 36.697560814 moveto  % pathId=140, length=5 po
 0.951056516 36.197560814 R 54 90 arc
 closepath  -2.989898285 32.770509831 2.989898285 38.506577809  140  [ 5 ]  PaintPath
 
-TileMatrix setmatrix  -6.224745712 39.2201033 moveto  % pathId=141, length=5 pointy
--5.930853086 38.815594803 R 126 234 arc
--5.930853086 38.815594803 R -126 -18 arc
--5.930853086 38.815594803 R -18 18 arc
--4.97979657 39.124611797 R -162 -270 arcn
--4.97979657 39.124611797 R 90 -18 arcn
--4.028740053 38.815594803 R 162 198 arc
--4.028740053 38.815594803 R -162 -126 arc
--4.616525306 38.006577809 R 54 -54 arcn
--4.616525306 38.006577809 R -54 -162 arcn
--5.567581822 37.697560814 R 18 54 arc
--5.567581822 37.697560814 R 54 162 arc
--5.567581822 37.697560814 R 162 270 arc
--5.567581822 37.697560814 R -90 -54 arc
--4.97979657 36.88854382 R 126 18 arcn
--4.97979657 36.88854382 R 18 -90 arcn
--4.97979657 35.88854382 R 90 126 arc
--4.97979657 35.88854382 R 126 162 arc
--5.930853086 36.197560814 R -18 -126 arcn
--5.930853086 36.197560814 R -126 -234 arcn
--6.518638338 37.006577809 R -54 -18 arc
--6.518638338 37.006577809 R -18 90 arc
--6.518638338 37.006577809 R 90 198 arc
--6.518638338 37.006577809 R -162 -126 arc
--7.106423591 36.197560814 R 54 -54 arcn
--7.106423591 36.197560814 R -54 -162 arcn
--8.057480107 35.88854382 R 18 54 arc
--8.057480107 35.88854382 R 54 90 arc
--8.057480107 36.88854382 R -90 -198 arcn
--8.057480107 36.88854382 R 162 54 arcn
--7.469694855 37.697560814 R -126 -90 arc
--7.469694855 37.697560814 R -90 18 arc
--7.469694855 37.697560814 R 18 126 arc
--7.469694855 37.697560814 R 126 162 arc
--8.420751371 38.006577809 R -18 -126 arcn
--8.420751371 38.006577809 R -126 -234 arcn
--9.008536623 38.815594803 R -54 -18 arc
--9.008536623 38.815594803 R -18 18 arc
--8.057480107 39.124611797 R -162 -270 arcn
--8.057480107 39.124611797 R 90 -18 arcn
--7.106423591 38.815594803 R 162 198 arc
--7.106423591 38.815594803 R -162 -54 arc
--7.106423591 38.815594803 R -54 54 arc
--7.106423591 38.815594803 R 54 90 arc
--7.106423591 39.815594803 R -90 -198 arcn
--7.106423591 39.815594803 R 162 54 arcn
--6.518638338 40.624611797 R -126 -90 arc
--6.518638338 40.624611797 R -90 -54 arc
--5.930853086 39.815594803 R 126 18 arcn
--5.930853086 39.815594803 R 18 -90 arcn
--5.930853086 38.815594803 R 90 126 arc
+TileMatrix setmatrix  -6.812530964 39.2201033 moveto  % pathId=141, length=5 pointy
+-7.106423591 38.815594803 R 54 -54 arcn
+-7.106423591 38.815594803 R -54 -162 arcn
+-7.106423591 38.815594803 R -162 -198 arcn
+-8.057480107 39.124611797 R -18 90 arc
+-8.057480107 39.124611797 R 90 198 arc
+-9.008536623 38.815594803 R 18 -18 arcn
+-9.008536623 38.815594803 R -18 -54 arcn
+-8.420751371 38.006577809 R 126 234 arc
+-8.420751371 38.006577809 R -126 -18 arc
+-7.469694855 37.697560814 R 162 126 arcn
+-7.469694855 37.697560814 R 126 18 arcn
+-7.469694855 37.697560814 R 18 -90 arcn
+-7.469694855 37.697560814 R -90 -126 arcn
+-8.057480107 36.88854382 R 54 162 arc
+-8.057480107 36.88854382 R 162 270 arc
+-8.057480107 35.88854382 R 90 54 arcn
+-8.057480107 35.88854382 R 54 18 arcn
+-7.106423591 36.197560814 R -162 -54 arc
+-7.106423591 36.197560814 R -54 54 arc
+-6.518638338 37.006577809 R -126 -162 arcn
+-6.518638338 37.006577809 R -162 -270 arcn
+-6.518638338 37.006577809 R 90 -18 arcn
+-6.518638338 37.006577809 R -18 -54 arcn
+-5.930853086 36.197560814 R 126 234 arc
+-5.930853086 36.197560814 R -126 -18 arc
+-4.97979657 35.88854382 R 162 126 arcn
+-4.97979657 35.88854382 R 126 90 arcn
+-4.97979657 36.88854382 R -90 18 arc
+-4.97979657 36.88854382 R 18 126 arc
+-5.567581822 37.697560814 R -54 -90 arcn
+-5.567581822 37.697560814 R -90 -198 arcn
+-5.567581822 37.697560814 R 162 54 arcn
+-5.567581822 37.697560814 R 54 18 arcn
+-4.616525306 38.006577809 R -162 -54 arc
+-4.616525306 38.006577809 R -54 54 arc
+-4.028740053 38.815594803 R -126 -162 arcn
+-4.028740053 38.815594803 R -162 -198 arcn
+-4.97979657 39.124611797 R -18 90 arc
+-4.97979657 39.124611797 R 90 198 arc
+-5.930853086 38.815594803 R 18 -18 arcn
+-5.930853086 38.815594803 R -18 -126 arcn
+-5.930853086 38.815594803 R -126 -234 arcn
+-5.930853086 38.815594803 R 126 90 arcn
+-5.930853086 39.815594803 R -90 18 arc
+-5.930853086 39.815594803 R 18 126 arc
+-6.518638338 40.624611797 R -54 -90 arcn
+-6.518638338 40.624611797 R -90 -126 arcn
+-7.106423591 39.815594803 R 54 162 arc
+-7.106423591 39.815594803 R 162 270 arc
+-7.106423591 38.815594803 R 90 54 arcn
 closepath  -9.508536623 35.388543820 -3.528740053 41.124611797  141  [ 5 ]  PaintPath
 
 TileMatrix setmatrix  6.224745712 39.2201033 moveto  % pathId=142, length=5 pointy
@@ -9822,7 +9884,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -16.590488472 -5.08155948 moveto  -17.06601673 -4.927050983 R -18 90 arc
 -11.204542282 13.61271243 moveto  -10.910649656 14.017220927 R -126 -18 arc
 -10.435121398 14.86271243 moveto  -9.95959314 14.708203932 R 162 270 arc   -10.435121398 13.86271243 moveto  -10.910649656 14.017220927 R -18 90 arc
--9.95959314 14.208203932 moveto  -9.95959314 14.708203932 R -90 18 arc
+-9.95959314 14.208203932 moveto  -9.95959314 14.708203932 R 270 378 arc
 -10.547378392 -24.489356882 moveto  -10.547378392 -24.989356882 R 90 198 arc
 -10.435121398 -25.952882373 moveto  -10.910649656 -26.107390871 R 18 126 arc   -11.02290665 -25.143865379 moveto  -10.547378392 -24.989356882 R 198 306 arc
 -11.204542282 -25.702882373 moveto  -10.910649656 -26.107390871 R 126 234 arc
@@ -9882,7 +9944,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -6.04311008 27.379933357 moveto  -6.518638338 27.534441854 R -18 90 arc
 -4.685903944 33.675018328 moveto  -4.392011317 34.079526826 R -126 -18 arc
 -3.916483059 34.925018328 moveto  -3.440954801 34.770509831 R 162 270 arc   -3.916483059 33.925018328 moveto  -4.392011317 34.079526826 R -18 90 arc
--3.440954801 34.270509831 moveto  -3.440954801 34.770509831 R -90 18 arc
+-3.440954801 34.270509831 moveto  -3.440954801 34.770509831 R 270 378 arc
 -21.094756784 -32.152475842 moveto  -21.094756784 -32.652475842 R 90 198 arc
 -20.98249979 -33.616001334 moveto  -21.458028048 -33.770509831 R 18 126 arc   -21.570285042 -32.80698434 moveto  -21.094756784 -32.652475842 R 198 306 arc
 -21.751920674 -33.366001334 moveto  -21.458028048 -33.770509831 R 126 234 arc
@@ -9966,7 +10028,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 27.319502496 -22.084848385 moveto  27.02560987 -22.489356882 R 54 162 arc
 25.417389463 -18.848780407 moveto  25.711282089 -18.44427191 R -126 -18 arc
 26.186810348 -17.598780407 moveto  26.662338606 -17.753288904 R 162 270 arc   26.186810348 -18.598780407 moveto  25.711282089 -18.44427191 R -18 90 arc
-26.662338606 -18.253288904 moveto  26.662338606 -17.753288904 R 270 378 arc
+26.662338606 -18.253288904 moveto  26.662338606 -17.753288904 R -90 18 arc
 -18.898751125 -14.11271243 moveto  -19.192643751 -13.708203932 R -54 54 arc
 -19.849807641 -12.994678441 moveto  -19.555915015 -12.590169944 R -126 -18 arc   -18.898751125 -13.303695435 moveto  -19.192643751 -13.708203932 R 54 162 arc
 -19.080386757 -12.744678441 moveto  -19.555915015 -12.590169944 R -18 90 arc
@@ -10098,7 +10160,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -12.561748419 32.116001334 moveto  -13.037276677 32.270509831 R -18 90 arc
 -12.743384051 33.675018328 moveto  -12.449491424 34.079526826 R -126 -18 arc
 -11.973963166 34.925018328 moveto  -11.498434908 34.770509831 R 162 270 arc   -11.973963166 33.925018328 moveto  -12.449491424 34.079526826 R -18 90 arc
--11.498434908 34.270509831 moveto  -11.498434908 34.770509831 R -90 18 arc
+-11.498434908 34.270509831 moveto  -11.498434908 34.770509831 R 270 378 arc
 11.02290665 34.925018328 moveto  11.498434908 34.770509831 R 162 270 arc
 12.449491424 34.579526826 moveto  12.449491424 34.079526826 R 90 198 arc   11.498434908 34.270509831 moveto  11.498434908 34.770509831 R 270 378 arc
 11.973963166 33.925018328 moveto  12.449491424 34.079526826 R 198 306 arc
@@ -10143,7 +10205,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -0.293892626 -37.102069312 moveto  -0.587785252 -36.697560814 R -54 54 arc   0.293892626 -36.293052317 moveto  0.587785252 -36.697560814 R 126 234 arc
 -1.244949142 -35.984035323 moveto  -0.951056516 -35.579526826 R -126 -18 arc   -0.293892626 -36.293052317 moveto  -0.587785252 -36.697560814 R 54 162 arc
 -0.475528258 -34.734035323 moveto  0 -34.88854382 R 162 270 arc   -0.475528258 -35.734035323 moveto  -0.951056516 -35.579526826 R -18 90 arc
-9.008536623 -35.079526826 moveto  9.008536623 -35.579526826 R 90 198 arc   8.057480107 -35.38854382 moveto  8.057480107 -34.88854382 R 270 378 arc
+9.008536623 -35.079526826 moveto  9.008536623 -35.579526826 R 90 198 arc   8.057480107 -35.38854382 moveto  8.057480107 -34.88854382 R -90 18 arc
 9.120793617 -36.543052317 moveto  8.645265359 -36.697560814 R 18 126 arc   8.533008365 -35.734035323 moveto  9.008536623 -35.579526826 R 198 306 arc
 7.763587481 -37.102069312 moveto  7.469694855 -36.697560814 R -54 54 arc   8.351372733 -36.293052317 moveto  8.645265359 -36.697560814 R 126 234 arc
 6.812530964 -35.984035323 moveto  7.106423591 -35.579526826 R -126 -18 arc   7.763587481 -36.293052317 moveto  7.469694855 -36.697560814 R 54 162 arc
@@ -10220,6 +10282,10 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 24.647968579 -28.879933357 moveto  24.172440321 -29.034441854 R 18 126 arc   24.060183327 -28.070916362 moveto  24.535711585 -27.916407865 R 198 306 arc
 23.878547695 -28.629933357 moveto  24.172440321 -29.034441854 R 126 234 arc
 23.10912681 -27.070916362 moveto  23.584655069 -27.225424859 R 162 270 arc
+10.071850134 -24.143865379 moveto  9.596321876 -24.298373876 R 18 126 arc
+8.714643997 -24.702882373 moveto  8.420751371 -24.298373876 R -54 54 arc   9.302429249 -23.893865379 moveto  9.596321876 -24.298373876 R 126 234 arc
+7.763587481 -23.584848385 moveto  8.057480107 -23.180339887 R -126 -18 arc   8.714643997 -23.893865379 moveto  8.420751371 -24.298373876 R 54 162 arc
+8.533008365 -23.334848385 moveto  8.057480107 -23.180339887 R -18 90 arc
 -29.152236891 -22.680339887 moveto  -29.152236891 -23.180339887 R 90 198 arc   -30.103293407 -22.989356882 moveto  -30.103293407 -22.489356882 R -90 18 arc
 -29.039979896 -24.143865379 moveto  -29.515508155 -24.298373876 R 18 126 arc   -29.627765149 -23.334848385 moveto  -29.152236891 -23.180339887 R 198 306 arc
 -30.397186033 -24.702882373 moveto  -30.691078659 -24.298373876 R -54 54 arc   -29.809400781 -23.893865379 moveto  -29.515508155 -24.298373876 R 126 234 arc
@@ -10243,10 +10309,6 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 3.734847427 -24.702882373 moveto  3.440954801 -24.298373876 R -54 54 arc   4.32263268 -23.893865379 moveto  4.616525306 -24.298373876 R 126 234 arc
 2.783790911 -23.584848385 moveto  3.077683537 -23.180339887 R -126 -18 arc   3.734847427 -23.893865379 moveto  3.440954801 -24.298373876 R 54 162 arc
 3.553211795 -22.334848385 moveto  4.028740053 -22.489356882 R 162 270 arc   3.553211795 -23.334848385 moveto  3.077683537 -23.180339887 R -18 90 arc
-10.071850134 -24.143865379 moveto  9.596321876 -24.298373876 R 18 126 arc
-8.714643997 -24.702882373 moveto  8.420751371 -24.298373876 R -54 54 arc   9.302429249 -23.893865379 moveto  9.596321876 -24.298373876 R 126 234 arc
-7.763587481 -23.584848385 moveto  8.057480107 -23.180339887 R -126 -18 arc   8.714643997 -23.893865379 moveto  8.420751371 -24.298373876 R 54 162 arc
-8.533008365 -23.334848385 moveto  8.057480107 -23.180339887 R -18 90 arc
 26.074553353 -22.680339887 moveto  26.074553353 -23.180339887 R 90 198 arc
 26.186810348 -24.143865379 moveto  25.711282089 -24.298373876 R 18 126 arc   25.599025095 -23.334848385 moveto  26.074553353 -23.180339887 R 198 306 arc
 24.829604211 -24.702882373 moveto  24.535711585 -24.298373876 R -54 54 arc   25.417389463 -23.893865379 moveto  25.711282089 -24.298373876 R 126 234 arc
@@ -10379,11 +10441,6 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -38.45466614 0.095491503 moveto  -38.748558766 0.5 R -54 54 arc   -37.866880888 0.904508497 moveto  -37.572988262 0.5 R 126 234 arc
 -39.405722656 1.213525492 moveto  -39.11183003 1.618033989 R -126 -18 arc   -38.45466614 0.904508497 moveto  -38.748558766 0.5 R 54 162 arc
 -38.636301772 2.463525492 moveto  -38.160773514 2.309016994 R 162 270 arc   -38.636301772 1.463525492 moveto  -39.11183003 1.618033989 R -18 90 arc
-39.11183003 2.118033989 moveto  39.11183003 1.618033989 R 90 198 arc   38.160773514 1.809016994 moveto  38.160773514 2.309016994 R 270 378 arc
-39.224087024 0.654508497 moveto  38.748558766 0.5 R 18 126 arc   38.636301772 1.463525492 moveto  39.11183003 1.618033989 R 198 306 arc
-37.866880888 0.095491503 moveto  37.572988262 0.5 R -54 54 arc   38.45466614 0.904508497 moveto  38.748558766 0.5 R 126 234 arc
-36.915824371 1.213525492 moveto  37.209716998 1.618033989 R -126 -18 arc   37.866880888 0.904508497 moveto  37.572988262 0.5 R 54 162 arc
-37.685245256 2.463525492 moveto  38.160773514 2.309016994 R 162 270 arc   37.685245256 1.463525492 moveto  37.209716998 1.618033989 R -18 90 arc
 -29.152236891 2.118033989 moveto  -29.152236891 1.618033989 R 90 198 arc
 -29.039979896 0.654508497 moveto  -29.515508155 0.5 R 18 126 arc   -29.627765149 1.463525492 moveto  -29.152236891 1.618033989 R 198 306 arc
 -30.397186033 0.095491503 moveto  -30.691078659 0.5 R -54 54 arc   -29.809400781 0.904508497 moveto  -29.515508155 0.5 R 126 234 arc
@@ -10392,6 +10449,11 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 29.809400781 0.095491503 moveto  29.515508155 0.5 R -54 54 arc   30.397186033 0.904508497 moveto  30.691078659 0.5 R 126 234 arc
 28.858344264 1.213525492 moveto  29.152236891 1.618033989 R -126 -18 arc   29.809400781 0.904508497 moveto  29.515508155 0.5 R 54 162 arc
 29.627765149 1.463525492 moveto  29.152236891 1.618033989 R -18 90 arc
+39.11183003 2.118033989 moveto  39.11183003 1.618033989 R 90 198 arc   38.160773514 1.809016994 moveto  38.160773514 2.309016994 R 270 378 arc
+39.224087024 0.654508497 moveto  38.748558766 0.5 R 18 126 arc   38.636301772 1.463525492 moveto  39.11183003 1.618033989 R 198 306 arc
+37.866880888 0.095491503 moveto  37.572988262 0.5 R -54 54 arc   38.45466614 0.904508497 moveto  38.748558766 0.5 R 126 234 arc
+36.915824371 1.213525492 moveto  37.209716998 1.618033989 R -126 -18 arc   37.866880888 0.904508497 moveto  37.572988262 0.5 R 54 162 arc
+37.685245256 2.463525492 moveto  38.160773514 2.309016994 R 162 270 arc   37.685245256 1.463525492 moveto  37.209716998 1.618033989 R -18 90 arc
 -34.13203346 4.736067977 moveto  -34.13203346 5.236067977 R -90 18 arc
 -34.425926086 3.022542486 moveto  -34.719818713 3.427050983 R -54 54 arc
 -35.376982603 4.140576475 moveto  -35.083089977 4.545084972 R -126 -18 arc   -34.425926086 3.83155948 moveto  -34.719818713 3.427050983 R 54 162 arc
@@ -10475,7 +10537,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -17.359909356 15.421729424 moveto  -17.653801982 15.826237921 R -54 54 arc   -16.772124104 16.230746418 moveto  -16.478231478 15.826237921 R 126 234 arc
 -18.310965873 16.539763413 moveto  -18.017073246 16.94427191 R -126 -18 arc   -17.359909356 16.230746418 moveto  -17.653801982 15.826237921 R 54 162 arc
 -17.541544988 17.789763413 moveto  -17.06601673 17.635254916 R 162 270 arc   -17.541544988 16.789763413 moveto  -18.017073246 16.94427191 R -18 90 arc
--9.008536623 17.135254916 moveto  -9.008536623 17.635254916 R 270 378 arc
+-9.008536623 17.135254916 moveto  -9.008536623 17.635254916 R -90 18 arc
 -9.302429249 15.421729424 moveto  -9.596321876 15.826237921 R -54 54 arc
 -10.253485766 16.539763413 moveto  -9.95959314 16.94427191 R -126 -18 arc   -9.302429249 16.230746418 moveto  -9.596321876 15.826237921 R 54 162 arc
 -9.484064881 17.789763413 moveto  -9.008536623 17.635254916 R 162 270 arc   -9.484064881 16.789763413 moveto  -9.95959314 16.94427191 R -18 90 arc
@@ -10536,7 +10598,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 27.319502496 23.084848385 moveto  27.02560987 23.489356882 R -54 54 arc   27.907287748 23.893865379 moveto  28.201180374 23.489356882 R 126 234 arc
 26.36844598 24.202882373 moveto  26.662338606 24.607390871 R -126 -18 arc   27.319502496 23.893865379 moveto  27.02560987 23.489356882 R 54 162 arc
 27.137866864 25.452882373 moveto  27.613395122 25.298373876 R 162 270 arc   27.137866864 24.452882373 moveto  26.662338606 24.607390871 R -18 90 arc
--6.518638338 24.798373876 moveto  -6.518638338 25.298373876 R 270 378 arc
+-6.518638338 24.798373876 moveto  -6.518638338 25.298373876 R -90 18 arc
 -6.812530964 23.084848385 moveto  -7.106423591 23.489356882 R -54 54 arc
 -7.763587481 24.202882373 moveto  -7.469694855 24.607390871 R -126 -18 arc   -6.812530964 23.893865379 moveto  -7.106423591 23.489356882 R 54 162 arc
 -6.994166597 25.452882373 moveto  -6.518638338 25.298373876 R 162 270 arc   -6.994166597 24.452882373 moveto  -7.469694855 24.607390871 R -18 90 arc
@@ -10549,7 +10611,7 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -21.38864941 27.820916362 moveto  -21.682542036 28.225424859 R -54 54 arc   -20.800864158 28.629933357 moveto  -20.506971531 28.225424859 R 126 234 arc
 -22.339705926 28.938950351 moveto  -22.0458133 29.343458848 R -126 -18 arc   -21.38864941 28.629933357 moveto  -21.682542036 28.225424859 R 54 162 arc
 -21.570285042 30.188950351 moveto  -21.094756784 30.034441854 R 162 270 arc   -21.570285042 29.188950351 moveto  -22.0458133 29.343458848 R -18 90 arc
-22.0458133 29.843458848 moveto  22.0458133 29.343458848 R 90 198 arc   21.094756784 29.534441854 moveto  21.094756784 30.034441854 R -90 18 arc
+22.0458133 29.843458848 moveto  22.0458133 29.343458848 R 90 198 arc   21.094756784 29.534441854 moveto  21.094756784 30.034441854 R 270 378 arc
 22.158070294 28.379933357 moveto  21.682542036 28.225424859 R 18 126 arc   21.570285042 29.188950351 moveto  22.0458133 29.343458848 R 198 306 arc
 20.800864158 27.820916362 moveto  20.506971531 28.225424859 R -54 54 arc   21.38864941 28.629933357 moveto  21.682542036 28.225424859 R 126 234 arc
 19.849807641 28.938950351 moveto  20.143700267 29.343458848 R -126 -18 arc   20.800864158 28.629933357 moveto  20.506971531 28.225424859 R 54 162 arc
@@ -10687,70 +10749,70 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -6.812530964 -34.984035323 moveto  -7.106423591 -34.579526826 R -54 54 arc
 -6.04311008 -36.543052317 moveto  -6.518638338 -36.38854382 R -18 90 arc
 -5.861474448 -37.102069312 moveto  -6.155367074 -37.506577809 R 54 162 arc   -6.812530964 -36.793052317 moveto  -6.518638338 -36.38854382 R 234 342 arc
--32.887084318 -17.039763413 moveto  -32.593191692 -17.44427191 R 126 234 arc   -33.47486957 -17.848780407 moveto  -33.768762196 -17.44427191 R -54 54 arc
--32.117663434 -17.289763413 moveto  -32.593191692 -17.44427191 R 18 126 arc
--30.397186033 -17.039763413 moveto  -30.691078659 -17.44427191 R 54 162 arc
--29.809400781 -17.039763413 moveto  -29.515508155 -17.44427191 R 126 234 arc   -30.397186033 -17.848780407 moveto  -30.691078659 -17.44427191 R -54 54 arc
--29.627765149 -16.480746418 moveto  -29.152236891 -16.326237921 R -162 -54 arc   -29.039979896 -17.289763413 moveto  -29.515508155 -17.44427191 R 18 126 arc
--29.152236891 -15.826237921 moveto  -29.152236891 -16.326237921 R 90 198 arc
--28.858344264 -14.11271243 moveto  -28.564451638 -14.517220927 R 126 234 arc
--28.08892338 -14.36271243 moveto  -28.564451638 -14.517220927 R 18 126 arc
--26.36844598 -14.11271243 moveto  -26.662338606 -14.517220927 R 54 162 arc
--26.36844598 -14.921729424 moveto  -26.662338606 -14.517220927 R -54 54 arc
--25.599025095 -16.480746418 moveto  -26.074553353 -16.326237921 R -18 90 arc
--25.417389463 -17.039763413 moveto  -25.711282089 -17.44427191 R 54 162 arc   -26.36844598 -16.730746418 moveto  -26.074553353 -16.326237921 R 234 342 arc
--24.829604211 -17.039763413 moveto  -24.535711585 -17.44427191 R 126 234 arc   -25.417389463 -17.848780407 moveto  -25.711282089 -17.44427191 R -54 54 arc
--24.060183327 -17.289763413 moveto  -24.535711585 -17.44427191 R 18 126 arc
--22.339705926 -17.039763413 moveto  -22.633598552 -17.44427191 R 54 162 arc
--21.751920674 -17.039763413 moveto  -21.458028048 -17.44427191 R 126 234 arc   -22.339705926 -17.848780407 moveto  -22.633598552 -17.44427191 R -54 54 arc
--21.570285042 -16.480746418 moveto  -21.094756784 -16.326237921 R -162 -54 arc   -20.98249979 -17.289763413 moveto  -21.458028048 -17.44427191 R 18 126 arc
--21.094756784 -15.826237921 moveto  -21.094756784 -16.326237921 R 90 198 arc
--20.800864158 -14.11271243 moveto  -20.506971531 -14.517220927 R 126 234 arc
--20.619228525 -13.553695435 moveto  -20.143700267 -13.399186938 R -162 -54 arc   -20.031443273 -14.36271243 moveto  -20.506971531 -14.517220927 R 18 126 arc
--21.094756784 -13.208203932 moveto  -21.094756784 -12.708203932 R -90 18 arc   -20.143700267 -12.899186938 moveto  -20.143700267 -13.399186938 R 90 198 arc
--21.570285042 -12.553695435 moveto  -21.094756784 -12.708203932 R 162 270 arc
--23.10912681 -11.744678441 moveto  -22.633598552 -11.590169944 R -162 -54 arc
--22.633598552 -11.090169944 moveto  -22.633598552 -11.590169944 R 90 198 arc
--22.339705926 -9.376644452 moveto  -22.0458133 -9.781152949 R 126 234 arc
--21.570285042 -9.626644452 moveto  -22.0458133 -9.781152949 R 18 126 arc
--19.849807641 -9.376644452 moveto  -20.143700267 -9.781152949 R 54 162 arc
--19.262022389 -9.376644452 moveto  -18.968129763 -9.781152949 R 126 234 arc   -19.849807641 -10.185661447 moveto  -20.143700267 -9.781152949 R -54 54 arc
--19.080386757 -8.817627458 moveto  -18.604858499 -8.663118961 R -162 -54 arc   -18.492601505 -9.626644452 moveto  -18.968129763 -9.781152949 R 18 126 arc
--18.604858499 -8.163118961 moveto  -18.604858499 -8.663118961 R 90 198 arc
--18.310965873 -6.449593469 moveto  -18.017073246 -6.854101966 R 126 234 arc
--18.129330241 -5.890576475 moveto  -17.653801982 -5.736067977 R -162 -54 arc   -17.541544988 -6.699593469 moveto  -18.017073246 -6.854101966 R 18 126 arc
--18.604858499 -5.545084972 moveto  -18.604858499 -5.045084972 R -90 18 arc   -17.653801982 -5.236067977 moveto  -17.653801982 -5.736067977 R 90 198 arc
--19.080386757 -4.890576475 moveto  -18.604858499 -5.045084972 R 162 270 arc
--20.619228525 -4.08155948 moveto  -20.143700267 -3.927050983 R -162 -54 arc
--21.094756784 -3.736067977 moveto  -21.094756784 -3.236067977 R -90 18 arc   -20.143700267 -3.427050983 moveto  -20.143700267 -3.927050983 R 90 198 arc
--21.570285042 -4.08155948 moveto  -22.0458133 -3.927050983 R -18 90 arc   -21.570285042 -3.08155948 moveto  -21.094756784 -3.236067977 R 162 270 arc
--22.339705926 -4.33155948 moveto  -22.0458133 -3.927050983 R 234 342 arc
--23.584655069 -5.545084972 moveto  -23.584655069 -5.045084972 R -90 18 arc
--24.060183327 -4.890576475 moveto  -23.584655069 -5.045084972 R 162 270 arc
--25.599025095 -4.08155948 moveto  -25.123496837 -3.927050983 R -162 -54 arc
--25.123496837 -3.427050983 moveto  -25.123496837 -3.927050983 R 90 198 arc
--24.829604211 -1.713525492 moveto  -24.535711585 -2.118033989 R 126 234 arc
--24.647968579 -1.154508497 moveto  -24.172440321 -1 R -162 -54 arc   -24.060183327 -1.963525492 moveto  -24.535711585 -2.118033989 R 18 126 arc
--25.123496837 -0.809016994 moveto  -25.123496837 -0.309016994 R -90 18 arc   -24.172440321 -0.5 moveto  -24.172440321 -1 R 90 198 arc
--25.599025095 -0.154508497 moveto  -25.123496837 -0.309016994 R 162 270 arc
--27.137866864 0.654508497 moveto  -26.662338606 0.809016994 R -162 -54 arc
--27.613395122 1 moveto  -27.613395122 1.5 R -90 18 arc   -26.662338606 1.309016994 moveto  -26.662338606 0.809016994 R 90 198 arc
--28.08892338 0.654508497 moveto  -28.564451638 0.809016994 R -18 90 arc   -28.08892338 1.654508497 moveto  -27.613395122 1.5 R 162 270 arc
--28.858344264 0.404508497 moveto  -28.564451638 0.809016994 R 234 342 arc
--30.103293407 -0.809016994 moveto  -30.103293407 -0.309016994 R -90 18 arc
--30.578821665 -1.154508497 moveto  -31.054349923 -1 R -18 90 arc   -30.578821665 -0.154508497 moveto  -30.103293407 -0.309016994 R 162 270 arc
--30.397186033 -1.713525492 moveto  -30.691078659 -2.118033989 R 54 162 arc   -31.348242549 -1.404508497 moveto  -31.054349923 -1 R 234 342 arc
--30.397186033 -2.522542486 moveto  -30.691078659 -2.118033989 R -54 54 arc
--29.627765149 -4.08155948 moveto  -30.103293407 -3.927050983 R -18 90 arc
--30.397186033 -4.33155948 moveto  -30.103293407 -3.927050983 R 234 342 arc
--31.642135175 -5.545084972 moveto  -31.642135175 -5.045084972 R -90 18 arc
--32.117663434 -4.890576475 moveto  -31.642135175 -5.045084972 R 162 270 arc
--33.656505202 -4.08155948 moveto  -33.180976944 -3.927050983 R -162 -54 arc
--34.13203346 -3.736067977 moveto  -34.13203346 -3.236067977 R -90 18 arc   -33.180976944 -3.427050983 moveto  -33.180976944 -3.927050983 R 90 198 arc
--34.607561719 -4.08155948 moveto  -35.083089977 -3.927050983 R -18 90 arc   -34.607561719 -3.08155948 moveto  -34.13203346 -3.236067977 R 162 270 arc
--35.376982603 -4.33155948 moveto  -35.083089977 -3.927050983 R 234 342 arc
--36.621931745 -5.545084972 moveto  -36.621931745 -5.045084972 R -90 18 arc
 -37.097460003 -5.890576475 moveto  -37.572988262 -5.736067977 R -18 90 arc   -37.097460003 -4.890576475 moveto  -36.621931745 -5.045084972 R 162 270 arc
+-36.621931745 -5.545084972 moveto  -36.621931745 -5.045084972 R -90 18 arc
+-35.376982603 -4.33155948 moveto  -35.083089977 -3.927050983 R 234 342 arc
+-34.607561719 -4.08155948 moveto  -35.083089977 -3.927050983 R -18 90 arc   -34.607561719 -3.08155948 moveto  -34.13203346 -3.236067977 R 162 270 arc
+-34.13203346 -3.736067977 moveto  -34.13203346 -3.236067977 R -90 18 arc   -33.180976944 -3.427050983 moveto  -33.180976944 -3.927050983 R 90 198 arc
+-33.656505202 -4.08155948 moveto  -33.180976944 -3.927050983 R -162 -54 arc
+-32.117663434 -4.890576475 moveto  -31.642135175 -5.045084972 R 162 270 arc
+-31.642135175 -5.545084972 moveto  -31.642135175 -5.045084972 R -90 18 arc
+-30.397186033 -4.33155948 moveto  -30.103293407 -3.927050983 R 234 342 arc
+-29.627765149 -4.08155948 moveto  -30.103293407 -3.927050983 R -18 90 arc
+-30.397186033 -2.522542486 moveto  -30.691078659 -2.118033989 R -54 54 arc
+-30.397186033 -1.713525492 moveto  -30.691078659 -2.118033989 R 54 162 arc   -31.348242549 -1.404508497 moveto  -31.054349923 -1 R 234 342 arc
+-30.578821665 -1.154508497 moveto  -31.054349923 -1 R -18 90 arc   -30.578821665 -0.154508497 moveto  -30.103293407 -0.309016994 R 162 270 arc
+-30.103293407 -0.809016994 moveto  -30.103293407 -0.309016994 R -90 18 arc
+-28.858344264 0.404508497 moveto  -28.564451638 0.809016994 R 234 342 arc
+-28.08892338 0.654508497 moveto  -28.564451638 0.809016994 R -18 90 arc   -28.08892338 1.654508497 moveto  -27.613395122 1.5 R 162 270 arc
+-27.613395122 1 moveto  -27.613395122 1.5 R -90 18 arc   -26.662338606 1.309016994 moveto  -26.662338606 0.809016994 R 90 198 arc
+-27.137866864 0.654508497 moveto  -26.662338606 0.809016994 R -162 -54 arc
+-25.599025095 -0.154508497 moveto  -25.123496837 -0.309016994 R 162 270 arc
+-25.123496837 -0.809016994 moveto  -25.123496837 -0.309016994 R -90 18 arc   -24.172440321 -0.5 moveto  -24.172440321 -1 R 90 198 arc
+-24.647968579 -1.154508497 moveto  -24.172440321 -1 R -162 -54 arc   -24.060183327 -1.963525492 moveto  -24.535711585 -2.118033989 R 18 126 arc
+-24.829604211 -1.713525492 moveto  -24.535711585 -2.118033989 R 126 234 arc
+-25.123496837 -3.427050983 moveto  -25.123496837 -3.927050983 R 90 198 arc
+-25.599025095 -4.08155948 moveto  -25.123496837 -3.927050983 R -162 -54 arc
+-24.060183327 -4.890576475 moveto  -23.584655069 -5.045084972 R 162 270 arc
+-23.584655069 -5.545084972 moveto  -23.584655069 -5.045084972 R -90 18 arc
+-22.339705926 -4.33155948 moveto  -22.0458133 -3.927050983 R 234 342 arc
+-21.570285042 -4.08155948 moveto  -22.0458133 -3.927050983 R -18 90 arc   -21.570285042 -3.08155948 moveto  -21.094756784 -3.236067977 R 162 270 arc
+-21.094756784 -3.736067977 moveto  -21.094756784 -3.236067977 R -90 18 arc   -20.143700267 -3.427050983 moveto  -20.143700267 -3.927050983 R 90 198 arc
+-20.619228525 -4.08155948 moveto  -20.143700267 -3.927050983 R -162 -54 arc
+-19.080386757 -4.890576475 moveto  -18.604858499 -5.045084972 R 162 270 arc
+-18.604858499 -5.545084972 moveto  -18.604858499 -5.045084972 R -90 18 arc   -17.653801982 -5.236067977 moveto  -17.653801982 -5.736067977 R 90 198 arc
+-18.129330241 -5.890576475 moveto  -17.653801982 -5.736067977 R -162 -54 arc   -17.541544988 -6.699593469 moveto  -18.017073246 -6.854101966 R 18 126 arc
+-18.310965873 -6.449593469 moveto  -18.017073246 -6.854101966 R 126 234 arc
+-18.604858499 -8.163118961 moveto  -18.604858499 -8.663118961 R 90 198 arc
+-19.080386757 -8.817627458 moveto  -18.604858499 -8.663118961 R -162 -54 arc   -18.492601505 -9.626644452 moveto  -18.968129763 -9.781152949 R 18 126 arc
+-19.262022389 -9.376644452 moveto  -18.968129763 -9.781152949 R 126 234 arc   -19.849807641 -10.185661447 moveto  -20.143700267 -9.781152949 R -54 54 arc
+-19.849807641 -9.376644452 moveto  -20.143700267 -9.781152949 R 54 162 arc
+-21.570285042 -9.626644452 moveto  -22.0458133 -9.781152949 R 18 126 arc
+-22.339705926 -9.376644452 moveto  -22.0458133 -9.781152949 R 126 234 arc
+-22.633598552 -11.090169944 moveto  -22.633598552 -11.590169944 R 90 198 arc
+-23.10912681 -11.744678441 moveto  -22.633598552 -11.590169944 R -162 -54 arc
+-21.570285042 -12.553695435 moveto  -21.094756784 -12.708203932 R 162 270 arc
+-21.094756784 -13.208203932 moveto  -21.094756784 -12.708203932 R -90 18 arc   -20.143700267 -12.899186938 moveto  -20.143700267 -13.399186938 R 90 198 arc
+-20.619228525 -13.553695435 moveto  -20.143700267 -13.399186938 R -162 -54 arc   -20.031443273 -14.36271243 moveto  -20.506971531 -14.517220927 R 18 126 arc
+-20.800864158 -14.11271243 moveto  -20.506971531 -14.517220927 R 126 234 arc
+-21.094756784 -15.826237921 moveto  -21.094756784 -16.326237921 R 90 198 arc
+-21.570285042 -16.480746418 moveto  -21.094756784 -16.326237921 R -162 -54 arc   -20.98249979 -17.289763413 moveto  -21.458028048 -17.44427191 R 18 126 arc
+-21.751920674 -17.039763413 moveto  -21.458028048 -17.44427191 R 126 234 arc   -22.339705926 -17.848780407 moveto  -22.633598552 -17.44427191 R -54 54 arc
+-22.339705926 -17.039763413 moveto  -22.633598552 -17.44427191 R 54 162 arc
+-24.060183327 -17.289763413 moveto  -24.535711585 -17.44427191 R 18 126 arc
+-24.829604211 -17.039763413 moveto  -24.535711585 -17.44427191 R 126 234 arc   -25.417389463 -17.848780407 moveto  -25.711282089 -17.44427191 R -54 54 arc
+-25.417389463 -17.039763413 moveto  -25.711282089 -17.44427191 R 54 162 arc   -26.36844598 -16.730746418 moveto  -26.074553353 -16.326237921 R 234 342 arc
+-25.599025095 -16.480746418 moveto  -26.074553353 -16.326237921 R -18 90 arc
+-26.36844598 -14.921729424 moveto  -26.662338606 -14.517220927 R -54 54 arc
+-26.36844598 -14.11271243 moveto  -26.662338606 -14.517220927 R 54 162 arc
+-28.08892338 -14.36271243 moveto  -28.564451638 -14.517220927 R 18 126 arc
+-28.858344264 -14.11271243 moveto  -28.564451638 -14.517220927 R 126 234 arc
+-29.152236891 -15.826237921 moveto  -29.152236891 -16.326237921 R 90 198 arc
+-29.627765149 -16.480746418 moveto  -29.152236891 -16.326237921 R -162 -54 arc   -29.039979896 -17.289763413 moveto  -29.515508155 -17.44427191 R 18 126 arc
+-29.809400781 -17.039763413 moveto  -29.515508155 -17.44427191 R 126 234 arc   -30.397186033 -17.848780407 moveto  -30.691078659 -17.44427191 R -54 54 arc
+-30.397186033 -17.039763413 moveto  -30.691078659 -17.44427191 R 54 162 arc
+-32.117663434 -17.289763413 moveto  -32.593191692 -17.44427191 R 18 126 arc
+-32.887084318 -17.039763413 moveto  -32.593191692 -17.44427191 R 126 234 arc   -33.47486957 -17.848780407 moveto  -33.768762196 -17.44427191 R -54 54 arc
 36.621931745 -5.545084972 moveto  36.621931745 -5.045084972 R -90 18 arc   37.572988262 -5.236067977 moveto  37.572988262 -5.736067977 R 90 198 arc
 36.146403487 -4.890576475 moveto  36.621931745 -5.045084972 R 162 270 arc
 34.607561719 -4.08155948 moveto  35.083089977 -3.927050983 R -162 -54 arc
@@ -11127,14 +11189,14 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 33.656505202 -9.626644452 moveto  33.180976944 -9.781152949 R 18 126 arc
 35.376982603 -9.376644452 moveto  35.083089977 -9.781152949 R 54 162 arc
 35.964767855 -9.376644452 moveto  36.258660481 -9.781152949 R 126 234 arc   35.376982603 -10.185661447 moveto  35.083089977 -9.781152949 R -54 54 arc
--23.584655069 28.725424859 moveto  -23.584655069 29.225424859 R -90 18 arc   -22.633598552 29.034441854 moveto  -22.633598552 28.534441854 R 90 198 arc
--23.10912681 28.379933357 moveto  -22.633598552 28.534441854 R -162 -54 arc
--21.570285042 27.570916362 moveto  -21.094756784 27.416407865 R 162 270 arc
--21.094756784 26.916407865 moveto  -21.094756784 27.416407865 R -90 18 arc
--19.849807641 28.129933357 moveto  -19.555915015 28.534441854 R 234 342 arc
--19.080386757 28.379933357 moveto  -19.555915015 28.534441854 R -18 90 arc
--19.849807641 29.938950351 moveto  -20.143700267 30.343458848 R -54 54 arc
 -19.849807641 30.747967345 moveto  -20.143700267 30.343458848 R 54 162 arc   -20.800864158 31.05698434 moveto  -20.506971531 31.461492837 R 234 342 arc
+-19.849807641 29.938950351 moveto  -20.143700267 30.343458848 R -54 54 arc
+-19.080386757 28.379933357 moveto  -19.555915015 28.534441854 R -18 90 arc
+-19.849807641 28.129933357 moveto  -19.555915015 28.534441854 R 234 342 arc
+-21.094756784 26.916407865 moveto  -21.094756784 27.416407865 R -90 18 arc
+-21.570285042 27.570916362 moveto  -21.094756784 27.416407865 R 162 270 arc
+-23.10912681 28.379933357 moveto  -22.633598552 28.534441854 R -162 -54 arc
+-23.584655069 28.725424859 moveto  -23.584655069 29.225424859 R -90 18 arc   -22.633598552 29.034441854 moveto  -22.633598552 28.534441854 R 90 198 arc
 23.10912681 28.379933357 moveto  22.633598552 28.534441854 R -18 90 arc   23.10912681 29.379933357 moveto  23.584655069 29.225424859 R 162 270 arc
 22.339705926 28.129933357 moveto  22.633598552 28.534441854 R 234 342 arc
 21.094756784 26.916407865 moveto  21.094756784 27.416407865 R -90 18 arc
@@ -11292,21 +11354,21 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 10.071850134 37.852069312 moveto  9.596321876 38.006577809 R -18 18 arc   11.02290665 38.161086306 moveto  11.498434908 38.006577809 R 162 198 arc
 -11.792327534 36.602069312 moveto  -12.08622016 36.197560814 R 54 90 arc   -11.792327534 37.602069312 moveto  -11.498434908 38.006577809 R 234 270 arc
 11.498434908 37.506577809 moveto  11.498434908 38.006577809 R -90 -54 arc   12.08622016 36.697560814 moveto  12.08622016 36.197560814 R 90 126 arc
--9.596321876 37.506577809 moveto  -9.596321876 38.006577809 R -90 -54 arc   -9.008536623 36.697560814 moveto  -9.008536623 36.197560814 R 90 126 arc
 -3.734847427 36.602069312 moveto  -4.028740053 36.197560814 R 54 90 arc   -3.734847427 37.602069312 moveto  -3.440954801 38.006577809 R 234 270 arc
+-9.596321876 37.506577809 moveto  -9.596321876 38.006577809 R -90 -54 arc   -9.008536623 36.697560814 moveto  -9.008536623 36.197560814 R 90 126 arc
 3.440954801 37.506577809 moveto  3.440954801 38.006577809 R -90 -54 arc   4.028740053 36.697560814 moveto  4.028740053 36.197560814 R 90 126 arc
 9.302429249 36.602069312 moveto  9.008536623 36.197560814 R 54 90 arc   9.302429249 37.602069312 moveto  9.596321876 38.006577809 R 234 270 arc
 -10.841271018 35.484035323 moveto  -10.547378392 35.079526826 R 126 162 arc   -11.792327534 35.793052317 moveto  -12.08622016 36.197560814 R -54 -18 arc
 -2.783790911 35.484035323 moveto  -2.489898285 35.079526826 R 126 162 arc   -3.734847427 35.793052317 moveto  -4.028740053 36.197560814 R -54 -18 arc
 3.553211795 36.043052317 moveto  4.028740053 36.197560814 R -162 -126 arc   2.965426543 35.234035323 moveto  2.489898285 35.079526826 R 18 54 arc
+10.253485766 35.484035323 moveto  10.547378392 35.079526826 R 126 162 arc   9.302429249 35.793052317 moveto  9.008536623 36.197560814 R -54 -18 arc
 11.610691902 36.043052317 moveto  12.08622016 36.197560814 R -162 -126 arc   11.02290665 35.234035323 moveto  10.547378392 35.079526826 R 18 54 arc
 -9.484064881 36.043052317 moveto  -9.008536623 36.197560814 R -162 -126 arc   -10.071850134 35.234035323 moveto  -10.547378392 35.079526826 R 18 54 arc
-10.253485766 35.484035323 moveto  10.547378392 35.079526826 R 126 162 arc   9.302429249 35.793052317 moveto  9.008536623 36.197560814 R -54 -18 arc
--3.916483059 34.925018328 moveto  -4.392011317 35.079526826 R -18 18 arc   -2.965426543 35.234035323 moveto  -2.489898285 35.079526826 R 162 198 arc
--10.071850134 34.925018328 moveto  -10.547378392 35.079526826 R -18 18 arc   -9.120793617 35.234035323 moveto  -8.645265359 35.079526826 R 162 198 arc
--6.994166597 34.925018328 moveto  -7.469694855 35.079526826 R -18 18 arc   -6.04311008 35.234035323 moveto  -5.567581822 35.079526826 R 162 198 arc
--15.051646703 34.925018328 moveto  -15.527174962 35.079526826 R -18 18 arc   -14.100590187 35.234035323 moveto  -13.625061929 35.079526826 R 162 198 arc
 -11.973963166 34.925018328 moveto  -12.449491424 35.079526826 R -18 18 arc   -11.02290665 35.234035323 moveto  -10.547378392 35.079526826 R 162 198 arc
+-10.071850134 34.925018328 moveto  -10.547378392 35.079526826 R -18 18 arc   -9.120793617 35.234035323 moveto  -8.645265359 35.079526826 R 162 198 arc
+-15.051646703 34.925018328 moveto  -15.527174962 35.079526826 R -18 18 arc   -14.100590187 35.234035323 moveto  -13.625061929 35.079526826 R 162 198 arc
+-6.994166597 34.925018328 moveto  -7.469694855 35.079526826 R -18 18 arc   -6.04311008 35.234035323 moveto  -5.567581822 35.079526826 R 162 198 arc
+-3.916483059 34.925018328 moveto  -4.392011317 35.079526826 R -18 18 arc   -2.965426543 35.234035323 moveto  -2.489898285 35.079526826 R 162 198 arc
 2.965426543 34.925018328 moveto  2.489898285 35.079526826 R -18 18 arc   3.916483059 35.234035323 moveto  4.392011317 35.079526826 R 162 198 arc
 6.04311008 34.925018328 moveto  5.567581822 35.079526826 R -18 18 arc   6.994166597 35.234035323 moveto  7.469694855 35.079526826 R 162 198 arc
 9.120793617 34.925018328 moveto  8.645265359 35.079526826 R -18 18 arc   10.071850134 35.234035323 moveto  10.547378392 35.079526826 R 162 198 arc
@@ -11346,10 +11408,10 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -14.282225819 28.938950351 moveto  -14.576118445 28.534441854 R 54 90 arc   -14.282225819 29.938950351 moveto  -13.988333193 30.343458848 R 234 270 arc
 -12.08622016 29.843458848 moveto  -12.08622016 30.343458848 R -90 -54 arc   -11.498434908 29.034441854 moveto  -11.498434908 28.534441854 R 90 126 arc
 -9.302429249 28.938950351 moveto  -9.596321876 28.534441854 R 54 90 arc   -9.302429249 29.938950351 moveto  -9.008536623 30.343458848 R 234 270 arc
-9.008536623 29.843458848 moveto  9.008536623 30.343458848 R -90 -54 arc   9.596321876 29.034441854 moveto  9.596321876 28.534441854 R 90 126 arc
 13.988333193 29.843458848 moveto  13.988333193 30.343458848 R -90 -54 arc   14.576118445 29.034441854 moveto  14.576118445 28.534441854 R 90 126 arc
 19.849807641 28.938950351 moveto  19.555915015 28.534441854 R 54 90 arc   19.849807641 29.938950351 moveto  20.143700267 30.343458848 R 234 270 arc
 -22.339705926 28.938950351 moveto  -22.633598552 28.534441854 R 54 90 arc   -22.339705926 29.938950351 moveto  -22.0458133 30.343458848 R 234 270 arc
+9.008536623 29.843458848 moveto  9.008536623 30.343458848 R -90 -54 arc   9.596321876 29.034441854 moveto  9.596321876 28.534441854 R 90 126 arc
 11.792327534 28.938950351 moveto  11.498434908 28.534441854 R 54 90 arc   11.792327534 29.938950351 moveto  12.08622016 30.343458848 R 234 270 arc
 22.0458133 29.843458848 moveto  22.0458133 30.343458848 R -90 -54 arc   22.633598552 29.034441854 moveto  22.633598552 28.534441854 R 90 126 arc
 -13.331169303 27.820916362 moveto  -13.037276677 27.416407865 R 126 162 arc   -14.282225819 28.129933357 moveto  -14.576118445 28.534441854 R -54 -18 arc
@@ -11405,10 +11467,10 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 22.339705926 21.27583139 moveto  22.0458133 20.871322893 R 54 90 arc   22.339705926 22.27583139 moveto  22.633598552 22.680339887 R 234 270 arc
 32.593191692 22.180339887 moveto  32.593191692 22.680339887 R -90 -54 arc   33.180976944 21.371322893 moveto  33.180976944 20.871322893 R 90 126 arc
 -29.809400781 21.27583139 moveto  -30.103293407 20.871322893 R 54 90 arc   -29.809400781 22.27583139 moveto  -29.515508155 22.680339887 R 234 270 arc
+-25.711282089 22.180339887 moveto  -25.711282089 22.680339887 R -90 -54 arc   -25.123496837 21.371322893 moveto  -25.123496837 20.871322893 R 90 126 arc
 25.417389463 21.27583139 moveto  25.123496837 20.871322893 R 54 90 arc   25.417389463 22.27583139 moveto  25.711282089 22.680339887 R 234 270 arc
 29.515508155 22.180339887 moveto  29.515508155 22.680339887 R -90 -54 arc   30.103293407 21.371322893 moveto  30.103293407 20.871322893 R 90 126 arc
 -30.691078659 22.180339887 moveto  -30.691078659 22.680339887 R -90 -54 arc   -30.103293407 21.371322893 moveto  -30.103293407 20.871322893 R 90 126 arc
--25.711282089 22.180339887 moveto  -25.711282089 22.680339887 R -90 -54 arc   -25.123496837 21.371322893 moveto  -25.123496837 20.871322893 R 90 126 arc
 -24.829604211 21.27583139 moveto  -25.123496837 20.871322893 R 54 90 arc   -24.829604211 22.27583139 moveto  -24.535711585 22.680339887 R 234 270 arc
 -11.792327534 21.27583139 moveto  -12.08622016 20.871322893 R 54 90 arc   -11.792327534 22.27583139 moveto  -11.498434908 22.680339887 R 234 270 arc
 11.498434908 22.180339887 moveto  11.498434908 22.680339887 R -90 -54 arc   12.08622016 21.371322893 moveto  12.08622016 20.871322893 R 90 126 arc
@@ -11426,20 +11488,20 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 24.647968579 20.716814396 moveto  25.123496837 20.871322893 R -162 -126 arc   24.060183327 19.907797402 moveto  23.584655069 19.753288904 R 18 54 arc
 31.348242549 20.157797402 moveto  31.642135175 19.753288904 R 126 162 arc   30.397186033 20.466814396 moveto  30.103293407 20.871322893 R -54 -18 arc
 32.705448686 20.716814396 moveto  33.180976944 20.871322893 R -162 -126 arc   32.117663434 19.907797402 moveto  31.642135175 19.753288904 R 18 54 arc
-9.008536623 20.371322893 moveto  9.008536623 20.871322893 R -90 -54 arc   9.596321876 19.562305899 moveto  9.596321876 19.062305899 R 90 126 arc
 -9.302429249 19.466814396 moveto  -9.596321876 19.062305899 R 54 90 arc   -9.302429249 20.466814396 moveto  -9.008536623 20.871322893 R 234 270 arc
+9.008536623 20.371322893 moveto  9.008536623 20.871322893 R -90 -54 arc   9.596321876 19.562305899 moveto  9.596321876 19.062305899 R 90 126 arc
 -30.397186033 19.466814396 moveto  -30.691078659 19.062305899 R 54 90 arc   -30.397186033 20.466814396 moveto  -30.103293407 20.871322893 R 234 270 arc
 -25.123496837 20.371322893 moveto  -25.123496837 20.871322893 R -90 -54 arc   -24.535711585 19.562305899 moveto  -24.535711585 19.062305899 R 90 126 arc
 24.829604211 19.466814396 moveto  24.535711585 19.062305899 R 54 90 arc   24.829604211 20.466814396 moveto  25.123496837 20.871322893 R 234 270 arc
 30.103293407 20.371322893 moveto  30.103293407 20.871322893 R -90 -54 arc   30.691078659 19.562305899 moveto  30.691078659 19.062305899 R 90 126 arc
+-8.351372733 18.348780407 moveto  -8.057480107 17.94427191 R 126 162 arc   -9.302429249 18.657797402 moveto  -9.596321876 19.062305899 R -54 -18 arc
 9.120793617 18.907797402 moveto  9.596321876 19.062305899 R -162 -126 arc   8.533008365 18.098780407 moveto  8.057480107 17.94427191 R 18 54 arc
 -29.446129517 18.348780407 moveto  -29.152236891 17.94427191 R 126 162 arc   -30.397186033 18.657797402 moveto  -30.691078659 19.062305899 R -54 -18 arc
 -25.011239843 18.907797402 moveto  -24.535711585 19.062305899 R -162 -126 arc   -25.599025095 18.098780407 moveto  -26.074553353 17.94427191 R 18 54 arc
--8.351372733 18.348780407 moveto  -8.057480107 17.94427191 R 126 162 arc   -9.302429249 18.657797402 moveto  -9.596321876 19.062305899 R -54 -18 arc
 25.780660727 18.348780407 moveto  26.074553353 17.94427191 R 126 162 arc   24.829604211 18.657797402 moveto  24.535711585 19.062305899 R -54 -18 arc
 30.215550401 18.907797402 moveto  30.691078659 19.062305899 R -162 -126 arc   29.627765149 18.098780407 moveto  29.152236891 17.94427191 R 18 54 arc
-8.533008365 17.789763413 moveto  8.057480107 17.94427191 R -18 18 arc   9.484064881 18.098780407 moveto  9.95959314 17.94427191 R 162 198 arc
 -9.484064881 17.789763413 moveto  -9.95959314 17.94427191 R -18 18 arc   -8.533008365 18.098780407 moveto  -8.057480107 17.94427191 R 162 198 arc
+8.533008365 17.789763413 moveto  8.057480107 17.94427191 R -18 18 arc   9.484064881 18.098780407 moveto  9.95959314 17.94427191 R 162 198 arc
 -30.578821665 17.789763413 moveto  -31.054349923 17.94427191 R -18 18 arc   -29.627765149 18.098780407 moveto  -29.152236891 17.94427191 R 162 198 arc
 -25.599025095 17.789763413 moveto  -26.074553353 17.94427191 R -18 18 arc   -24.647968579 18.098780407 moveto  -24.172440321 17.94427191 R 162 198 arc
 -17.541544988 17.789763413 moveto  -18.017073246 17.94427191 R -18 18 arc   -16.590488472 18.098780407 moveto  -16.114960214 17.94427191 R 162 198 arc
@@ -11701,20 +11763,20 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -28.858344264 -15.921729424 moveto  -29.152236891 -16.326237921 R 54 90 arc   -28.858344264 -14.921729424 moveto  -28.564451638 -14.517220927 R 234 270 arc
 28.564451638 -15.017220927 moveto  28.564451638 -14.517220927 R -90 -54 arc   29.152236891 -15.826237921 moveto  29.152236891 -16.326237921 R 90 126 arc
 -19.849807641 -17.039763413 moveto  -19.555915015 -17.44427191 R 126 162 arc   -20.800864158 -16.730746418 moveto  -21.094756784 -16.326237921 R -54 -18 arc
-20.619228525 -16.480746418 moveto  21.094756784 -16.326237921 R -162 -126 arc   20.031443273 -17.289763413 moveto  19.555915015 -17.44427191 R 18 54 arc
--26.550081612 -16.480746418 moveto  -26.074553353 -16.326237921 R -162 -126 arc   -27.137866864 -17.289763413 moveto  -27.613395122 -17.44427191 R 18 54 arc
 27.319502496 -17.039763413 moveto  27.613395122 -17.44427191 R 126 162 arc   26.36844598 -16.730746418 moveto  26.074553353 -16.326237921 R -54 -18 arc
+-26.550081612 -16.480746418 moveto  -26.074553353 -16.326237921 R -162 -126 arc   -27.137866864 -17.289763413 moveto  -27.613395122 -17.44427191 R 18 54 arc
+20.619228525 -16.480746418 moveto  21.094756784 -16.326237921 R -162 -126 arc   20.031443273 -17.289763413 moveto  19.555915015 -17.44427191 R 18 54 arc
 -27.907287748 -17.039763413 moveto  -27.613395122 -17.44427191 R 126 162 arc   -28.858344264 -16.730746418 moveto  -29.152236891 -16.326237921 R -54 -18 arc
 28.676708632 -16.480746418 moveto  29.152236891 -16.326237921 R -162 -126 arc   28.08892338 -17.289763413 moveto  27.613395122 -17.44427191 R 18 54 arc
 -32.117663434 -17.598780407 moveto  -32.593191692 -17.44427191 R -18 18 arc   -31.166606917 -17.289763413 moveto  -30.691078659 -17.44427191 R 162 198 arc
 -29.039979896 -17.598780407 moveto  -29.515508155 -17.44427191 R -18 18 arc   -28.08892338 -17.289763413 moveto  -27.613395122 -17.44427191 R 162 198 arc
 -27.137866864 -17.598780407 moveto  -27.613395122 -17.44427191 R -18 18 arc   -26.186810348 -17.289763413 moveto  -25.711282089 -17.44427191 R 162 198 arc
 -20.98249979 -17.598780407 moveto  -21.458028048 -17.44427191 R -18 18 arc   -20.031443273 -17.289763413 moveto  -19.555915015 -17.44427191 R 162 198 arc
-20.031443273 -17.598780407 moveto  19.555915015 -17.44427191 R -18 18 arc   20.98249979 -17.289763413 moveto  21.458028048 -17.44427191 R 162 198 arc
 26.186810348 -17.598780407 moveto  25.711282089 -17.44427191 R -18 18 arc   27.137866864 -17.289763413 moveto  27.613395122 -17.44427191 R 162 198 arc
 28.08892338 -17.598780407 moveto  27.613395122 -17.44427191 R -18 18 arc   29.039979896 -17.289763413 moveto  29.515508155 -17.44427191 R 162 198 arc
 31.166606917 -17.598780407 moveto  30.691078659 -17.44427191 R -18 18 arc   32.117663434 -17.289763413 moveto  32.593191692 -17.44427191 R 162 198 arc
 -24.060183327 -17.598780407 moveto  -24.535711585 -17.44427191 R -18 18 arc   -23.10912681 -17.289763413 moveto  -22.633598552 -17.44427191 R 162 198 arc
+20.031443273 -17.598780407 moveto  19.555915015 -17.44427191 R -18 18 arc   20.98249979 -17.289763413 moveto  21.458028048 -17.44427191 R 162 198 arc
 23.10912681 -17.598780407 moveto  22.633598552 -17.44427191 R -18 18 arc   24.060183327 -17.289763413 moveto  24.535711585 -17.44427191 R 162 198 arc
 -0.293892626 -18.157797402 moveto  0 -18.562305899 R 126 162 arc   -1.244949142 -17.848780407 moveto  -1.538841769 -17.44427191 R -54 -18 arc
 1.06331351 -17.598780407 moveto  1.538841769 -17.44427191 R -162 -126 arc   0.475528258 -18.407797402 moveto  0 -18.562305899 R 18 54 arc
@@ -11756,24 +11818,24 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 29.627765149 -22.334848385 moveto  29.152236891 -22.180339887 R -18 18 arc   30.578821665 -22.02583139 moveto  31.054349923 -22.180339887 R 162 198 arc
 -27.907287748 -22.893865379 moveto  -27.613395122 -23.298373876 R 126 162 arc   -28.858344264 -22.584848385 moveto  -29.152236891 -22.180339887 R -54 -18 arc
 -5.455324828 -22.334848385 moveto  -4.97979657 -22.180339887 R -162 -126 arc   -6.04311008 -23.143865379 moveto  -6.518638338 -23.298373876 R 18 54 arc
+7.581951849 -22.334848385 moveto  8.057480107 -22.180339887 R -162 -126 arc   6.994166597 -23.143865379 moveto  6.518638338 -23.298373876 R 18 54 arc
 27.319502496 -22.893865379 moveto  27.613395122 -23.298373876 R 126 162 arc   26.36844598 -22.584848385 moveto  26.074553353 -22.180339887 R -54 -18 arc
 28.676708632 -22.334848385 moveto  29.152236891 -22.180339887 R -162 -126 arc   28.08892338 -23.143865379 moveto  27.613395122 -23.298373876 R 18 54 arc
 -26.550081612 -22.334848385 moveto  -26.074553353 -22.180339887 R -162 -126 arc   -27.137866864 -23.143865379 moveto  -27.613395122 -23.298373876 R 18 54 arc
 -6.812530964 -22.893865379 moveto  -6.518638338 -23.298373876 R 126 162 arc   -7.763587481 -22.584848385 moveto  -8.057480107 -22.180339887 R -54 -18 arc
 6.224745712 -22.893865379 moveto  6.518638338 -23.298373876 R 126 162 arc   5.273689196 -22.584848385 moveto  4.97979657 -22.180339887 R -54 -18 arc
-7.581951849 -22.334848385 moveto  8.057480107 -22.180339887 R -162 -126 arc   6.994166597 -23.143865379 moveto  6.518638338 -23.298373876 R 18 54 arc
 -31.348242549 -23.584848385 moveto  -31.642135175 -23.989356882 R 54 90 arc   -31.348242549 -22.584848385 moveto  -31.054349923 -22.180339887 R 234 270 arc
 -29.152236891 -22.680339887 moveto  -29.152236891 -22.180339887 R -90 -54 arc   -28.564451638 -23.489356882 moveto  -28.564451638 -23.989356882 R 90 126 arc
 -5.273689196 -23.584848385 moveto  -5.567581822 -23.989356882 R 54 90 arc   -5.273689196 -22.584848385 moveto  -4.97979657 -22.180339887 R 234 270 arc
 -3.077683537 -22.680339887 moveto  -3.077683537 -22.180339887 R -90 -54 arc   -2.489898285 -23.489356882 moveto  -2.489898285 -23.989356882 R 90 126 arc
 2.783790911 -23.584848385 moveto  2.489898285 -23.989356882 R 54 90 arc   2.783790911 -22.584848385 moveto  3.077683537 -22.180339887 R 234 270 arc
+7.763587481 -23.584848385 moveto  7.469694855 -23.989356882 R 54 90 arc   7.763587481 -22.584848385 moveto  8.057480107 -22.180339887 R 234 270 arc
 26.074553353 -22.680339887 moveto  26.074553353 -22.180339887 R -90 -54 arc   26.662338606 -23.489356882 moveto  26.662338606 -23.989356882 R 90 126 arc
 28.858344264 -23.584848385 moveto  28.564451638 -23.989356882 R 54 90 arc   28.858344264 -22.584848385 moveto  29.152236891 -22.180339887 R 234 270 arc
 31.054349923 -22.680339887 moveto  31.054349923 -22.180339887 R -90 -54 arc   31.642135175 -23.489356882 moveto  31.642135175 -23.989356882 R 90 126 arc
 -26.36844598 -23.584848385 moveto  -26.662338606 -23.989356882 R 54 90 arc   -26.36844598 -22.584848385 moveto  -26.074553353 -22.180339887 R 234 270 arc
 -8.057480107 -22.680339887 moveto  -8.057480107 -22.180339887 R -90 -54 arc   -7.469694855 -23.489356882 moveto  -7.469694855 -23.989356882 R 90 126 arc
 4.97979657 -22.680339887 moveto  4.97979657 -22.180339887 R -90 -54 arc   5.567581822 -23.489356882 moveto  5.567581822 -23.989356882 R 90 126 arc
-7.763587481 -23.584848385 moveto  7.469694855 -23.989356882 R 54 90 arc   7.763587481 -22.584848385 moveto  8.057480107 -22.180339887 R 234 270 arc
 -30.397186033 -24.702882373 moveto  -30.103293407 -25.107390871 R 126 162 arc   -31.348242549 -24.393865379 moveto  -31.642135175 -23.989356882 R -54 -18 arc
 -29.039979896 -24.143865379 moveto  -28.564451638 -23.989356882 R -162 -126 arc   -29.627765149 -24.952882373 moveto  -30.103293407 -25.107390871 R 18 54 arc
 -25.417389463 -24.702882373 moveto  -25.123496837 -25.107390871 R 126 162 arc   -26.36844598 -24.393865379 moveto  -26.662338606 -23.989356882 R -54 -18 arc
@@ -11811,12 +11873,12 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -9.484064881 -28.879933357 moveto  -9.008536623 -28.725424859 R -162 -126 arc   -10.071850134 -29.688950351 moveto  -10.547378392 -29.843458848 R 18 54 arc
 10.253485766 -29.438950351 moveto  10.547378392 -29.843458848 R 126 162 arc   9.302429249 -29.129933357 moveto  9.008536623 -28.725424859 R -54 -18 arc
 -28.08892338 -29.997967345 moveto  -28.564451638 -29.843458848 R -18 18 arc   -27.137866864 -29.688950351 moveto  -26.662338606 -29.843458848 R 162 198 arc
-9.120793617 -29.997967345 moveto  8.645265359 -29.843458848 R -18 18 arc   10.071850134 -29.688950351 moveto  10.547378392 -29.843458848 R 162 198 arc
 27.137866864 -29.997967345 moveto  26.662338606 -29.843458848 R -18 18 arc   28.08892338 -29.688950351 moveto  28.564451638 -29.843458848 R 162 198 arc
 -25.011239843 -29.997967345 moveto  -25.486768101 -29.843458848 R -18 18 arc   -24.060183327 -29.688950351 moveto  -23.584655069 -29.843458848 R 162 198 arc
 -10.071850134 -29.997967345 moveto  -10.547378392 -29.843458848 R -18 18 arc   -9.120793617 -29.688950351 moveto  -8.645265359 -29.843458848 R 162 198 arc
 -6.994166597 -29.997967345 moveto  -7.469694855 -29.843458848 R -18 18 arc   -6.04311008 -29.688950351 moveto  -5.567581822 -29.843458848 R 162 198 arc
 6.04311008 -29.997967345 moveto  5.567581822 -29.843458848 R -18 18 arc   6.994166597 -29.688950351 moveto  7.469694855 -29.843458848 R 162 198 arc
+9.120793617 -29.997967345 moveto  8.645265359 -29.843458848 R -18 18 arc   10.071850134 -29.688950351 moveto  10.547378392 -29.843458848 R 162 198 arc
 24.060183327 -29.997967345 moveto  23.584655069 -29.843458848 R -18 18 arc   25.011239843 -29.688950351 moveto  25.486768101 -29.843458848 R 162 198 arc
 -17.359909356 -30.55698434 moveto  -17.06601673 -30.961492837 R 126 162 arc   -18.310965873 -30.247967345 moveto  -18.604858499 -29.843458848 R -54 -18 arc
 18.129330241 -29.997967345 moveto  18.604858499 -29.843458848 R -162 -126 arc   17.541544988 -30.80698434 moveto  17.06601673 -30.961492837 R 18 54 arc
@@ -11882,9 +11944,9 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -22.521341558 -34.734035323 moveto  -22.0458133 -34.579526826 R -162 -126 arc   -23.10912681 -35.543052317 moveto  -23.584655069 -35.697560814 R 18 54 arc
 23.290762442 -35.293052317 moveto  23.584655069 -35.697560814 R 126 162 arc   22.339705926 -34.984035323 moveto  22.0458133 -34.579526826 R -54 -18 arc
 -10.841271018 -35.293052317 moveto  -10.547378392 -35.697560814 R 126 162 arc   -11.792327534 -34.984035323 moveto  -12.08622016 -34.579526826 R -54 -18 arc
--9.484064881 -34.734035323 moveto  -9.008536623 -34.579526826 R -162 -126 arc   -10.071850134 -35.543052317 moveto  -10.547378392 -35.697560814 R 18 54 arc
-11.610691902 -34.734035323 moveto  12.08622016 -34.579526826 R -162 -126 arc   11.02290665 -35.543052317 moveto  10.547378392 -35.697560814 R 18 54 arc
 10.253485766 -35.293052317 moveto  10.547378392 -35.697560814 R 126 162 arc   9.302429249 -34.984035323 moveto  9.008536623 -34.579526826 R -54 -18 arc
+11.610691902 -34.734035323 moveto  12.08622016 -34.579526826 R -162 -126 arc   11.02290665 -35.543052317 moveto  10.547378392 -35.697560814 R 18 54 arc
+-9.484064881 -34.734035323 moveto  -9.008536623 -34.579526826 R -162 -126 arc   -10.071850134 -35.543052317 moveto  -10.547378392 -35.697560814 R 18 54 arc
 -23.878547695 -35.293052317 moveto  -23.584655069 -35.697560814 R 126 162 arc   -24.829604211 -34.984035323 moveto  -25.123496837 -34.579526826 R -54 -18 arc
 24.647968579 -34.734035323 moveto  25.123496837 -34.579526826 R -162 -126 arc   24.060183327 -35.543052317 moveto  23.584655069 -35.697560814 R 18 54 arc
 -27.319502496 -35.984035323 moveto  -27.613395122 -36.38854382 R 54 90 arc   -27.319502496 -34.984035323 moveto  -27.02560987 -34.579526826 R 234 270 arc
@@ -11893,17 +11955,17 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 -20.143700267 -35.079526826 moveto  -20.143700267 -34.579526826 R -90 -54 arc   -19.555915015 -35.88854382 moveto  -19.555915015 -36.38854382 R 90 126 arc
 -14.282225819 -35.984035323 moveto  -14.576118445 -36.38854382 R 54 90 arc   -14.282225819 -34.984035323 moveto  -13.988333193 -34.579526826 R 234 270 arc
 -12.08622016 -35.079526826 moveto  -12.08622016 -34.579526826 R -90 -54 arc   -11.498434908 -35.88854382 moveto  -11.498434908 -36.38854382 R 90 126 arc
--9.302429249 -35.984035323 moveto  -9.596321876 -36.38854382 R 54 90 arc   -9.302429249 -34.984035323 moveto  -9.008536623 -34.579526826 R 234 270 arc
 -7.106423591 -35.079526826 moveto  -7.106423591 -34.579526826 R -90 -54 arc   -6.518638338 -35.88854382 moveto  -6.518638338 -36.38854382 R 90 126 arc
 -1.244949142 -35.984035323 moveto  -1.538841769 -36.38854382 R 54 90 arc   -1.244949142 -34.984035323 moveto  -0.951056516 -34.579526826 R 234 270 arc
 0.951056516 -35.079526826 moveto  0.951056516 -34.579526826 R -90 -54 arc   1.538841769 -35.88854382 moveto  1.538841769 -36.38854382 R 90 126 arc
 6.812530964 -35.984035323 moveto  6.518638338 -36.38854382 R 54 90 arc   6.812530964 -34.984035323 moveto  7.106423591 -34.579526826 R 234 270 arc
+9.008536623 -35.079526826 moveto  9.008536623 -34.579526826 R -90 -54 arc   9.596321876 -35.88854382 moveto  9.596321876 -36.38854382 R 90 126 arc
 11.792327534 -35.984035323 moveto  11.498434908 -36.38854382 R 54 90 arc   11.792327534 -34.984035323 moveto  12.08622016 -34.579526826 R 234 270 arc
 13.988333193 -35.079526826 moveto  13.988333193 -34.579526826 R -90 -54 arc   14.576118445 -35.88854382 moveto  14.576118445 -36.38854382 R 90 126 arc
 19.849807641 -35.984035323 moveto  19.555915015 -36.38854382 R 54 90 arc   19.849807641 -34.984035323 moveto  20.143700267 -34.579526826 R 234 270 arc
 22.0458133 -35.079526826 moveto  22.0458133 -34.579526826 R -90 -54 arc   22.633598552 -35.88854382 moveto  22.633598552 -36.38854382 R 90 126 arc
 -25.123496837 -35.079526826 moveto  -25.123496837 -34.579526826 R -90 -54 arc   -24.535711585 -35.88854382 moveto  -24.535711585 -36.38854382 R 90 126 arc
-9.008536623 -35.079526826 moveto  9.008536623 -34.579526826 R -90 -54 arc   9.596321876 -35.88854382 moveto  9.596321876 -36.38854382 R 90 126 arc
+-9.302429249 -35.984035323 moveto  -9.596321876 -36.38854382 R 54 90 arc   -9.302429249 -34.984035323 moveto  -9.008536623 -34.579526826 R 234 270 arc
 24.829604211 -35.984035323 moveto  24.535711585 -36.38854382 R 54 90 arc   24.829604211 -34.984035323 moveto  25.123496837 -34.579526826 R 234 270 arc
 -26.36844598 -37.102069312 moveto  -26.074553353 -37.506577809 R 126 162 arc   -27.319502496 -36.793052317 moveto  -27.613395122 -36.38854382 R -54 -18 arc
 27.137866864 -36.543052317 moveto  27.613395122 -36.38854382 R -162 -126 arc   26.550081612 -37.352069312 moveto  26.074553353 -37.506577809 R 18 54 arc
@@ -11924,120 +11986,28 @@ closepath  3.528740053 35.388543820 9.508536623 41.124611797  142  [ 5 ]  PaintP
 14.100590187 -36.543052317 moveto  14.576118445 -36.38854382 R -162 -126 arc   13.512804935 -37.352069312 moveto  13.037276677 -37.506577809 R 18 54 arc
 20.800864158 -37.102069312 moveto  21.094756784 -37.506577809 R 126 162 arc   19.849807641 -36.793052317 moveto  19.555915015 -36.38854382 R -54 -18 arc
 PaperMatrix setmatrix  StrokeMulti
-% Functions taken from https://github.com/jdaw1/placemat/blob/main/PostScript/placemat.ps
-/ToString
+
+ColouredPaintCounts length  0  gt
 {
-	1 dict begin  dup type cvlit /Type exch def
-	1 {
-		Type /integertype  eq {11 string cvs exit ( ) Concatenate} if
-		Type /realtype     eq {16 string cvs exit ( ) Concatenate} if
-		Type /nametype     eq {dup length string cvs exit} if
-		Type /stringtype   eq {exit} if
-		Type /booleantype  eq {5 string cvs exit} if
-		Type /operatortype eq {127 string cvs exit} if
-		Type /marktype     eq {pop (mark) exit} if
-		Type /nulltype     eq {pop (null) exit} if
-		pop (-- not handled --)  % fall-back
-	} repeat  end
-} bind def  % /ToString
-
-/Concatenate {2 copy length exch length dup 3 1 roll add string dup dup 5 3 roll exch putinterval 3 -1 roll 0 exch putinterval} bind def
-
-% mark string|number|other ... string|number|other  ConcatenateToMark  string
-/ConcatenateToMark
-{
-	4 dict begin
-	counttomark /ctm exch def  /n 0 def
-	ctm {ToString  dup length n add /n exch def  ctm 1 roll} repeat
-	/p 0 def  /s n 65535 2 copy gt {exch} if pop string def
-	ctm  -1  0
-	{
-		dup 0 gt
-		{
-			-1 roll   dup length p add  65532 le
-				{s exch p exch dup length p add /p exch def putinterval}
-				{s exch p exch 0 65532 p sub getinterval putinterval  s 65532 (...) putinterval  cleartomark  s  exit}
-			ifelse  % too long
-		} {pop pop s} ifelse
-	} for
-	end
-} bind def  % /ConcatenateToMark
-
-
-
-
-% Computes the path of a glyph, with the charpath-style boolean flag, moving the currentpoint as if after a show.
-/GlyphPathMoveto
-{
-	2 dict begin
-	/bln exch def
-	/GlyphNameThis exch def
-	currentfont
-	currentfont length dict begin
-	currentfont {1 index /FID ne {def} {pop pop} ifelse} forall
-	/Encoding [ 256 {/.notdef} repeat ] def
-	Encoding 97 GlyphNameThis put  % ASCII a = 97
-	currentdict
-	end
-	/TemporaryFont exch definefont pop
-	/TemporaryFont 1 selectfont
-	currentpoint exch (a) stringwidth pop add exch
-	(a) bln charpath % (a) has been redefined
-	moveto
-	setfont
-	/TemporaryFont undefinefont
-	end
-} bind def  % /GlyphPathMoveto
-
-% http://groups.google.com/g/comp.lang.postscript/c/hZmiLPonDl8  "Possible bug in Mac Distiller's charpath?", 16 Feb 2008
-% There is a current point.
-% CompoundString bool  CharPathGeneral  -
-/CharPathGeneral
-{
-	2 dict begin
-	/bln exch def
-	/param exch def
-	1 {
-		/param load xcheck {[ param ]     bln CharPathGeneral         exit} if  % executable
-		param type /arraytype  eq {param {bln CharPathGeneral} forall exit} if  % array
-		param type /stringtype eq {param  bln                charpath exit} if  % string
-		param type /nametype   eq {param  bln GlyphPathMoveto         exit} if  % glyph
+	mark
 		(
-CharPathGeneral: type error. Continuing.) = param == (
-) =
-	} repeat  % 1
-	end
-} bind def  % /CharPathGeneral
 
-/StringWidthGeneral {gsave nulldevice 0 0 moveto true CharPathGeneral currentpoint pop grestore} bind def
+Path lengths filled non-white, as len * num) (:  )
+		1 dict begin
+		ColouredPaintCounts length
+		{
+			/KeyMax -999999 def
+			ColouredPaintCounts {pop dup KeyMax gt {/KeyMax exch def} {pop} ifelse} forall
+			KeyMax  ( * )  ColouredPaintCounts KeyMax get  (;  )
+			ColouredPaintCounts KeyMax undef
+		} repeat  % ColouredPaintCounts length
+		end
+		pop (.)
+	ConcatenateToMark =
+} {(
 
-% FontName FontSize CompoundString  ShowOutlined  -
-/ShowOutlined
-{
-	3 dict begin
-	/CompoundString exch def  /FontSize exch def  /FontName exch def
-	FontName FontSize selectfont
-	CompoundString true CharPathGeneral
-	gsave FontSize 8 div setlinewidth 1 setgray 1 setlinejoin stroke grestore 0 setgray fill
-	end
-} bind def  % /ShowOutlined
+No paths filled non-white.) =} ifelse
 
-
-() =
-/NumRhombi NumFats NumThins add def[/TilingId /DataAsOf /NumFats /NumThins /NumRhombi /EdgeLength  /XMin /XMax /YMin /YMax  /ToPaint_XMin /ToPaint_XMax /ToPaint_YMin /ToPaint_YMax]
-{
-	dup 12 string cvs ( = ) Concatenate  exch load
-	dup type /stringtype eq {(") exch (") Concatenate Concatenate} {16 string cvs} ifelse
-	Concatenate =
-} forall
-mark (\nPageWidth = ) PageWidth  (pt = ) PageWidth 72 div  (" = ) PageWidth  127 mul 360 div (mm) ConcatenateToMark =
-mark   (PageHeight = ) PageHeight (pt = ) PageHeight 72 div (" = ) PageHeight 127 mul 360 div (mm) ConcatenateToMark =
-mark (T, B, L, and R margins each = ) Margin (pt = ) Margin 72 div (" = ) Margin 127 mul 360 div (mm) ConcatenateToMark =
-mark (ScaleFactor = ) ScaleFactor ConcatenateToMark =
-mark (On paper, length of an edge is ) EdgeLength ScaleFactor mul (pt = ) 1 index 72 div (" = 1"/) 1 2 index div ( = ) 5 index 127 mul 360 div (mm = 1mm/) 1 2 index div ConcatenateToMark =
-
-
-(\n\nPathStats:\n\nPathClosed\tPathLength\tNumPaths\tMaxNumThisFats\tMaxNumDeepFats\tMaxNumThisThins\tMaxNumDeepThins\tMaxNumThisFats_Num\tMaxNumDeepFats_Num\tMaxNumThisThins_Num\tMaxNumDeepThins_Num\tRadiusMinMin_EdgeLengths\tRadiusMaxMax_EdgeLengths\tWidthMax_EdgeLengths\tHeightMax_EdgeLengths) =
 
 
 /FontName /Helvetica def
@@ -12062,7 +12032,7 @@ false  % Boolean: paint gridlines?
 		SizeX 1600 le { 100 exit} if
 		SizeX 3200 le { 500 exit} if
 		SizeX 8000 le {1000 exit} if
-		SixeX log 0.3 sub floor cvi 10 exch exp exit
+		SizeX log 0.3 sub floor cvi 10 exch exp exit
 	} repeat def  % 1, /GridStepX
 	/GridStepY
 	1 {
@@ -12075,7 +12045,7 @@ false  % Boolean: paint gridlines?
 		SizeY 1600 le { 100 exit} if
 		SizeY 3200 le { 500 exit} if
 		SizeY 8000 le {1000 exit} if
-		SixeY log 0.3 sub floor cvi 10 exch exp exit
+		SizeY log 0.3 sub floor cvi 10 exch exp exit
 	} repeat def  % 1, /GridStepY
 	/StartX  Actual_XMin GridStepX div ceiling cvi GridStepX mul  def
 	/StartY  Actual_YMin GridStepY div ceiling cvi GridStepY mul  def

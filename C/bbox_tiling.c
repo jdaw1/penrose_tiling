@@ -1,6 +1,6 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
-// stringClean.c, in PenroseC
+// bbox_tiling.c, in PenroseC
 
 #include "penrose.h"
 

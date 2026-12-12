@@ -1,11 +1,8 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // pathStats.c, in PenroseC
 
 #include "penrose.h"
-
-void tiling_count_path_lengths(Tiling * const tlngP);
-
 
 void pathStats_populate(Tiling * const tlngP)
 {
@@ -26,7 +23,7 @@ void pathStats_populate(Tiling * const tlngP)
 		if(NULL == tlngP->pathStat)
 		{
 			fprintf(stderr,
-				"pathStats_populate(): !!! NULL == tlngP->path !!!, with tilingId=%" PRIi8 ", pathStats_NumMax = %hi, mallocThis = %zu ~= %0.3lf GiB \n",
+				"pathStats_populate(): !!! NULL == tlngP->pathStat !!!, with tilingId=%" PRIi8 ", pathStats_NumMax = %hi, mallocThis = %zu ~= %0.3lf GiB \n",
 				tlngP->tilingId,  tlngP->pathStats_NumMax,  mallocThis,  (double)mallocThis / 1024.0 / 1024.0 / 1024.0
 			);
 			fflush(stderr);
@@ -44,9 +41,10 @@ void pathStats_populate(Tiling * const tlngP)
 		pathStatP->pathClosed = false;
 		pathStatP->pathLength = -1;
 		pathStatP->pointy = false;
-		pathStatP->pathClosedTypeNum = -2;  // -1 is open, -2 undefined.
+		pathStatP->pathRank = -2;  // -1 is open, -2 undefined.
 		pathStatP->numPaths = 0;
-		pathStatP->examplePathId = -1;  // ==> invalid.
+		pathStatP->pathId_First = -1;  // ==> invalid.
+		pathStatP->pathId_Last  = -1;  // ==> invalid.
 		pathStatP->insideThis_MaxNumFats = -1;
 		pathStatP->insideDeep_MaxNumFats = -1;
 		pathStatP->insideThis_MaxNumThins = -1;
@@ -108,13 +106,17 @@ void pathStats_populate(Tiling * const tlngP)
 			temp = tlngP->rhombi[ pathP->xMax_rhId ].xMax - tlngP->rhombi[ pathP->xMin_rhId ].xMin;  if(pathStatP->widthMax  < temp)  pathStatP->widthMax  = temp;
 			temp = tlngP->rhombi[ pathP->yMax_rhId ].yMax - tlngP->rhombi[ pathP->yMin_rhId ].yMin;  if(pathStatP->heightMax < temp)  pathStatP->heightMax = temp;
 			
-			pathStatP->examplePathId = pathId ;
-			
-			if(pow(pathP->centre.x, 2) + pow(pathP->centre.y, 2) <
-			   pow(tlngP->path[ pathStatP->examplePathId ].centre.x, 2) +
-			   pow(tlngP->path[ pathStatP->examplePathId ].centre.y, 2)
-			   )
-				pathStatP->examplePathId = pathId ;  // Choosing path closest to (0,0), for needless precision optimality.
+			if( pathStatP->pathId_First < 0 )
+				pathStatP->pathId_First = pathId;
+			else
+				if( pathStatP->pathId_First > pathId )
+					pathStatP->pathId_First = pathId;
+
+			if( pathStatP->pathId_Last < 0 )
+				pathStatP->pathId_Last = pathId;
+			else
+				if( pathStatP->pathId_Last < pathId )
+					pathStatP->pathId_Last = pathId;
 		}  // pathTypeFound
 		else
 		{
@@ -134,9 +136,10 @@ void pathStats_populate(Tiling * const tlngP)
 			pathStatP->pathClosed = pathP->pathClosed;
 			pathStatP->pathLength = pathP->pathLength;
 			pathStatP->pointy = (pathP->pathLength == 5  &&  pathP->pathClosed)  ?  pathP->pointy  :  false ;
-			pathStatP->pathClosedTypeNum = pathClosedTypeNum(pathStatP->pathClosed,  pathStatP->pathLength,  pathStatP->pointy) ;
+			pathStatP->pathRank = pathRank(pathStatP->pathClosed,  pathStatP->pathLength,  pathStatP->pointy) ;
 			pathStatP->numPaths = 1 ;
-			pathStatP->examplePathId = pathId ;
+			pathStatP->pathId_First = pathId ;
+			pathStatP->pathId_Last  = pathId ;
 			pathStatP->insideThis_MaxNumFats  = pathP->insideThis_NumFats ;
 			pathStatP->insideDeep_MaxNumFats  = pathP->insideDeep_NumFats ;
 			pathStatP->insideThis_MaxNumThins = pathP->insideThis_NumThins;
@@ -156,41 +159,4 @@ void pathStats_populate(Tiling * const tlngP)
 	
 	pathStats_sort(tlngP);
 	
-	// avg( Sin(18), sin(36)*cos(54) ) = (Sqrt[5] + 3) / 16. And the precision is gratuitous: two d.p. would be as performant.
-	double const wantedOffset = 0.327254248593736856025573354295704764715038647475720357766931077838157557852362806213400900523674;
-	PathStatId const includePathsUpToRank = 3;
-	double temp;
-	
-	tlngP->xMinSuggestedZoom  =  tlngP->rhombi[ tlngP->xMax_rhId ].xMax;  // Min infeasibly large;
-	tlngP->xMaxSuggestedZoom  =  tlngP->rhombi[ tlngP->xMin_rhId ].xMin;  // Max infeasibly negative;
-	tlngP->yMinSuggestedZoom  =  tlngP->rhombi[ tlngP->yMax_rhId ].yMax;  // so will be corrected by data.
-	tlngP->yMaxSuggestedZoom  =  tlngP->rhombi[ tlngP->yMin_rhId ].yMin;
-	
-	for( pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId ++ )
-	{
-		pathP = &(tlngP->path[pathId]);
-		if( pathP->pathClosed  &&  pathP->pathStatId < includePathsUpToRank )
-		{
-			temp = tlngP->rhombi[ pathP->xMin_rhId ].centre.x;  if(tlngP->xMinSuggestedZoom > temp) tlngP->xMinSuggestedZoom = temp;
-			temp = tlngP->rhombi[ pathP->xMax_rhId ].centre.y;  if(tlngP->xMaxSuggestedZoom < temp) tlngP->xMaxSuggestedZoom = temp;
-			temp = tlngP->rhombi[ pathP->yMin_rhId ].centre.x;  if(tlngP->yMinSuggestedZoom > temp) tlngP->yMinSuggestedZoom = temp;
-			temp = tlngP->rhombi[ pathP->yMax_rhId ].centre.y;  if(tlngP->yMaxSuggestedZoom < temp) tlngP->yMaxSuggestedZoom = temp;
-		}  // if( pathP->pathStatId < includePathsUpToRank )
-		else
-			break;
-	}  // for( pathId ... )
-	tlngP->xMinSuggestedZoom  =  tlngP->xMinSuggestedZoom / tlngP->edgeLength  +  wantedOffset;
-	tlngP->xMaxSuggestedZoom  =  tlngP->xMaxSuggestedZoom / tlngP->edgeLength  -  wantedOffset;
-	tlngP->yMinSuggestedZoom  =  tlngP->yMinSuggestedZoom / tlngP->edgeLength  +  wantedOffset;
-	tlngP->yMaxSuggestedZoom  =  tlngP->yMaxSuggestedZoom / tlngP->edgeLength  -  wantedOffset;
-	
-	if( tlngP->xMinSuggestedZoom >= tlngP->xMaxSuggestedZoom
-	   ||  tlngP->yMinSuggestedZoom >= tlngP->yMaxSuggestedZoom )
-	{
-		// Small tiling
-		tlngP->xMinSuggestedZoom  =  tlngP->rhombi[ tlngP->xMin_rhId ].xMin / tlngP->edgeLength;
-		tlngP->xMaxSuggestedZoom  =  tlngP->rhombi[ tlngP->xMax_rhId ].xMax / tlngP->edgeLength;
-		tlngP->yMinSuggestedZoom  =  tlngP->rhombi[ tlngP->yMin_rhId ].yMin / tlngP->edgeLength;
-		tlngP->yMaxSuggestedZoom  =  tlngP->rhombi[ tlngP->yMax_rhId ].yMax / tlngP->edgeLength;
-	}  // ...Min... >= ...Max...
 }  // pathStats_populate()

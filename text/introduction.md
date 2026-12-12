@@ -1,24 +1,41 @@
+<a name="top"></a>
 # Penrose Tilings: Introduction #
 
 ## Contents ##
 
-Documentation pages:&nbsp; 
-&bull;&nbsp;**Introduction**;&nbsp; 
-&bull;&nbsp;[Paths](paths.md);&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md);&nbsp; 
-&bull;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+<a name="doc-links"></a>
+*Documentation links*:&nbsp; 
+&#11047;&nbsp;**Introduction**;&nbsp; 
+&#11047;&nbsp;[Paths](paths.md);&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
+&#11047;&nbsp;[PostScript](postscript_distillable.md);&nbsp; 
+&#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
 
+<a name="internal-links"></a>
+*Internal links*: 
+&#11048;&nbsp;[Top](#top);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;links](#doc-links);&nbsp; 
+&#11048;&nbsp;[Internal&nbsp;links](#internal-links);&nbsp; 
+&#11048;&nbsp;[Introduction](#introduction);&nbsp; 
+(&#11051;&nbsp;[greys](#image-grey),&nbsp; 
+&#11051;&nbsp;[colour](#image-colour))&nbsp; 
+&#11048;&nbsp;[The&nbsp;hope](#hope);&nbsp; 
+&#11048;&nbsp;[This&nbsp;software](#software);&nbsp; 
+&#11048;&nbsp;[Shape and colour](#shape-colour);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;links&nbsp;again](#doc-links-again);&nbsp; 
+&#11048;&nbsp;[End](#end).
+
+<a name="introduction"></a>
 ## Introduction ##
 
 A Penrose tiling is a beautiful thing, of which [the&nbsp;author](https://jdawiseman.com/author.html) is very fond. 
 It is an aperiodic tiling, made from two rhombi with tight corners of 72&deg; and 36&deg;. 
 Behold!
 
+<a name="image-grey"></a>
 <div align="center">
 
 ![tilingId=09, extract, in black-and-white and grey](../images/Penrose_Rh_09_clipped_bw.svg)
@@ -46,6 +63,7 @@ Paths that don&rsquo;t reach the edge are closed, and there are such paths only 
 
 Let&rsquo;s colour paths by length.
 
+<a name="image-colour"></a>
 <div align="center">
 
 ![tilingId=09, extract, in colour](../images/Penrose_Rh_09_clipped_colour.svg)
@@ -72,7 +90,8 @@ This number is, in effect, a measure of their wiggliness.
 It is an aesthetically pleasing dimension: definitely bigger than boring 1; definitely smaller than conventional 2; puzzlingly between.
 
 
-## The Hope ##
+<a name="hope"></a>
+## The hope ##
 
 The hope is to persuade the mayor of a suitable city to make a giant Penrose tiling, with coloured paths, covering at least a&nbsp;hectare &asymp;&nbsp;2&frac12;&nbsp;acres. 
 
@@ -85,7 +104,8 @@ Tourists, not all of them mathematicians, would come from near and far to see, t
 The relevant digital work for that is done by the software in this repo.
 
 
-## Software ##
+<a name="software"></a>
+## This software ##
 
 Much of the work is done in [C](https://en.wikipedia.org/wiki/C_(programming_language)). 
 The C:
@@ -114,6 +134,7 @@ Hence there is much code, and much useful output.
 Indeed, for small tilings, a room rather than hectares, the output in this repo will suffice: merely see [guidelines](postscript_distillable.md#kitchen) about changing [a PostScript file](../postscript_pdf/Kitchen_Rh_09.ps). 
 I.e., for non&#8209;huge tilings, the C isn&rsquo;t needed.
 
+<a name="shape-colour"></a>
 ## Shape and colour ##
 
 The [author](https://jdawiseman.com/author.html) has a very strong sense of shape, especially of geometrical shape. 
@@ -130,14 +151,18 @@ E.g., in the PostScript search for
 &ldquo;[<code>setcmykcolor</code>](https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf#page=676)&rdquo;. 
 E.g., in the SVG, search for &ldquo;[<code>fill&equals;</code>](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/fill)&rdquo;, and play.
 
+
+<a name="doc-links-again"></a>
 ## Links ##
 
 See other pages in this documentation:&nbsp; 
-&bull;&nbsp;[Paths](paths.md);&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md)&nbsp; 
-&bull;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+&#11047;&nbsp;[Paths](paths.md);&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
+&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(distillable)](postscript_distillable.md);&nbsp; 
+&#11047;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md)&nbsp; 
+&#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+
+<a name="end"></a>

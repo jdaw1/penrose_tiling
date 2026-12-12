@@ -1,11 +1,11 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // paths.c, in PenroseC
 
 #include "penrose.h"
 
 // Negative return means non-existent. Re direction: true ==> next; false ==> prev.
-RhombId NextInPath_RhId(const Rhombus * const rhombi,  const Rhombus * const rhThisP, long int const pathLength,  bool const direction)
+RhombId nextInPath_RhId(const Rhombus * const rhombi,  const Rhombus * const rhThisP, long int const pathLength,  bool const direction)
 {
 	int8_t  nghbrNum;
 	RhombId rhId_Next;
@@ -34,7 +34,7 @@ RhombId NextInPath_RhId(const Rhombus * const rhombi,  const Rhombus * const rhT
 	}  // for( nghbrNum ...)
 
 	return(-1);
-}  // NextInPath_RhId()
+}  // nextInPath_RhId()
 
 
 
@@ -88,16 +88,12 @@ inline static double rhWithinPathMoreSpecial(
 // ClosedTypeNum == 127  ==> path length of 2.8 * 10^38, containing almost 9.48 * 10^52 tiles.
 // Mass of universe ~= 2 * 10^53 kg, and gathering ~= 0.01% of this (concrete, edge 150mm, 5mm thick, YMMV) could not be done quickly.
 // ==> 127 is sufficient.
-int8_t pathClosedTypeNum(const bool pathClosed, const long int pathLength, const bool pointy)
+int8_t pathRank(const bool pathClosed, const long int pathLength, const bool pointy)
 {
 	if( pathClosed )
 	{
 		if( 5 == pathLength )
-			return(
-				pointy ?
-				(int8_t)2 :
-				(int8_t)1
-			);
+			return(  pointy  ?  (int8_t)2  :  (int8_t)1  );
 		else
 		{
 			// Excel: = Let(pthLngth,...,   Log(pthLngth * 3/5  +  2 - Mod(pthLngth,4)) / Log(2) )
@@ -106,7 +102,7 @@ int8_t pathClosedTypeNum(const bool pathClosed, const long int pathLength, const
 	}  // Closed
 	else
 		return -1;  // Open
-}  // pathClosedTypeNum()
+}  // pathRank()
 
 
 
@@ -114,7 +110,7 @@ void paths_populate(Tiling * const tlngP)
 {
 	register RhombId  rhId_This;
 	RhombId           rhId_PathStart, rhId_Prev, rhId_Next, rhId_PathStart_Better;
-	PathId            pathId, pathRhPathRhombNumClosest, rhPathNum;
+	PathId            pathRhombNumClosest, rhPathNum;
 	Rhombus           *rhThisP;
 	Path              *pathThisP;
 	int8_t            nghbrNum;
@@ -172,6 +168,7 @@ void paths_populate(Tiling * const tlngP)
 			fflush(stderr);
 			exit(EXIT_FAILURE);
 		}
+
 		pathThisP = &(tlngP->path[ tlngP->numPathsClosed + tlngP->numPathsOpen ]);
 		pathThisP->pathId = tlngP->numPathsClosed + tlngP->numPathsOpen;
 		pathThisP->pathId_ShortestOuter = -1;
@@ -180,9 +177,10 @@ void paths_populate(Tiling * const tlngP)
 		pathThisP->insideDeep_NumFats  = 0 ;  // Sum of lengths of paths enclosed at any depth.
 		pathThisP->insideThis_NumThins = 0 ;  // Num thins in this path, but not in a sub-path.
 		pathThisP->insideDeep_NumThins = 0 ;  // Num thins in this path, at any depth.
-		pathThisP->orientationDegrees  = DBL_MAX ;
+		pathThisP->orientationDegrees  = -DBL_MAX ;  // Valid by section 5.2.4.2.2 of the ISO C standard
 		pathThisP->rhId_ThinWithin_First = tlngP->numFats + tlngP->numThins - 1;
 		pathThisP->rhId_ThinWithin_Last  = 0;
+		pathThisP->rhId_openPathEnd      = -1;
 
 		// Path either open or closed. Let's follow path until re-reach start, or reach dead end, revealing whether closed and if not, a sensible beginning place.
 
@@ -216,29 +214,25 @@ void paths_populate(Tiling * const tlngP)
 
 know_rhIdPathStart_pathClosed:
 
-
-		pathThisP->rhId_PathCentreClosest = rhId_PathStart_Better;
-		pathThisP->pathVeryClosed = pathThisP->pathClosed;
+		pathThisP->rhId_PathCentreClosest = rhId_PathStart_Better;  // For open paths ...PathCentreClosest is start Rh.
 
 		// Starting at rhPathBegin, re-follow path, counting length, and populating rhombus field withinPathNum.
 		pathThisP->pathLength = 1;
 
 		rhId_Prev = -1;
-		rhId_This = pathThisP->rhId_PathCentreClosest;
+		rhId_This = rhId_PathStart_Better;
 		rhThisP = &(tlngP->rhombi[ rhId_This ]) ;
 		thisPathSumX = 0;
 		thisPathSumY = 0;
-		pathThisP->xMin_rhId  =  rhId_PathStart;
-		pathThisP->xMax_rhId  =  rhId_PathStart;
-		pathThisP->yMin_rhId  =  rhId_PathStart;
-		pathThisP->yMax_rhId  =  rhId_PathStart;
-		pathThisP->pathVeryClosed = pathThisP->pathClosed;
-		pathThisP->rhId_openPathEnd = -1;
+		pathThisP->xMin_rhId  =  rhId_PathStart_Better;
+		pathThisP->xMax_rhId  =  rhId_PathStart_Better;
+		pathThisP->yMin_rhId  =  rhId_PathStart_Better;
+		pathThisP->yMax_rhId  =  rhId_PathStart_Better;
 		while(true)
 		{
 			rhThisP = &(tlngP->rhombi[ rhId_This ]) ;
 			rhThisP->pathId = pathThisP->pathId ;
-			rhThisP->withinPathNum = pathThisP->pathLength - 1;  // Because this done here, can't in this loop use NextInPath_RhId()
+			rhThisP->withinPathNum = pathThisP->pathLength - 1;  // Because this done here, can't in this loop use nextInPath_RhId()
 
 			thisPathSumX += rhThisP->centre.x ;
 			thisPathSumY += rhThisP->centre.y ;
@@ -246,18 +240,6 @@ know_rhIdPathStart_pathClosed:
 			if(tlngP->rhombi[ pathThisP->xMax_rhId ].xMax < rhThisP->xMax)  pathThisP->xMax_rhId = rhId_This;
 			if(tlngP->rhombi[ pathThisP->yMin_rhId ].yMin > rhThisP->yMin)  pathThisP->yMin_rhId = rhId_This;
 			if(tlngP->rhombi[ pathThisP->yMax_rhId ].yMax < rhThisP->yMax)  pathThisP->yMax_rhId = rhId_This;
-
-			if( pathThisP->pathVeryClosed  &&  pathThisP->pathClosedTypeNum % 2 == 0 )
-			{
-				if( rhThisP->numNeighbours == 4 )
-				{
-					for( nghbrNum = 0  ;  nghbrNum < 4  ;  nghbrNum++ )  // rhThisP->numNeighbours must be 4
-						if( tlngP->rhombi[ rhThisP->neighbours[nghbrNum].rhId ].numNeighbours < 4 )
-							{pathThisP->pathVeryClosed = false;  break;}
-				}  // rhThisP->numNeighbours == 4
-				else
-					pathThisP->pathVeryClosed = false;
-			}  // pathVeryClosed
 
 			noNewNeighbours = true ;
 			for( nghbrNum = 0  ;  nghbrNum < rhThisP->numNeighbours  ;  nghbrNum++ )
@@ -275,9 +257,12 @@ know_rhIdPathStart_pathClosed:
 					}
 				}  // Fat, etc
 			}  // for nghbrNum
-			pathThisP->rhId_openPathEnd = rhId_This;
+			
 			if( noNewNeighbours )
+			{
+				pathThisP->rhId_openPathEnd  =  (pathThisP->pathClosed ? -1 : rhId_This);
 				goto know_pathLength;  // goto used for consistency with previous.
+			}  // noNewNeighbours
 
 			rhId_Prev = rhId_This ;
 			rhId_This = rhId_Next ;
@@ -285,21 +270,36 @@ know_rhIdPathStart_pathClosed:
 
 know_pathLength:
 
-		if( pathThisP->pathVeryClosed )
-			tlngP->anyPathsVeryClosed = true;
-
 		pathThisP->centre.x = thisPathSumX / pathThisP->pathLength ;
 		pathThisP->centre.y = thisPathSumY / pathThisP->pathLength ;
+
+		pathThisP->pointy = (
+			5 == pathThisP->pathLength  &&
+			pathThisP->pathClosed  &&
+			points_same_2(
+				tlngP->edgeLength,
+				tlngP->rhombi[rhId_PathStart_Better].north,
+				pathThisP->centre
+			)  // points_same_2()
+		);  // pointy
+
+		pathThisP->pathRank = pathRank(
+			pathThisP->pathClosed,
+			pathThisP->pathLength,
+			pathThisP->pointy
+		);  // pathRank()
+
+		pathThisP->arcLoopGood  =  (pathThisP->pathRank >= 2);  // So closed and not 5-round. might later be replaced with false.
 
 		if( pathThisP->pathClosed )
 		{
 			// Starting at rhId_PathStart_Better, re-follow path, and calculating which closest to centre
 			rhId_This = rhId_PathStart_Better;
-			pathRhPathRhombNumClosest = tlngP->rhombi[ rhId_This ].withinPathNum;
+			pathRhombNumClosest = tlngP->rhombi[ rhId_This ].withinPathNum;
 			pathThisP->rhId_PathCentreClosest  = rhId_This;
 			pathThisP->rhId_PathCentreFurthest = rhId_This;
 			dist2Closest = dist2Furthest = rhWithinPathMoreSpecial(
-				true,  // Want closest corner
+				true,  // Want closest centre
 				pathThisP,
 				&(tlngP->rhombi[ rhId_This ]),
 				&(tlngP->rhombi[ rhId_This ]),
@@ -310,7 +310,20 @@ know_pathLength:
 			while(true)
 			{
 				rhThisP  =  &(tlngP->rhombi[ rhId_This ]) ;
-				rhId_Next = NextInPath_RhId(tlngP->rhombi, rhThisP, pathThisP->pathLength, true);
+				rhId_Next = nextInPath_RhId(tlngP->rhombi, rhThisP, pathThisP->pathLength, true);
+
+				// All non-5r closed odds are good; evens good only if distant from tiling edge, where distant <==> double-land-locked.
+				if( pathThisP->arcLoopGood  &&  pathThisP->pathRank % 2 == 0 )
+				{
+					if( rhThisP->numNeighbours == 4 )
+					{
+						for( nghbrNum = 0  ;  nghbrNum < 4  ;  nghbrNum++ )  // rhThisP->numNeighbours must be 4
+							if( tlngP->rhombi[ rhThisP->neighbours[nghbrNum].rhId ].numNeighbours < 4 )
+								{pathThisP->arcLoopGood = false;  break;}
+					}  // rhThisP->numNeighbours == 4
+					else
+						pathThisP->arcLoopGood = false;
+				}  // arcLoopGood, even type
 
 				dist2Temp = rhWithinPathMoreSpecial(
 					true,  // Want closest
@@ -322,7 +335,7 @@ know_pathLength:
 				);  // rhWithinPathMoreSpecial()
 				if( dist2Temp >= 0 )
 				{
-					pathRhPathRhombNumClosest = rhThisP->withinPathNum ;
+					pathRhombNumClosest = rhThisP->withinPathNum ;
 					pathThisP->rhId_PathCentreClosest = rhId_This ;
 					dist2Closest = dist2Temp;
 				}  // dist2Temp > 0
@@ -349,8 +362,8 @@ know_pathLength:
 				rhId_This = rhId_Next ;
 			}  // while(true)
 
-			pathThisP->radiusMin = sqrt(dist2Closest);
-			pathThisP->radiusMax = sqrt(dist2Furthest);
+			pathThisP->radiusMin  =  sqrt( dist2Closest  );
+			pathThisP->radiusMax  =  sqrt( dist2Furthest );
 
 			// Starting at rhPathBegin, reset pathRhombNum such that the closest to the centre is 0
 			isClockwise = ( point_winding_number(
@@ -362,29 +375,39 @@ know_pathLength:
 
 			// Known: centre, rhId_PathStart, isClockwise
 
-			// Rotate such that pathRhPathRhombNumClosest has pathRhombNum of 0.
+			// Rotate such that pathRhombNumClosest has pathRhombNum of 0.
 			// And, such that path goes clockwise, if necessary reflect.
-			long int * const pathListed = malloc( (size_t)pathThisP->pathLength * (size_t)sizeof(RhombId) );
-			if( pathListed != NULL )
-			{
+			{  // scope mallocThis, pathListed
+				size_t const mallocThis = (size_t)pathThisP->pathLength * (size_t)sizeof(RhombId);
+				long int * const pathListed = malloc( mallocThis );
+				if( NULL == pathListed )
+				{
+					fprintf(stderr,
+						"paths_populate(): !!! NULL == pathListed !!!, with tilingId=%" PRIi8 ", pathLength = %li, mallocThis = %zu ~= %0.3lf MiB\n",
+						tlngP->tilingId,  pathThisP->pathLength,  mallocThis,  (double)mallocThis / 1024.0 / 1024.0
+					);
+					fflush(stderr);
+					exit(EXIT_FAILURE);
+				}  // NULL == tlngDescendantP->rhombi
+
 				pathListed[0] = pathThisP->rhId_PathCentreClosest;
 				for( rhPathNum = 1  ;  rhPathNum < pathThisP->pathLength ;  rhPathNum++ )
-					pathListed[rhPathNum] = NextInPath_RhId(tlngP->rhombi, tlngP->rhombi + pathListed[rhPathNum - 1], pathThisP->pathLength, true);
+					pathListed[rhPathNum] = nextInPath_RhId(tlngP->rhombi, tlngP->rhombi + pathListed[rhPathNum - 1], pathThisP->pathLength, true);
 
 				for( rhPathNum = 0  ;  rhPathNum < pathThisP->pathLength ;  rhPathNum++ )
 				{
 					tlngP->rhombi[pathListed[rhPathNum]].withinPathNum = ( pathThisP->pathLength
-						+ (tlngP->rhombi[pathListed[rhPathNum]].withinPathNum - pathRhPathRhombNumClosest) * (isClockwise ? +1 : -1)
+						+ (tlngP->rhombi[pathListed[rhPathNum]].withinPathNum - pathRhombNumClosest) * (isClockwise ? +1 : -1)
 					) % pathThisP->pathLength;
 				}  // for( rhPathNum ... )
 				free(pathListed);
-			}  // if( pathListed != NULL )
+			}  // scope mallocThis, pathListed
 
 			rhId_This = pathThisP->rhId_PathCentreClosest;
 			while(true)
 			{
 				rhThisP  =  &(tlngP->rhombi[ rhId_This ]) ;
-				rhId_Next = NextInPath_RhId(tlngP->rhombi, rhThisP, pathThisP->pathLength, true);
+				rhId_Next = nextInPath_RhId(tlngP->rhombi, rhThisP, pathThisP->pathLength, true);
 
 				rhThisP->closerPathCentreN = (
 					( pow(pathThisP->centre.x  -  rhThisP->north.x, 2)  +  pow(pathThisP->centre.y  -  rhThisP->north.y, 2) ) <
@@ -468,23 +491,27 @@ know_pathLength:
 				while( pathThisP->orientationDegrees <   0 ) pathThisP->orientationDegrees += 72;
 				while( pathThisP->orientationDegrees >= 72 ) pathThisP->orientationDegrees -= 72;
 			}  // if( orientationFound )
+			else
+				fprintf(stderr,
+					"\n\n!!! paths_populate: !orientationFound.  tilingId=%" PRIi8 ", %s, pathLength=%li%s. Continuing. !!!\n\n",
+					tlngP->tilingId,
+					pathThisP->pathClosed ? "closed" : "open",
+					pathThisP->pathLength,
+					(pathThisP->pathClosed && 5 == pathThisP->pathLength) ? (pathThisP->pointy ? ", pointy" : ", round") : ""
+				);
 
-		}  // if pathClosed
-
-		if( pathThisP->pathClosed )
 			(tlngP->numPathsClosed) ++ ;
+		}  // pathClosed
 		else
+		{
+			// Not meaningful for open paths:
+			pathThisP->rhId_PathCentreFurthest = -1;
+			pathThisP->orientationDegrees = -999999;
+			pathThisP->radiusMin = -999999;
+			pathThisP->radiusMax = -999999;
 			(tlngP->numPathsOpen) ++ ;
+		}  // open
 
-	}  // for( rhId_PathStart ... )
-
-	for( pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId ++ )
-	{
-		pathThisP = &(tlngP->path[ pathId ]);
-		rhThisP = &(tlngP->rhombi[ pathThisP->rhId_PathCentreClosest ]);
-		pathThisP->pointy = ( 5 == pathThisP->pathLength  &&  pathThisP->pathClosed  &&  points_same_2(tlngP->edgeLength, rhThisP->north, pathThisP->centre) ) ;
-
-		pathThisP->pathClosedTypeNum = pathClosedTypeNum(pathThisP->pathClosed,  pathThisP->pathLength,  pathThisP->pointy);
 	}  // for( rhId_PathStart ... )
 
 	paths_sort(tlngP, &pathGt_ByClosedEtc);

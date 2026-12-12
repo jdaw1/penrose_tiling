@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_PaintArcsPS.c, in PenroseC
 
@@ -8,7 +8,8 @@
 
 /*
 	The ExportFormats export as data: arrays of stuff.
-	But PostScript's maximum array length is 65535 (https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf#page=753  PLRM3, Appendix B, p739, table B.1, row 3).
+	But PostScript's maximum array length is 65535
+	(https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf#page=753  PLRM3, Appendix B, p739, table B.1, row 3).
 	So this code just outputs raw PostScript instructions, one after the other.
 	All painting is determined one rhombus at a time: rhombi are not stored in a way that allows reasoning at a less-local level than one-at-a-time.
 	There is some room for post-C hand editing of the PostScript, but much less flexibly the the other PostScript data format.
@@ -34,7 +35,7 @@ void tiling_export_PaintArcsPS(
 	XY arcCentrePrev, arcCentreThis;
 	double angThisStart, angThisEnd, xMin, xMax, yMin, yMax;
 	int8_t nghbrNum, nnn;
-	char seedTypeName[32];
+	char seedTypeName[seedTypeName_lengthMax];
 
 	const double toPaint_xMin = postScript_toPaint_xMin(tlngP);  // in controls.c
 	const double toPaint_yMin = postScript_toPaint_yMin(tlngP);
@@ -76,23 +77,21 @@ void tiling_export_PaintArcsPS(
 	preamble_export_PS(fp,  tlngP,  numLinesThisFileP,  numCharsThisFileP);
 
 	seed_type_name(seedTypeName,  tlngP->seedType);
-	sprintf(scratchString,
-		"/R 0.5 def\n"
-		"\n/LongestPathToBeFilled 215 def  %% User alterable. If being increased, might need to add more colours to PaintPath.\n\n\n"
-	);  // sprintf()
-	stringClean(scratchString);
+	snprintf(scratchString, scratchStringLength,
+		"\n/LongestPathToBeFilled 855 def  %% User alterable. If being increased, might need to add more colours to PaintPath.\n\n\n"
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 	// Using \t tabs, because an actual 9-tab might get converted to spaces by an evil IDE.
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"/OnPageTileCentreX PageWidth  0.5 mul def  %% User alterable. This has tiling positioned wrt centre of paper page.\n"
 		"/OnPageTileCentreY PageHeight 0.5 mul def  %% User alterable. This has tiling positioned wrt centre of paper page.\n"
 		"\n"
 		"<< /PageSize [PageWidth PageHeight] >> setpagedevice\n"
 		"/PaperMatrix matrix currentmatrix def\n"
 		"OnPageTileCentreX OnPageTileCentreY translate   ScaleFactor dup scale\n"
-		"Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  %% User alterable. Optional specification of which point in tiling is to be in the specifed point of page.\n"
+		"Actual_XMax Actual_XMin add -2 div  Actual_YMax Actual_YMin add -2 div  translate  %% User alterable. Optional specification of which point in tiling is to be in the specified point of page.\n"
 		"%% 0 rotate  %% User alterable. Optional rotation, angle in degrees, positive rotating image anti-clockise. By default commented out.\n"
 		"/TileMatrix matrix currentmatrix def\n"
 		"\n"
@@ -106,11 +105,11 @@ void tiling_export_PaintArcsPS(
 			"\t] {exec} forall\n"
 		"} bind def  %% StrokeMulti\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 	  "mark\n"
 		  "\t/CreationDate (D:%04d%02d%02d%02d%02d%02d)\n"
 		  "\t/Title (Penrose tiling)\n"
@@ -122,64 +121,13 @@ void tiling_export_PaintArcsPS(
 	  "\n",
 	  (1900 + tlngP->timeData->tm_year),  (1 + tlngP->timeData->tm_mon),  tlngP->timeData->tm_mday,
 	  tlngP->timeData->tm_hour,  tlngP->timeData->tm_min,  (int)(tlngP->timeData->tm_sec)
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
-	sprintf(scratchString,
-		"%% Functions taken from https://github.com/jdaw1/placemat/blob/main/PostScript/placemat.ps\n"
-		"/ToString\n"
-		"{\n"
-		"\t1 dict begin  dup type cvlit /Type exch def\n"
-		"\t1 {\n"
-		"\t\tType /integertype  eq {11 string cvs exit ( ) Concatenate} if\n"
-		"\t\tType /realtype     eq {16 string cvs exit ( ) Concatenate} if\n"
-		"\t\tType /nametype     eq {dup length string cvs exit} if\n"
-		"\t\tType /stringtype   eq {exit} if\n"
-		"\t\tType /booleantype  eq {5 string cvs exit} if\n"
-		"\t\tType /operatortype eq {127 string cvs exit} if\n"
-		"\t\tType /marktype     eq {pop (mark) exit} if\n"
-		"\t\tType /nulltype     eq {pop (null) exit} if\n"
-		"\t\tpop (-- not handled --)  %% fall-back\n"
-		"\t} repeat  end\n"
-		"} bind def  %% /ToString\n"
-		"\n"
-		"/Concatenate {2 copy length exch length dup 3 1 roll add string dup dup 5 3 roll exch putinterval 3 -1 roll 0 exch putinterval} bind def\n"
-		"\n"
-		"%% mark string|number|other ... string|number|other  ConcatenateToMark  string\n"
-		"/ConcatenateToMark\n"
-		"{\n"
-		"\t4 dict begin\n"
-		"\tcounttomark /ctm exch def  /n 0 def\n"
-		"\tctm {ToString  dup length n add /n exch def  ctm 1 roll} repeat\n"
-		"\t/p 0 def  /s n 65535 2 copy gt {exch} if pop string def\n"
-		"\tctm  -1  0\n"
-		"\t{\n"
-		"\t\tdup 0 gt\n"
-		"\t\t{\n"
-		"\t\t\t-1 roll   dup length p add  65532 le\n"
-		"\t\t\t\t{s exch p exch dup length p add /p exch def putinterval}\n"
-		"\t\t\t\t{s exch p exch 0 65532 p sub getinterval putinterval  s 65532 (...) putinterval  cleartomark  s  exit}\n"
-		"\t\t\tifelse  %% too long\n"
-		"\t\t} {pop pop s} ifelse\n"
-		"\t} for\n"
-		"\tend\n"
-		"} bind def  %% /ConcatenateToMark\n"
-		"\n"
-		"() =\n"
-		"/NumRhombi NumFats NumThins add def\n"
-		"[/TilingId /DataAsOf /NumFats /NumThins /NumRhombi /EdgeLength  /XMin /XMax /YMin /YMax  /ToPaint_XMin /ToPaint_XMax /ToPaint_YMin /ToPaint_YMax]\n"
-		"{\n"
-			"\tdup 12 string cvs ( = ) Concatenate  exch load\n"
-			"\tdup type /stringtype eq {(\") exch (\") Concatenate Concatenate} {16 string cvs} ifelse\n"
-			"\tConcatenate =\n"
-		"} forall\n"
-		"mark (\\nPageWidth = ) PageWidth  (pt = ) PageWidth 72 div  (\" = ) PageWidth  127 mul 360 div (mm) ConcatenateToMark =\n"
-		"mark   (PageHeight = ) PageHeight (pt = ) PageHeight 72 div (\" = ) PageHeight 127 mul 360 div (mm) ConcatenateToMark =\n"
-		"mark (T, B, L, and R margins each = ) Margin (pt = ) Margin 72 div (\" = ) Margin 127 mul 360 div (mm) ConcatenateToMark =\n"
-		"mark (ScaleFactor = ) ScaleFactor ConcatenateToMark =\n"
-		"mark (On paper, length of an edge is ) EdgeLength ScaleFactor mul (pt = ) 1 index 72 div (\" = 1\"/) 1 2 index div ( = ) 5 index 127 mul 360 div (mm = 1mm/) 1 2 index div ConcatenateToMark =\n"
-		"mark (Actual_XMin = ) Actual_XMin (;  Actual_XMax = ) Actual_XMax (;  Actual_YMin = ) Actual_YMin (;  Actual_YMax = ) Actual_YMax ConcatenateToMark =\n"
+	tiling_export_subroutines_PS(fp,  PS_arcs,  numLinesThisFileP,  numCharsThisFileP);
+
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"false  %% Testing\n"
 		"{\n"
@@ -192,6 +140,11 @@ void tiling_export_PaintArcsPS(
 			"\tgrestore\n"
 		"} if   %% Testing\n"
 		"\n"
+		"\n"
+		"/ColouredPaintCounts << >> def\n"
+		"/ColouredPaintCounts_Append {//ColouredPaintCounts exch 2 copy known {2 copy get 1 add} {1} ifelse put} bind def\n"
+		"\n"
+		"/R 0.5 def\n"
 		"\n"
 		"/PaintPath\n"
 		"{\n"
@@ -212,14 +165,20 @@ void tiling_export_PaintArcsPS(
 				"\t\t1 {\n"
 					"\t\t\tLengthsGoingOut 0 get  //LongestPathToBeFilled  gt {exit} if\n"
 					"\t\t\tLengthsGoingOut length 2 mod 0 eq       {gsave 0 0 0 0 setcmykcolor fill grestore exit} if\n"
+					"\n"
+					"\t\t\tLengthsGoingOut 0 get  ColouredPaintCounts_Append\n"
+					"\n"
 					"\t\t\t%% Because of odd-even rules, colours never touch +-2 that are strictly longer than 5. All other pairs can neighbour.\n"
-					"\t\t\t%%                                  Cyan Mgnt Ylw Blk\n"
-					"\t\t\tLengthsGoingOut 0 get   5 eq {gsave 1    0.6  0  0.4  setcmykcolor fill grestore exit} if  %% Dark blue\n"
-					"\t\t\tLengthsGoingOut 0 get  15 eq {gsave 0    1    1  0.3  setcmykcolor fill grestore exit} if  %% Dark red\n"
-					"\t\t\tLengthsGoingOut 0 get  25 eq {gsave 1    0    1  0    setcmykcolor fill grestore exit} if  %% Green\n"
-					"\t\t\tLengthsGoingOut 0 get  55 eq {gsave 0    0.2  1  0    setcmykcolor fill grestore exit} if  %% Yellow-gold\n"
-					"\t\t\tLengthsGoingOut 0 get 105 eq {gsave 0.7  0    0  0    setcmykcolor fill grestore exit} if  %% Light cyan\n"
-					"\t\t\tLengthsGoingOut 0 get 215 eq {gsave 0    0.1  0  0.3  setcmykcolor fill grestore exit} if  %% Grey-grey-red\n"
+					"\t\t\t%%                                   Cyan Mgnt Ylw  Blk\n"
+					"\t\t\tLengthsGoingOut 0 get    5 eq {gsave 1    0.6  0   0.4  setcmykcolor fill grestore exit} if  %% Dark blue\n"
+					"\t\t\tLengthsGoingOut 0 get   15 eq {gsave 0    1    1   0.3  setcmykcolor fill grestore exit} if  %% Dark red\n"
+					"\t\t\tLengthsGoingOut 0 get   25 eq {gsave 1    0    1   0    setcmykcolor fill grestore exit} if  %% Green\n"
+					"\t\t\tLengthsGoingOut 0 get   55 eq {gsave 0    0.2  1   0    setcmykcolor fill grestore exit} if  %% Yellow-gold\n"
+					"\t\t\tLengthsGoingOut 0 get  105 eq {gsave 0.7  0    0   0    setcmykcolor fill grestore exit} if  %% Light cyan\n"
+					"\t\t\tLengthsGoingOut 0 get  215 eq {gsave 0    0.25 0   0.3  setcmykcolor fill grestore exit} if  %% Grey-grey-red\n"
+					"\t\t\tLengthsGoingOut 0 get  425 eq {gsave 0    0.6  1   0.1  setcmykcolor fill grestore exit} if  %% Orange\n"
+					"\t\t\tLengthsGoingOut 0 get  855 eq {gsave 0.5  0.2  0   0.2  setcmykcolor fill grestore exit} if  %% Metallic blue-grey\n"
+					"\t\t\tLengthsGoingOut 0 get 1705 eq {gsave 0.5  0    0.5 0.5  setcmykcolor fill grestore exit} if  %% Dark green\n"
 					"\t\t\t%% This list needs to go as far as LongestPathToBeFilled ==> bigger LongestPathToBeFilled can require more colours here.\n"
 				"\t\t} repeat  %% 1, as exit'able.\n"
 				"\t\tStrokeMulti\n"
@@ -228,7 +187,7 @@ void tiling_export_PaintArcsPS(
 		"} bind def  %% /PaintPath\n"
 		"\n"
 		"\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
@@ -244,17 +203,17 @@ void tiling_export_PaintArcsPS(
 			numLinesThisFileP,
 			numCharsThisFileP
 		);  // tiling_export_PaintBoundary()
-		(*numCharsThisFileP) += fprintf(fp, "newpath  %% gsave 0.8 setgray fill grestore 0.4 setgray 1 setlinejoin PaperMatrix setmatrix 1.92 setlinewidth stroke \n");
+		(*numCharsThisFileP) += fprintf(fp, "1 setgray fill  %% gsave 0.8 setgray fill grestore 0.4 setgray 1 setlinejoin PaperMatrix setmatrix 1.92 setlinewidth stroke \n");
 		(*numLinesThisFileP) ++;
 	}  // if boundingPath
 
 	for( pathId = 0  ;  pathId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathId++ )
 	{
 		pathP = &(tlngP->path[pathId]);
-		if( (! pathP->pathClosed)  ||  pathP->pathClosedTypeNum < 2 )  // open, or 5r. But 5 closed passes.
+		if( (! pathP->pathClosed)  ||  pathP->pathRank < 2 )  // open, or 5r. But 5 closed passes.
 			break;
 
-		if( (! pathP->pathVeryClosed)  // Close to edge, such that arc might not be complete
+		if( (! pathP->arcLoopGood)  // Close to edge, such that arc might not be complete
 		||  tlngP->rhombi[ pathP->xMin_rhId ].xMin > toPaint_xMax
 		||  tlngP->rhombi[ pathP->xMax_rhId ].xMax < toPaint_xMin
 		||  tlngP->rhombi[ pathP->yMin_rhId ].yMin > toPaint_yMax
@@ -263,7 +222,7 @@ void tiling_export_PaintArcsPS(
 
 		arcCentrePrev.x = DBL_MAX;  // So certain to be different to first rhombus in path
 		arcCentrePrev.y = DBL_MAX;
-		if( 1 == pathP->pathClosedTypeNum % 2 )
+		if( 1 == pathP->pathRank % 2 )
 		{
 			rhIdStart = rhId = pathP->rhId_PathCentreClosest;
 			rhP = &(tlngP->rhombi[rhIdStart]);
@@ -285,13 +244,13 @@ void tiling_export_PaintArcsPS(
 		xMin = xMax = (edgeE ? rhP->east.x : rhP->west.x);
 		yMin = yMax = (edgeE ? rhP->east.y : rhP->west.y);
 
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"\nTileMatrix setmatrix  %.9lf %.9lf moveto  %% pathId=%li, length=%li%s",
 			( (edgeN ? rhP->north.x : rhP->south.x)  +  (edgeE ? rhP->east.x : rhP->west.x) ) / 2 / tlngP->edgeLength,
 			( (edgeN ? rhP->north.y : rhP->south.y)  +  (edgeE ? rhP->east.y : rhP->west.y) ) / 2 / tlngP->edgeLength,
 			pathId,  pathP->pathLength,
 			pathP->pathLength == 5 ? (pathP->pointy ? " pointy" : " round") : ""  // if 5 then should always be pointy
-		);  // sprintf()
+		);  // snprintf()
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fprintf(fp, "%s",scratchString);
 		(*numLinesThisFileP) ++;
@@ -337,19 +296,19 @@ void tiling_export_PaintArcsPS(
 				if( angThisStart <= -180 ) angThisStart += 360;
 				angThisEnd = angThisStart + (edgeN == edgeE ? +36 : -36);
 			}  // Thin
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"%.9lf %.9lf R %.9lf %.9lf arc%s\n",
 				arcCentreThis.x / tlngP->edgeLength,
 				arcCentreThis.y / tlngP->edgeLength,
 				angThisStart, angThisEnd,
 				edgeN == edgeE ? "" : "n"
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp, "%s",scratchString);
 			(*numLinesThisFileP) ++;
 
 			foundNeighbour = false;
-			for( nghbrNum = 0  ;  nghbrNum < rhP->numNeighbours  ;  nghbrNum++ )  // VeryClosed  ==>  4==numNeighbours
+			for( nghbrNum = 0  ;  nghbrNum < rhP->numNeighbours  ;  nghbrNum++ )  // ArcLoopGood  ==>  4==numNeighbours
 			{
 				if( edgeN != rhP->neighbours[nghbrNum].touchesN  // Because exit N|S is opposite to entry N|S
 				&&  edgeE == rhP->neighbours[nghbrNum].touchesE )
@@ -370,22 +329,24 @@ void tiling_export_PaintArcsPS(
 					"tiling_export_PaintArcsPS(): !!! impossible failure to find neighbour, pathStatId=%hi, pathId=%li, pathLength=%li, %s, rhId=%li, physique=%s, numNeighbours=%" PRIi8 " !!!\n",
 					pathP->pathStatId,  pathId,  pathP->pathLength,  pathP->pathClosed ? "closed" : "open",  rhId,  rhP->isFat ? "fat" : "thin",  rhP->numNeighbours
 				);  // fprintf()
-				fflush(fp);
-				fclose(fp);
+				fflush(stderr);
+				fflush(fp);   fclose(fp);
+				if( NULL != arcdEast ) {free(arcdEast);  arcdEast = NULL;}
+				if( NULL != arcdWest ) {free(arcdWest);  arcdWest = NULL;}
 				exit(EXIT_FAILURE);
-			}
+			}  // ! foundNeighbour
 
 		}  // do
 		while( rhIdStart != rhId  ||  edgeStartE != edgeE);
 
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"closepath  %.9lf %.9lf %.9lf %.9lf  %li  [ ",
 			(xMin  -  tlngP->edgeLength / 2) / tlngP->edgeLength,
 			(yMin  -  tlngP->edgeLength / 2) / tlngP->edgeLength,
 			(xMax  +  tlngP->edgeLength / 2) / tlngP->edgeLength,
 			(yMax  +  tlngP->edgeLength / 2) / tlngP->edgeLength,
 			pathId
-		);  // sprintf()
+		);  // snprintf()
 		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 		pathId_goingOut = pathId;
 		do
@@ -419,13 +380,13 @@ void tiling_export_PaintArcsPS(
 		&& rhP->east.y  +  tlngP->edgeLength / 2  >  toPaint_yMin
 		&& rhP->east.y  -  tlngP->edgeLength / 2  <  toPaint_yMax )  // This is slightly generous; harmlessly, orientation-dependent, some near misses will be admitted.
 		{
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"%.9lf %.9lf moveto  %.9lf %.9lf R %.9lf %.9lf arc",
 				(rhP->east.x + rhP->north.x) / 2 / tlngP->edgeLength,
 				(rhP->east.y + rhP->north.y) / 2 / tlngP->edgeLength,
 				rhP->east.x / tlngP->edgeLength,   rhP->east.y / tlngP->edgeLength,
 				angThisStart,  angThisStart + (rhP->isFat  ?  108  :  36 )
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp, "%s",scratchString);
 			either = true;
@@ -437,14 +398,14 @@ void tiling_export_PaintArcsPS(
 		&& rhP->west.y  -  tlngP->edgeLength / 2  <  toPaint_yMax )  // This is slightly generous; harmlessly, orientation-dependent, some near misses will be admitted.
 		{
 			angThisStart += (angThisStart > 90 ? -180 : 180);
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"%s%.9lf %.9lf moveto  %.9lf %.9lf R %.9lf %.9lf arc",
 				either ? "   " : "",
 				(rhP->west.x + rhP->south.x) / 2 / tlngP->edgeLength,
 				(rhP->west.y + rhP->south.y) / 2 / tlngP->edgeLength,
 				rhP->west.x / tlngP->edgeLength,   rhP->west.y / tlngP->edgeLength,
 				angThisStart,  angThisStart + (rhP->isFat  ?  108  :  36 )
-			);  // sprintf()
+			);  // snprintf()
 			stringClean(scratchString);
 			(*numCharsThisFileP) += fprintf(fp, "%s",scratchString);
 			either = true;
@@ -455,17 +416,36 @@ void tiling_export_PaintArcsPS(
 			(*numLinesThisFileP) ++ ;
 		}  // either
 	}  // for( rhId ... )
-	(*numCharsThisFileP) += fprintf(fp, "PaperMatrix setmatrix  StrokeMulti\n");
-	(*numLinesThisFileP) ++ ;
+	(*numCharsThisFileP) += fprintf(fp, "PaperMatrix setmatrix  StrokeMulti\n\n");
+	(*numLinesThisFileP) += 2 ;
 
-	tiling_export_subroutines_PS(fp,  PS_rhomb,  numLinesThisFileP,  numCharsThisFileP);
+	snprintf(scratchString, scratchStringLength,
+		"ColouredPaintCounts length  0  gt\n"
+		"{\n"
+			"\tmark\n"
+				"\t\t(\n\nPath lengths filled non-white, as len * num) (:  )\n"
+				"\t\t1 dict begin\n"
+				"\t\tColouredPaintCounts length\n"
+				"\t\t{\n"
+					"\t\t\t/KeyMax -999999 def\n"
+					"\t\t\tColouredPaintCounts {pop dup KeyMax gt {/KeyMax exch def} {pop} ifelse} forall\n"
+					"\t\t\tKeyMax  ( * )  ColouredPaintCounts KeyMax get  (;  )\n"
+					"\t\t\tColouredPaintCounts KeyMax undef\n"
+				"\t\t} repeat  %% ColouredPaintCounts length\n"
+				"\t\tend\n"
+				"\t\tpop (.)\n"
+			"\tConcatenateToMark =\n"
+		"} {(\n\nNo paths filled non-white.) =} ifelse\n\n"
+	);  // snprintf()
+	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+	(*numLinesThisFileP) += newlinesInString(scratchString);
 
 	(*numCharsThisFileP) += fprintf(fp, "\n\n/FontName /Helvetica def\n\n");
-	(*numLinesThisFileP) +=4;
+	(*numLinesThisFileP) += 4;
 
 	tiling_export_Gridlines(fp,  tlngP,  PS_arcs,  numLinesThisFileP,  numCharsThisFileP);  // Code always present; whether or not active controlled by showGridlines()
 
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"showpage\n"
 		"\n"
@@ -475,7 +455,7 @@ void tiling_export_PaintArcsPS(
 		"count 0 gt {(+pstack) = pstack (-pstack) =} if\n"
 		"\n"
 		"{countdictstack 3 gt {8 {() =} repeat currentdict {exch == =} forall end} {exit} ifelse} bind loop  %% Final debugging\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 

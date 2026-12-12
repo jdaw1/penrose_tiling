@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, September 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // radii_populate.c, in PenroseC
 
@@ -15,7 +15,7 @@ void radii_populate(Tiling * const tlngP)
 	Path       * pathP;
 
 	// Need length longest open path
-	for( pathStatId = 0  ;  pathStatId < tlngP->pathStats_NumMax  ;  pathStatId++ )
+	for( pathStatId = 0  ;  pathStatId < tlngP->numPathStats  ;  pathStatId++ )
 	{
 		pathStatP = &(tlngP->pathStat[ pathStatId ]);
 		if( (! pathStatP->pathClosed)  &&  openPathLengthThreshold < pathStatP->pathLength )  // Open, longer

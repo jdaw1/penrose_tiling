@@ -1,10 +1,10 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // fillHoles.c, in PenroseC
 
 #include "penrose.h"
 
-static RhombId rhId_lastSorted;
+static RhombId rhId_numSorted;
 
 /*
 	A tiling made from only the recursion rule will have, at or near its edges, holes and gaps.
@@ -20,7 +20,7 @@ static RhombId rhId_lastSorted;
 	awkward crinkly shape, only the deep interior of which might help with an actual tiling.
 
 	It seems that some of the rules have been made redundant by the presence of others.
-	But if tiles outside an wakard shape were somehow removed, then it might be that,
+	But if tiles outside an awkard shape were somehow removed, then it might be that,
 	for some boundary shapes, rules otherwise redundant become useful again.
 	Hence all rules retained. The speed cost is slight.
 */
@@ -201,6 +201,8 @@ static inline int8_t fillTypeB(Tiling * const tlngP, RhombId const rhId_Start)
 	rhIds[0] = rhId_Start;  rhIds[1] = -1;  rhIds[2] = -1;  rhIds[3] = -1;
 	for( fatNum = 0  ;  fatNum < 4  ;  fatNum ++ )
 	{
+		if( rhIds[fatNum] < 0 )
+			return 0;
 		if( ! tlngP->rhombi[rhIds[fatNum]].isFat )
 			return 0;
 		if( tlngP->rhombi[rhIds[fatNum]].numNeighbours != (fatNum == 1 || fatNum == 2  ?  4  :  3) )
@@ -418,8 +420,8 @@ static inline int8_t fillTypeC(Tiling * const tlngP, RhombId const rhId_Orig)
 
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_Orig);
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_Next);
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,                    rhId_lastSorted,                       true );
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,            rhId_numSorted - 1,                       true );
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 
 	return 1;
 }  // fillTypeC()
@@ -485,8 +487,8 @@ static inline int8_t fillTypeD(Tiling * const tlngP, RhombId const rhId_Thin1)
 		return 0;
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_Thin1);
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_Thin2);
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,                    rhId_lastSorted,                       true );
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,            rhId_numSorted - 1,                       true );
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 
 	return 1;
 }  // fillTypeD()
@@ -599,10 +601,10 @@ static inline int8_t fillTypeE(Tiling * const tlngP, RhombId const rhId_Start)
 				twoRhombi_Neighbourify(tlngP, rhId_new, rhIds[fatNum    ]);
 				twoRhombi_Neighbourify(tlngP, rhId_new, rhIds[fatNumNext]);
 
-				oneRhombi_Neighbourify(tlngP,  fatNum    ,  0,  rhId_lastSorted,  true);
-				oneRhombi_Neighbourify(tlngP,  fatNumNext,  0,  rhId_lastSorted,  true);
-				oneRhombi_Neighbourify(tlngP,  fatNum    ,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
-				oneRhombi_Neighbourify(tlngP,  fatNumNext,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+				oneRhombi_Neighbourify(tlngP,  rhIds[fatNum    ],  0,  rhId_numSorted - 1,  true);
+				oneRhombi_Neighbourify(tlngP,  rhIds[fatNumNext],  0,  rhId_numSorted - 1,  true);
+				oneRhombi_Neighbourify(tlngP,  rhIds[fatNum    ],  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
+				oneRhombi_Neighbourify(tlngP,  rhIds[fatNumNext],  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 			} // if( rhId_new >= 0 )
 		}  // !thin...
 	}  // for( fatNum ... )
@@ -710,8 +712,8 @@ static inline int8_t fillTypeF(Tiling * const tlngP, RhombId const rhId_Start)
 
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_Start);
 	twoRhombi_Neighbourify(tlngP,  rhId_new,  rhId_This );
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,                    rhId_lastSorted,                       true );
-	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  0,            rhId_numSorted - 1,                       true );
+	oneRhombi_Neighbourify(tlngP,  rhId_new,  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 
 	return 1;
 }  // fillTypeF()
@@ -783,8 +785,8 @@ static inline int8_t fillTypeG(Tiling * const tlngP, RhombId const rhId_Orig)
 		{
 			numInserted ++;
 			twoRhombi_Neighbourify(tlngP,  rhId_E,  rhId_Orig);
-			oneRhombi_Neighbourify(tlngP,  rhId_E,  0,  rhId_lastSorted,  true);
-			oneRhombi_Neighbourify(tlngP,  rhId_E,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+			oneRhombi_Neighbourify(tlngP,  rhId_E,  0,  rhId_numSorted - 1,  true);
+			oneRhombi_Neighbourify(tlngP,  rhId_E,  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 		}  // if( rhId_E >= 0 )
 	}  // if( rhId_E < 0 )
 
@@ -805,8 +807,8 @@ static inline int8_t fillTypeG(Tiling * const tlngP, RhombId const rhId_Orig)
 			twoRhombi_Neighbourify(tlngP, rhId_W, rhId_Orig);
 			if( rhId_E >= 0 )
 				twoRhombi_Neighbourify(tlngP,  rhId_W,  rhId_E);
-			oneRhombi_Neighbourify(tlngP,  rhId_W,  0,  rhId_lastSorted,  true);
-			oneRhombi_Neighbourify(tlngP,  rhId_W,  rhId_lastSorted + 1,  tlngP->numFats + tlngP->numThins - 1,  false);
+			oneRhombi_Neighbourify(tlngP,  rhId_W,  0,  rhId_numSorted - 1,  true);
+			oneRhombi_Neighbourify(tlngP,  rhId_W,  rhId_numSorted,  tlngP->numFats + tlngP->numThins - 1,  false);
 		}  // if( rhId_W >= 0 )
 	}  // if( rhId_W < 0 )
 
@@ -831,7 +833,7 @@ void holesFill(Tiling * const tlngP)
 	int8_t numInserted;
 	const bool debug_holesFill = false;
 
-	rhId_lastSorted = tlngP->numFats + tlngP->numThins;
+	rhId_numSorted = tlngP->numFats + tlngP->numThins;
 
 	do {
 		anyChanges = false;
@@ -887,7 +889,7 @@ void holesFill(Tiling * const tlngP)
 		if( anyChangesThisType )
 		{
 			printf("holesFill(), D: tilingId=%" PRIi8 ", numFilledTypeD = %li\n", tlngP->tilingId, numFilledTypeD);
-			neighbours_populate(tlngP);
+			neighbours_populate(tlngP);   rhId_numSorted = tlngP->numFats + tlngP->numThins;
 		}  // if( anyChangesThisType )
 		if( debug_holesFill )   printf("holesFill(): tilingId=%02" PRIi8 ",  -D\n", tlngP->tilingId);
 
@@ -903,7 +905,7 @@ void holesFill(Tiling * const tlngP)
 		if( anyChangesThisType )
 		{
 			printf("holesFill(), E: tilingId=%" PRIi8 ", numFilledTypeE = %li\n", tlngP->tilingId, numFilledTypeE);
-			neighbours_populate(tlngP);
+			neighbours_populate(tlngP);   rhId_numSorted = tlngP->numFats + tlngP->numThins;
 		}  // if( anyChangesThisType )
 		if( debug_holesFill )   printf("holesFill(): tilingId=%02" PRIi8 ",  -E\n", tlngP->tilingId);
 
@@ -919,7 +921,7 @@ void holesFill(Tiling * const tlngP)
 		if( anyChangesThisType )
 		{
 			printf("holesFill(), F: tilingId=%" PRIi8 ", numFilledTypeF = %li\n", tlngP->tilingId, numFilledTypeF);
-			neighbours_populate(tlngP);
+			neighbours_populate(tlngP);   rhId_numSorted = tlngP->numFats + tlngP->numThins;
 		}  // if( anyChangesThisType )
 		if( debug_holesFill )   printf("holesFill(): tilingId=%02" PRIi8 ",  -F\n", tlngP->tilingId);
 
@@ -935,8 +937,8 @@ void holesFill(Tiling * const tlngP)
 		if( anyChangesThisType )
 		{
 			printf("holesFill(), G: tilingId=%" PRIi8 ", numFilledTypeG = %li\n", tlngP->tilingId, numFilledTypeG);
-			rhombi_purgeDuplicates(tlngP);  // Two thins, touching at a vertex, can create overlapping fats.
-			neighbours_populate(tlngP);
+			rhombi_purgeDuplicates(tlngP,  rhId_numSorted);  // Two thins, touching at a vertex, can create overlapping fats.
+			neighbours_populate(tlngP);   rhId_numSorted = tlngP->numFats + tlngP->numThins;
 		}  // if( anyChangesThisType )
 		if( debug_holesFill )   printf("holesFill(): tilingId=%02" PRIi8 ",  -G\n", tlngP->tilingId);
 

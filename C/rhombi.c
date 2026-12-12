@@ -1,8 +1,15 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // rhombi.c, in PenroseC
 
 #include "penrose.h"
+int mergesort(
+	void *base,
+	size_t nmemb,
+	size_t size,
+	int (*compar)(const void *, const void *)
+);  // mergesort prototype
+
 
 RhombId rhombus_append(
 	Tiling * const tlngP,  bool const isFat,  int8_t filledType,
@@ -63,7 +70,6 @@ RhombId rhombus_append(
 	rhP->pathId               = -1;  // I.e., invalid
 	rhP->withinPathNum        = -1;  // I.e., invalid
 	rhP->pathId_ShortestOuter = -1;  // I.e., invalid
-	rhP->wantedPostScript = false;
 
 	if( isFat )
 		tlngP->numFats ++ ;

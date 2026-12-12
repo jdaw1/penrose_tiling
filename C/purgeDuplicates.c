@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // purgeDuplicates.c, in PenroseC
 
@@ -14,7 +14,7 @@ int rhombiGt_ByY(Rhombus const * const rhP0, Rhombus const * const rhP1)
 }  // rhombiGt_ByY()
 
 
-void rhombi_purgeDuplicates(Tiling * const tlngP)
+void rhombi_purgeDuplicates(Tiling * const tlngP,  RhombId const numAlreadySorted)
 {
 	RhombId        rhId1,  rhId2,  numUniques = 0;
 	bool           isUnique;
@@ -24,10 +24,10 @@ void rhombi_purgeDuplicates(Tiling * const tlngP)
 	if( tlngP->numFats < 2  &&  tlngP->numThins < 2 )
 		return;
 
-	rhombi_sort(tlngP,  &rhombiGt_ByY,  false);
+	rhombi_sort(tlngP,  numAlreadySorted,  &rhombiGt_ByY,  false);
 
 	printf(
-		"rhombi_purgeDuplicates(): tilingId=%" PRIi8 ",  before numRhombi=%li; ",
+		"rhombi_purgeDuplicates(): tilingId=%" PRIi8 ";  before numRhombi=%li;  ",
 		tlngP->tilingId,  tlngP->numFats + tlngP->numThins
 	);  // Erroneously, a fflush() here seems to generates extra newline.
 

@@ -34,7 +34,7 @@
 			<use href='#f'  transform='translate(-1.5388,-0.5) rotate(198)'/>
 			<use href='#f'  transform='translate(-0.9511,1.309) rotate(126)'/>
 		</g>  <!-- fill='#FFF' -->
-		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5 paths If not wanted, delete or comment this one line -->
+		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5-paths. If not wanted, delete or comment this one line. -->
 	</g>  <!-- id='c5r' -->
 	<g id='c5p'>
 		<g fill='#9F9' opacity='1'>  <!-- Fats, closed PathLength=5 pointy: light green -->
@@ -186,13 +186,13 @@
 	</g>  <!-- id='c55' -->
 	<g id='c215'>
 		<g fill='#CCC' opacity='1'>  <!-- Thins: light grey -->
-			<use href='#t'  transform='translate(5.9309,11.3992) rotate(306)'/>
 			<use href='#t'  transform='translate(7.1064,11.3992) rotate(234)'/>
 			<use href='#t'  transform='translate(-7.1064,11.3992) rotate(306)'/>
 			<use href='#t'  transform='translate(-5.9309,11.3992) rotate(234)'/>
-			<use href='#t'  transform='translate(4.392,10.2812) rotate(306)'/>
+			<use href='#t'  transform='translate(5.9309,11.3992) rotate(306)'/>
 			<use href='#t'  transform='translate(-8.6453,10.2812) rotate(306)'/>
 			<use href='#t'  transform='translate(-4.392,10.2812) rotate(234)'/>
+			<use href='#t'  transform='translate(4.392,10.2812) rotate(306)'/>
 			<use href='#t'  transform='translate(8.6453,10.2812) rotate(234)'/>
 			<use href='#t'  transform='translate(-9.0085,9.1631) rotate(18)'/>
 			<use href='#t'  transform='translate(4.0287,9.1631) rotate(18)'/>
@@ -544,9 +544,9 @@
 	<use href='#t'  transform='translate(-18.6049,-35.6976) rotate(162)'/>
 	<use href='#t'  transform='translate(24.1724,-34.8885) rotate(126)'/>
 	<use href='#t'  transform='translate(-24.1724,-34.8885) rotate(54)'/>
-	<use href='#t'  transform='translate(9.9596,-34.8885) rotate(54)'/>
-	<use href='#t'  transform='translate(11.1352,-34.8885) rotate(126)'/>
 	<use href='#t'  transform='translate(-9.9596,-34.8885) rotate(126)'/>
+	<use href='#t'  transform='translate(11.1352,-34.8885) rotate(126)'/>
+	<use href='#t'  transform='translate(9.9596,-34.8885) rotate(54)'/>
 	<use href='#t'  transform='translate(-11.1352,-34.8885) rotate(54)'/>
 	<use href='#t'  transform='translate(22.9969,-34.8885) rotate(54)'/>
 	<use href='#t'  transform='translate(-22.9969,-34.8885) rotate(126)'/>
@@ -578,8 +578,8 @@
 	<use href='#t'  transform='translate(16.4782,-32.7705) rotate(162)'/>
 	<use href='#t'  transform='translate(-16.4782,-32.7705) rotate(18)'/>
 	<use href='#t'  transform='translate(-17.6538,-32.7705) rotate(162)'/>
-	<use href='#t'  transform='translate(-4.6165,-32.7705) rotate(162)'/>
 	<use href='#t'  transform='translate(4.6165,-32.7705) rotate(18)'/>
+	<use href='#t'  transform='translate(-4.6165,-32.7705) rotate(162)'/>
 	<use href='#t'  transform='translate(21.0948,-32.6525) rotate(342)'/>
 	<use href='#t'  transform='translate(13.0373,-32.6525) rotate(198)'/>
 	<use href='#t'  transform='translate(-13.0373,-32.6525) rotate(342)'/>
@@ -607,9 +607,9 @@
 	<use href='#t'  transform='translate(-11.4984,-30.1525) rotate(270)'/>
 	<use href='#t'  transform='translate(-22.6336,-30.1525) rotate(270)'/>
 	<use href='#t'  transform='translate(24.5357,-30.1525) rotate(270)'/>
+	<use href='#t'  transform='translate(9.5963,-30.1525) rotate(270)'/>
 	<use href='#t'  transform='translate(-9.5963,-30.1525) rotate(270)'/>
 	<use href='#t'  transform='translate(-24.5357,-30.1525) rotate(270)'/>
-	<use href='#t'  transform='translate(9.5963,-30.1525) rotate(270)'/>
 	<use href='#t'  transform='translate(4.392,-29.8435) rotate(306)'/>
 	<use href='#t'  transform='translate(-4.392,-29.8435) rotate(234)'/>
 	<use href='#t'  transform='translate(19.1926,-29.0344) rotate(126)'/>
@@ -678,16 +678,16 @@
 	<use href='#t'  transform='translate(-23.5847,-24.9894) rotate(342)'/>
 	<use href='#t'  transform='translate(1.5388,-23.2984) rotate(18)'/>
 	<use href='#t'  transform='translate(-1.5388,-23.2984) rotate(162)'/>
+	<use href='#t'  transform='translate(-11.1352,-23.1803) rotate(198)'/>
 	<use href='#t'  transform='translate(-22.9969,-23.1803) rotate(342)'/>
 	<use href='#t'  transform='translate(22.9969,-23.1803) rotate(198)'/>
 	<use href='#t'  transform='translate(11.1352,-23.1803) rotate(342)'/>
-	<use href='#t'  transform='translate(-11.1352,-23.1803) rotate(198)'/>
-	<use href='#t'  transform='translate(7.1064,-22.4894) rotate(126)'/>
 	<use href='#t'  transform='translate(5.9309,-22.4894) rotate(54)'/>
 	<use href='#t'  transform='translate(-7.1064,-22.4894) rotate(54)'/>
 	<use href='#t'  transform='translate(-27.0256,-22.4894) rotate(126)'/>
 	<use href='#t'  transform='translate(28.2012,-22.4894) rotate(126)'/>
 	<use href='#t'  transform='translate(27.0256,-22.4894) rotate(54)'/>
+	<use href='#t'  transform='translate(7.1064,-22.4894) rotate(126)'/>
 	<use href='#t'  transform='translate(-5.9309,-22.4894) rotate(126)'/>
 	<use href='#t'  transform='translate(-28.2012,-22.4894) rotate(54)'/>
 	<use href='#t'  transform='translate(22.0458,-22.4894) rotate(270)'/>
@@ -743,6 +743,8 @@
 	<use href='#t'  transform='translate(0.5878,-17.7533) rotate(126)'/>
 	<use href='#t'  transform='translate(-0.5878,-17.7533) rotate(54)'/>
 	<use href='#t'  transform='translate(13.6251,-17.7533) rotate(270)'/>
+	<use href='#t'  transform='translate(20.507,-17.7533) rotate(270)'/>
+	<use href='#t'  transform='translate(18.6049,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(15.5272,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(7.4697,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(5.5676,-17.7533) rotate(270)'/>
@@ -752,8 +754,6 @@
 	<use href='#t'  transform='translate(-15.5272,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(28.5645,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(26.6623,-17.7533) rotate(270)'/>
-	<use href='#t'  transform='translate(20.507,-17.7533) rotate(270)'/>
-	<use href='#t'  transform='translate(18.6049,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(-18.6049,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(-20.507,-17.7533) rotate(270)'/>
 	<use href='#t'  transform='translate(-26.6623,-17.7533) rotate(270)'/>
@@ -846,8 +846,8 @@
 	<use href='#t'  transform='translate(8.4208,-8.9721) rotate(54)'/>
 	<use href='#t'  transform='translate(4.6165,-8.9721) rotate(126)'/>
 	<use href='#t'  transform='translate(-4.6165,-8.9721) rotate(54)'/>
-	<use href='#t'  transform='translate(-12.674,-8.9721) rotate(54)'/>
 	<use href='#t'  transform='translate(-8.4208,-8.9721) rotate(126)'/>
+	<use href='#t'  transform='translate(-12.674,-8.9721) rotate(54)'/>
 	<use href='#t'  transform='translate(21.6825,-8.6631) rotate(234)'/>
 	<use href='#t'  transform='translate(-21.6825,-8.6631) rotate(306)'/>
 	<use href='#t'  transform='translate(20.507,-8.6631) rotate(306)'/>
@@ -906,8 +906,8 @@
 	<use href='#t'  transform='translate(-34.7198,-5.0451) rotate(162)'/>
 	<use href='#t'  transform='translate(17.066,-4.9271) rotate(198)'/>
 	<use href='#t'  transform='translate(-17.066,-4.9271) rotate(342)'/>
-	<use href='#t'  transform='translate(-26.0746,-3.2361) rotate(18)'/>
 	<use href='#t'  transform='translate(26.0746,-3.2361) rotate(162)'/>
+	<use href='#t'  transform='translate(-26.0746,-3.2361) rotate(18)'/>
 	<use href='#t'  transform='translate(-29.1522,-3.2361) rotate(162)'/>
 	<use href='#t'  transform='translate(29.1522,-3.2361) rotate(18)'/>
 	<use href='#t'  transform='translate(16.4782,-3.118) rotate(198)'/>
@@ -958,12 +958,12 @@
 	<use href='#t'  transform='translate(19.1926,1.618) rotate(342)'/>
 	<use href='#t'  transform='translate(14.9394,1.618) rotate(198)'/>
 	<use href='#t'  transform='translate(-14.9394,1.618) rotate(342)'/>
-	<use href='#t'  transform='translate(-19.1926,1.618) rotate(198)'/>
 	<use href='#t'  transform='translate(-36.0341,1.618) rotate(342)'/>
 	<use href='#t'  transform='translate(11.1352,1.618) rotate(342)'/>
 	<use href='#t'  transform='translate(9.9596,1.618) rotate(198)'/>
 	<use href='#t'  transform='translate(-9.9596,1.618) rotate(342)'/>
 	<use href='#t'  transform='translate(-11.1352,1.618) rotate(198)'/>
+	<use href='#t'  transform='translate(-19.1926,1.618) rotate(198)'/>
 	<use href='#t'  transform='translate(22.9969,1.618) rotate(198)'/>
 	<use href='#t'  transform='translate(-22.9969,1.618) rotate(342)'/>
 	<use href='#t'  transform='translate(32.2299,1.618) rotate(342)'/>
@@ -1076,10 +1076,10 @@
 	<use href='#t'  transform='translate(-11.1352,11.0902) rotate(54)'/>
 	<use href='#t'  transform='translate(-14.9394,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(-19.1926,11.0902) rotate(54)'/>
-	<use href='#t'  transform='translate(-22.9969,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(-36.0341,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(11.1352,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(1.9021,11.0902) rotate(54)'/>
+	<use href='#t'  transform='translate(-22.9969,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(40.2874,11.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(-40.2874,11.0902) rotate(54)'/>
 	<use href='#t'  transform='translate(35.6709,12.2082) rotate(342)'/>
@@ -1130,7 +1130,6 @@
 	<use href='#t'  transform='translate(16.115,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(9.9596,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-26.0746,14.7082) rotate(270)'/>
-	<use href='#t'  transform='translate(-4.9798,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-16.115,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-29.1522,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-31.0543,14.7082) rotate(270)'/>
@@ -1142,6 +1141,7 @@
 	<use href='#t'  transform='translate(4.9798,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(3.0777,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-3.0777,14.7082) rotate(270)'/>
+	<use href='#t'  transform='translate(-4.9798,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-8.0575,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-9.9596,14.7082) rotate(270)'/>
 	<use href='#t'  transform='translate(-18.0171,14.7082) rotate(270)'/>
@@ -1154,10 +1154,10 @@
 	<use href='#t'  transform='translate(-21.6825,16.1353) rotate(306)'/>
 	<use href='#t'  transform='translate(-12.4495,16.1353) rotate(234)'/>
 	<use href='#t'  transform='translate(-13.6251,16.1353) rotate(306)'/>
+	<use href='#t'  transform='translate(-20.507,16.1353) rotate(234)'/>
 	<use href='#t'  transform='translate(20.507,16.1353) rotate(306)'/>
 	<use href='#t'  transform='translate(13.6251,16.1353) rotate(234)'/>
 	<use href='#t'  transform='translate(12.4495,16.1353) rotate(306)'/>
-	<use href='#t'  transform='translate(-20.507,16.1353) rotate(234)'/>
 	<use href='#t'  transform='translate(35.6709,16.8262) rotate(18)'/>
 	<use href='#t'  transform='translate(-35.6709,16.8262) rotate(162)'/>
 	<use href='#t'  transform='translate(32.5932,16.8262) rotate(162)'/>
@@ -1193,11 +1193,11 @@
 	<use href='#t'  transform='translate(29.74,18.7533) rotate(126)'/>
 	<use href='#t'  transform='translate(25.4868,18.7533) rotate(54)'/>
 	<use href='#t'  transform='translate(4.392,18.7533) rotate(54)'/>
-	<use href='#t'  transform='translate(-8.6453,18.7533) rotate(54)'/>
 	<use href='#t'  transform='translate(-25.4868,18.7533) rotate(126)'/>
 	<use href='#t'  transform='translate(-29.74,18.7533) rotate(54)'/>
 	<use href='#t'  transform='translate(8.6453,18.7533) rotate(126)'/>
 	<use href='#t'  transform='translate(-4.392,18.7533) rotate(126)'/>
+	<use href='#t'  transform='translate(-8.6453,18.7533) rotate(54)'/>
 	<use href='#t'  transform='translate(35.6709,19.0623) rotate(90)'/>
 	<use href='#t'  transform='translate(-35.6709,19.0623) rotate(90)'/>
 	<use href='#t'  transform='translate(32.5932,19.0623) rotate(90)'/>
@@ -1224,15 +1224,15 @@
 	<use href='#t'  transform='translate(-30.1033,19.8713) rotate(342)'/>
 	<use href='#t'  transform='translate(4.0287,19.8713) rotate(342)'/>
 	<use href='#t'  transform='translate(-4.0287,19.8713) rotate(198)'/>
-	<use href='#t'  transform='translate(-9.0085,19.8713) rotate(342)'/>
 	<use href='#t'  transform='translate(9.0085,19.8713) rotate(198)'/>
+	<use href='#t'  transform='translate(-9.0085,19.8713) rotate(342)'/>
 	<use href='#t'  transform='translate(13.0373,21.5623) rotate(162)'/>
 	<use href='#t'  transform='translate(-13.0373,21.5623) rotate(18)'/>
 	<use href='#t'  transform='translate(21.0948,21.5623) rotate(18)'/>
 	<use href='#t'  transform='translate(-21.0948,21.5623) rotate(162)'/>
-	<use href='#t'  transform='translate(-25.7113,21.6803) rotate(198)'/>
 	<use href='#t'  transform='translate(29.5155,21.6803) rotate(198)'/>
 	<use href='#t'  transform='translate(25.7113,21.6803) rotate(342)'/>
+	<use href='#t'  transform='translate(-25.7113,21.6803) rotate(198)'/>
 	<use href='#t'  transform='translate(-29.5155,21.6803) rotate(342)'/>
 	<use href='#t'  transform='translate(8.4208,21.6803) rotate(198)'/>
 	<use href='#t'  transform='translate(4.6165,21.6803) rotate(342)'/>
@@ -1335,11 +1335,11 @@
 	<use href='#t'  transform='translate(-16.4782,32.1525) rotate(18)'/>
 	<use href='#t'  transform='translate(-17.6538,32.1525) rotate(162)'/>
 	<use href='#t'  transform='translate(-4.9798,32.2705) rotate(342)'/>
-	<use href='#t'  transform='translate(-8.0575,32.2705) rotate(198)'/>
 	<use href='#t'  transform='translate(8.0575,32.2705) rotate(342)'/>
 	<use href='#t'  transform='translate(4.9798,32.2705) rotate(198)'/>
 	<use href='#t'  transform='translate(-13.0373,32.2705) rotate(342)'/>
 	<use href='#t'  transform='translate(13.0373,32.2705) rotate(198)'/>
+	<use href='#t'  transform='translate(-8.0575,32.2705) rotate(198)'/>
 	<use href='#t'  transform='translate(12.4495,34.0795) rotate(198)'/>
 	<use href='#t'  transform='translate(8.6453,34.0795) rotate(342)'/>
 	<use href='#t'  transform='translate(0.5878,34.0795) rotate(342)'/>
@@ -1353,9 +1353,9 @@
 	<use href='#t'  transform='translate(3.441,34.7705) rotate(270)'/>
 	<use href='#t'  transform='translate(1.5388,34.7705) rotate(270)'/>
 	<use href='#t'  transform='translate(-1.5388,34.7705) rotate(270)'/>
-	<use href='#t'  transform='translate(-11.4984,34.7705) rotate(270)'/>
-	<use href='#t'  transform='translate(-9.5963,34.7705) rotate(270)'/>
 	<use href='#t'  transform='translate(-3.441,34.7705) rotate(270)'/>
+	<use href='#t'  transform='translate(-9.5963,34.7705) rotate(270)'/>
+	<use href='#t'  transform='translate(-11.4984,34.7705) rotate(270)'/>
 	<use href='#t'  transform='translate(7.1064,36.1976) rotate(234)'/>
 	<use href='#t'  transform='translate(5.9309,36.1976) rotate(306)'/>
 	<use href='#t'  transform='translate(-5.9309,36.1976) rotate(234)'/>
@@ -1573,17 +1573,17 @@
 	<use href='#o'  transform='translate(32.2299,-13.7082) rotate(234)'/>
 	<use href='#o'  transform='translate(34.132,-13.7082) rotate(306)'/>
 	<use href='#o'  transform='translate(34.132,-13.7082) rotate(234)'/>
-	<use href='#o'  transform='translate(-19.5559,31.1525) rotate(18)'/> <!-- 412,3703,10 -->
-	<use href='#o'  transform='translate(-19.5559,31.1525) rotate(90)'/>
-	<use href='#o'  transform='translate(-18.0171,30.0344) rotate(18)'/>
-	<use href='#o'  transform='translate(-18.6049,28.2254) rotate(306)'/>
-	<use href='#o'  transform='translate(-18.6049,28.2254) rotate(18)'/>
-	<use href='#o'  transform='translate(-19.1926,26.4164) rotate(306)'/>
-	<use href='#o'  transform='translate(-21.0948,26.4164) rotate(234)'/>
-	<use href='#o'  transform='translate(-21.0948,26.4164) rotate(306)'/>
-	<use href='#o'  transform='translate(-22.9969,26.4164) rotate(234)'/>
+	<use href='#o'  transform='translate(-23.5847,28.2254) rotate(234)'/> <!-- 412,3703,10 -->
 	<use href='#o'  transform='translate(-23.5847,28.2254) rotate(162)'/>
-	<use href='#o'  transform='translate(-23.5847,28.2254) rotate(234)'/>
+	<use href='#o'  transform='translate(-22.9969,26.4164) rotate(234)'/>
+	<use href='#o'  transform='translate(-21.0948,26.4164) rotate(306)'/>
+	<use href='#o'  transform='translate(-21.0948,26.4164) rotate(234)'/>
+	<use href='#o'  transform='translate(-19.1926,26.4164) rotate(306)'/>
+	<use href='#o'  transform='translate(-18.6049,28.2254) rotate(18)'/>
+	<use href='#o'  transform='translate(-18.6049,28.2254) rotate(306)'/>
+	<use href='#o'  transform='translate(-18.0171,30.0344) rotate(18)'/>
+	<use href='#o'  transform='translate(-19.5559,31.1525) rotate(90)'/>
+	<use href='#o'  transform='translate(-19.5559,31.1525) rotate(18)'/>
 	<use href='#o'  transform='translate(19.5559,31.1525) rotate(162)'/> <!-- 413,3714,10 -->
 	<use href='#o'  transform='translate(19.5559,31.1525) rotate(90)'/>
 	<use href='#o'  transform='translate(18.0171,30.0344) rotate(162)'/>
@@ -1886,90 +1886,90 @@
 	<use href='#o'  transform='translate(4.9798,-34.8885) rotate(162)'/>
 	<use href='#o'  transform='translate(5.5676,-36.6976) rotate(234)'/>
 	<use href='#o'  transform='translate(5.5676,-36.6976) rotate(162)'/>
-	<use href='#o'  transform='translate(-36.6219,-6.0451) rotate(306)'/> <!-- 395,3207,83 -->
-	<use href='#o'  transform='translate(-36.6219,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-34.7198,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(18)'/>
-	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(306)'/>
-	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(234)'/>
-	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(162)'/>
-	<use href='#o'  transform='translate(-33.5442,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-31.6421,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-31.6421,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-29.74,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-29.1522,-4.2361) rotate(18)'/>
-	<use href='#o'  transform='translate(-29.1522,-4.2361) rotate(306)'/>
-	<use href='#o'  transform='translate(-28.5645,-2.4271) rotate(18)'/>
-	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(90)'/>
-	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(18)'/>
-	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(306)'/>
-	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(234)'/>
-	<use href='#o'  transform='translate(-28.2012,-1.309) rotate(306)'/>
-	<use href='#o'  transform='translate(-27.6134,0.5) rotate(18)'/>
-	<use href='#o'  transform='translate(-27.6134,0.5) rotate(306)'/>
-	<use href='#o'  transform='translate(-27.6134,0.5) rotate(234)'/>
-	<use href='#o'  transform='translate(-27.6134,0.5) rotate(162)'/>
-	<use href='#o'  transform='translate(-27.0256,-1.309) rotate(234)'/>
-	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(306)'/>
-	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(234)'/>
-	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(162)'/>
-	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(90)'/>
-	<use href='#o'  transform='translate(-26.6623,-2.4271) rotate(162)'/>
-	<use href='#o'  transform='translate(-26.0746,-4.2361) rotate(234)'/>
-	<use href='#o'  transform='translate(-26.0746,-4.2361) rotate(162)'/>
-	<use href='#o'  transform='translate(-25.4868,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-23.5847,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-23.5847,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-21.6825,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(18)'/>
-	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(306)'/>
-	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(234)'/>
-	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(162)'/>
-	<use href='#o'  transform='translate(-20.507,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(306)'/>
-	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(234)'/>
-	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(162)'/>
-	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(90)'/>
-	<use href='#o'  transform='translate(-20.1437,-7.1631) rotate(162)'/>
-	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(234)'/>
-	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(162)'/>
-	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(90)'/>
-	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(18)'/>
-	<use href='#o'  transform='translate(-21.0948,-7.8541) rotate(90)'/>
-	<use href='#o'  transform='translate(-22.6336,-8.9721) rotate(162)'/>
-	<use href='#o'  transform='translate(-22.6336,-8.9721) rotate(90)'/>
-	<use href='#o'  transform='translate(-24.1724,-10.0902) rotate(162)'/>
-	<use href='#o'  transform='translate(-23.5847,-11.8992) rotate(234)'/>
-	<use href='#o'  transform='translate(-23.5847,-11.8992) rotate(162)'/>
-	<use href='#o'  transform='translate(-22.9969,-13.7082) rotate(234)'/>
-	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(306)'/>
-	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(234)'/>
-	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(162)'/>
-	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(90)'/>
-	<use href='#o'  transform='translate(-22.6336,-14.8262) rotate(162)'/>
-	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(234)'/>
-	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(162)'/>
-	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(90)'/>
-	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(18)'/>
-	<use href='#o'  transform='translate(-23.5847,-15.5172) rotate(90)'/>
-	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(162)'/>
-	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(90)'/>
-	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(18)'/>
-	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(306)'/>
-	<use href='#o'  transform='translate(-24.5357,-14.8262) rotate(18)'/>
-	<use href='#o'  transform='translate(-26.0746,-13.7082) rotate(90)'/>
-	<use href='#o'  transform='translate(-26.0746,-13.7082) rotate(18)'/>
-	<use href='#o'  transform='translate(-27.6134,-12.5902) rotate(90)'/>
-	<use href='#o'  transform='translate(-29.1522,-13.7082) rotate(162)'/>
-	<use href='#o'  transform='translate(-29.1522,-13.7082) rotate(90)'/>
-	<use href='#o'  transform='translate(-30.6911,-14.8262) rotate(162)'/>
-	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(234)'/>
-	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(162)'/>
-	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(90)'/>
-	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(18)'/>
-	<use href='#o'  transform='translate(-31.6421,-15.5172) rotate(90)'/>
+	<use href='#o'  transform='translate(-33.181,-16.6353) rotate(90)'/> <!-- 395,3207,83 -->
 	<use href='#o'  transform='translate(-33.181,-16.6353) rotate(162)'/>
-	<use href='#o'  transform='translate(-33.181,-16.6353) rotate(90)'/>
+	<use href='#o'  transform='translate(-31.6421,-15.5172) rotate(90)'/>
+	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(18)'/>
+	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(90)'/>
+	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(162)'/>
+	<use href='#o'  transform='translate(-30.1033,-16.6353) rotate(234)'/>
+	<use href='#o'  transform='translate(-30.6911,-14.8262) rotate(162)'/>
+	<use href='#o'  transform='translate(-29.1522,-13.7082) rotate(90)'/>
+	<use href='#o'  transform='translate(-29.1522,-13.7082) rotate(162)'/>
+	<use href='#o'  transform='translate(-27.6134,-12.5902) rotate(90)'/>
+	<use href='#o'  transform='translate(-26.0746,-13.7082) rotate(18)'/>
+	<use href='#o'  transform='translate(-26.0746,-13.7082) rotate(90)'/>
+	<use href='#o'  transform='translate(-24.5357,-14.8262) rotate(18)'/>
+	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(306)'/>
+	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(18)'/>
+	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(90)'/>
+	<use href='#o'  transform='translate(-25.1235,-16.6353) rotate(162)'/>
+	<use href='#o'  transform='translate(-23.5847,-15.5172) rotate(90)'/>
+	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(18)'/>
+	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(90)'/>
+	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(162)'/>
+	<use href='#o'  transform='translate(-22.0458,-16.6353) rotate(234)'/>
+	<use href='#o'  transform='translate(-22.6336,-14.8262) rotate(162)'/>
+	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(90)'/>
+	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(162)'/>
+	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(234)'/>
+	<use href='#o'  transform='translate(-21.0948,-13.7082) rotate(306)'/>
+	<use href='#o'  transform='translate(-22.9969,-13.7082) rotate(234)'/>
+	<use href='#o'  transform='translate(-23.5847,-11.8992) rotate(162)'/>
+	<use href='#o'  transform='translate(-23.5847,-11.8992) rotate(234)'/>
+	<use href='#o'  transform='translate(-24.1724,-10.0902) rotate(162)'/>
+	<use href='#o'  transform='translate(-22.6336,-8.9721) rotate(90)'/>
+	<use href='#o'  transform='translate(-22.6336,-8.9721) rotate(162)'/>
+	<use href='#o'  transform='translate(-21.0948,-7.8541) rotate(90)'/>
+	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(18)'/>
+	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(90)'/>
+	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(162)'/>
+	<use href='#o'  transform='translate(-19.5559,-8.9721) rotate(234)'/>
+	<use href='#o'  transform='translate(-20.1437,-7.1631) rotate(162)'/>
+	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(90)'/>
+	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(162)'/>
+	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-18.6049,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-20.507,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(162)'/>
+	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(234)'/>
+	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(306)'/>
+	<use href='#o'  transform='translate(-21.0948,-4.2361) rotate(18)'/>
+	<use href='#o'  transform='translate(-21.6825,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-23.5847,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-23.5847,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-25.4868,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-26.0746,-4.2361) rotate(162)'/>
+	<use href='#o'  transform='translate(-26.0746,-4.2361) rotate(234)'/>
+	<use href='#o'  transform='translate(-26.6623,-2.4271) rotate(162)'/>
+	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(90)'/>
+	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(162)'/>
+	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(234)'/>
+	<use href='#o'  transform='translate(-25.1235,-1.309) rotate(306)'/>
+	<use href='#o'  transform='translate(-27.0256,-1.309) rotate(234)'/>
+	<use href='#o'  transform='translate(-27.6134,0.5) rotate(162)'/>
+	<use href='#o'  transform='translate(-27.6134,0.5) rotate(234)'/>
+	<use href='#o'  transform='translate(-27.6134,0.5) rotate(306)'/>
+	<use href='#o'  transform='translate(-27.6134,0.5) rotate(18)'/>
+	<use href='#o'  transform='translate(-28.2012,-1.309) rotate(306)'/>
+	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(234)'/>
+	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(306)'/>
+	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(18)'/>
+	<use href='#o'  transform='translate(-30.1033,-1.309) rotate(90)'/>
+	<use href='#o'  transform='translate(-28.5645,-2.4271) rotate(18)'/>
+	<use href='#o'  transform='translate(-29.1522,-4.2361) rotate(306)'/>
+	<use href='#o'  transform='translate(-29.1522,-4.2361) rotate(18)'/>
+	<use href='#o'  transform='translate(-29.74,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-31.6421,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-31.6421,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-33.5442,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(162)'/>
+	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(234)'/>
+	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(306)'/>
+	<use href='#o'  transform='translate(-34.132,-4.2361) rotate(18)'/>
+	<use href='#o'  transform='translate(-34.7198,-6.0451) rotate(306)'/>
+	<use href='#o'  transform='translate(-36.6219,-6.0451) rotate(234)'/>
+	<use href='#o'  transform='translate(-36.6219,-6.0451) rotate(306)'/>
 	<use href='#o'  transform='translate(33.181,-16.6353) rotate(90)'/> <!-- 396,3291,83 -->
 	<use href='#o'  transform='translate(33.181,-16.6353) rotate(18)'/>
 	<use href='#o'  transform='translate(31.6421,-15.5172) rotate(90)'/>
@@ -2254,7 +2254,7 @@
 	<use href='#c15' transform='translate(-17.066,-12.3992)'/> <!-- 27 -->
 	<use href='#c15' transform='translate(17.066,-12.3992)'/> <!-- 28 -->
 	<use href='#c15' transform='translate(-21.0948)'/> <!-- 32 -->
-	<use href='#c15' transform='translate(21.0948)'/> <!-- 34 -->
+	<use href='#c15' transform='translate(21.0948)'/> <!-- 33 -->
 	<use href='#c15' transform='translate(-34.132)'/> <!-- 35 -->
 	<use href='#c15' transform='translate(34.132)'/> <!-- 36 -->
 	<use href='#c15' transform='translate(-38.1608,12.3992)'/> <!-- 41 -->
@@ -2285,17 +2285,17 @@
 	<use href='#c5p' transform='translate(-10.5474,-21.3713) rotate(36)'/> <!-- 68 -->
 	<use href='#c5p' transform='translate(10.5474,-21.3713) rotate(36)'/> <!-- 69 -->
 	<use href='#c5p' transform='translate(23.5847,-21.3713) rotate(36)'/> <!-- 70 -->
-	<use href='#c5p' transform='translate(-4.0287,-16.6353) rotate(36)'/> <!-- 71 -->
-	<use href='#c5p' transform='translate(4.0287,-16.6353) rotate(36)'/> <!-- 72 -->
-	<use href='#c5p' transform='translate(17.066,-16.6353) rotate(36)'/> <!-- 73 -->
-	<use href='#c5p' transform='translate(-17.066,-16.6353) rotate(36)'/> <!-- 74 -->
+	<use href='#c5p' transform='translate(-17.066,-16.6353) rotate(36)'/> <!-- 71 -->
+	<use href='#c5p' transform='translate(-4.0287,-16.6353) rotate(36)'/> <!-- 72 -->
+	<use href='#c5p' transform='translate(4.0287,-16.6353) rotate(36)'/> <!-- 73 -->
+	<use href='#c5p' transform='translate(17.066,-16.6353) rotate(36)'/> <!-- 74 -->
 	<use href='#c5p' transform='translate(23.5847,-14.5172)'/> <!-- 76 -->
 	<use href='#c5p' transform='translate(-31.6421,-14.5172)'/> <!-- 77 -->
 	<use href='#c5p' transform='translate(-23.5847,-14.5172)'/> <!-- 78 -->
 	<use href='#c5p' transform='translate(31.6421,-14.5172)'/> <!-- 80 -->
 	<use href='#c5p' transform='translate(-14.5761,-8.9721) rotate(36)'/> <!-- 81 -->
-	<use href='#c5p' transform='translate(-6.5186,-8.9721) rotate(36)'/> <!-- 82 -->
-	<use href='#c5p' transform='translate(14.5761,-8.9721) rotate(36)'/> <!-- 83 -->
+	<use href='#c5p' transform='translate(14.5761,-8.9721) rotate(36)'/> <!-- 82 -->
+	<use href='#c5p' transform='translate(-6.5186,-8.9721) rotate(36)'/> <!-- 84 -->
 	<use href='#c5p' transform='translate(6.5186,-8.9721) rotate(36)'/> <!-- 85 -->
 	<use href='#c5p' transform='translate(-21.0948,-6.8541)'/> <!-- 87 -->
 	<use href='#c5p' transform='translate(21.0948,-6.8541)'/> <!-- 88 -->
@@ -2313,8 +2313,8 @@
 	<use href='#c5p' transform='translate(23.5847,3.4271) rotate(36)'/> <!-- 103 -->
 	<use href='#c5p' transform='translate(-38.1608,5.5451)'/> <!-- 105 -->
 	<use href='#c5p' transform='translate(38.1608,5.5451)'/> <!-- 108 -->
-	<use href='#c5p' transform='translate(34.132,11.0902) rotate(36)'/> <!-- 110 -->
-	<use href='#c5p' transform='translate(-34.132,11.0902) rotate(36)'/> <!-- 111 -->
+	<use href='#c5p' transform='translate(-34.132,11.0902) rotate(36)'/> <!-- 110 -->
+	<use href='#c5p' transform='translate(34.132,11.0902) rotate(36)'/> <!-- 111 -->
 	<use href='#c5p' transform='translate(-21.0948,11.0902) rotate(36)'/> <!-- 112 -->
 	<use href='#c5p' transform='translate(21.0948,11.0902) rotate(36)'/> <!-- 113 -->
 	<use href='#c5p' transform='translate(-13.0373,11.0902) rotate(36)'/> <!-- 114 -->
@@ -2369,12 +2369,12 @@
 	<use href='#c5r' transform='translate(-4.0287,-27.7254) rotate(36)'/> <!-- 172 -->
 	<use href='#c5r' transform='translate(4.0287,-27.7254) rotate(36)'/> <!-- 173 -->
 	<use href='#c5r' transform='translate(0,-24.7984) rotate(36)'/> <!-- 178 -->
-	<use href='#c5r' transform='translate(-30.1033,-23.4894)'/> <!-- 181 -->
-	<use href='#c5r' transform='translate(-25.1235,-23.4894)'/> <!-- 182 -->
-	<use href='#c5r' transform='translate(-9.0085,-23.4894)'/> <!-- 183 -->
-	<use href='#c5r' transform='translate(-4.0287,-23.4894)'/> <!-- 184 -->
-	<use href='#c5r' transform='translate(4.0287,-23.4894)'/> <!-- 185 -->
-	<use href='#c5r' transform='translate(9.0085,-23.4894)'/> <!-- 186 -->
+	<use href='#c5r' transform='translate(9.0085,-23.4894)'/> <!-- 180 -->
+	<use href='#c5r' transform='translate(-30.1033,-23.4894)'/> <!-- 182 -->
+	<use href='#c5r' transform='translate(-25.1235,-23.4894)'/> <!-- 183 -->
+	<use href='#c5r' transform='translate(-9.0085,-23.4894)'/> <!-- 184 -->
+	<use href='#c5r' transform='translate(-4.0287,-23.4894)'/> <!-- 185 -->
+	<use href='#c5r' transform='translate(4.0287,-23.4894)'/> <!-- 186 -->
 	<use href='#c5r' transform='translate(25.1235,-23.4894)'/> <!-- 187 -->
 	<use href='#c5r' transform='translate(30.1033,-23.4894)'/> <!-- 188 -->
 	<use href='#c5r' transform='translate(-31.6421,-18.7533)'/> <!-- 197 -->
@@ -2426,9 +2426,9 @@
 	<use href='#c5r' transform='translate(-25.1235,1.309)'/> <!-- 272 -->
 	<use href='#c5r' transform='translate(25.1235,1.309)'/> <!-- 273 -->
 	<use href='#c5r' transform='translate(-38.1608,1.309)'/> <!-- 274 -->
-	<use href='#c5r' transform='translate(38.1608,1.309)'/> <!-- 275 -->
-	<use href='#c5r' transform='translate(-30.1033,1.309)'/> <!-- 276 -->
-	<use href='#c5r' transform='translate(30.1033,1.309)'/> <!-- 277 -->
+	<use href='#c5r' transform='translate(-30.1033,1.309)'/> <!-- 275 -->
+	<use href='#c5r' transform='translate(30.1033,1.309)'/> <!-- 276 -->
+	<use href='#c5r' transform='translate(38.1608,1.309)'/> <!-- 277 -->
 	<use href='#c5r' transform='translate(21.0948,4.2361)'/> <!-- 278 -->
 	<use href='#c5r' transform='translate(-34.132,4.2361)'/> <!-- 279 -->
 	<use href='#c5r' transform='translate(-21.0948,4.2361)'/> <!-- 280 -->
@@ -2505,7 +2505,7 @@
 	<use href='#c5r' transform='translate(0,44.3607)'/> <!-- 393 -->
 
 <!-- To show circle within which paths the few open paths are long, decomment next four lines. -->
-<!-- <g opacity='50%' fill='none'>
+<!-- <g opacity='0.5' fill='none'>
 	<circle stroke='#000' stroke-width='0.9' r='32.652475842'/>
 	<circle stroke='#FFF' stroke-width='0.3' r='32.652475842'/>
 </g> -->

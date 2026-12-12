@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_Boundary.c, in PenroseC
 
@@ -155,7 +155,7 @@ void tiling_export_PaintBoundary_OneVertex(
 	{
 	case SVG_arcs:
 	case SVG_rhomb:
-		sprintf(scratchString,  "%.9lf %.9lf",  point.x * scalingFactor,  point.y * scalingFactor);
+		snprintf(scratchString, scratchStringLength,  "%.9lf %.9lf",  point.x * scalingFactor,  point.y * scalingFactor);
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fIndent(fp, 1 + indentDepth);
 		(*numCharsThisFileP) += fprintf(fp, "%s%s\n",  vertexNum == 0 ? "M " : vertexNum == 1 ? "L " : "",  scratchString);
@@ -170,10 +170,9 @@ void tiling_export_PaintBoundary_OneVertex(
 
 	case PS_arcs:
 	case PS_rhomb:
-	case PS_data:
-		sprintf(scratchString,  "%.9lf %.9lf",  point.x * scalingFactor,  point.y * scalingFactor);
+		snprintf(scratchString, scratchStringLength,  "%.9lf %.9lf",  point.x * scalingFactor,  point.y * scalingFactor);
 		stringClean(scratchString);
-		(*numCharsThisFileP) += fIndent(fp, (PS_data == ef ? 1 : 0) + indentDepth);
+		(*numCharsThisFileP) += fIndent(fp, indentDepth);
 		(*numCharsThisFileP) += fprintf(fp,
 			"%s %s  %% %s%li%s%s\n",
 			scratchString,
@@ -203,7 +202,7 @@ void tiling_export_PaintBoundary_OneVertex(
 			);  // fprintf()
 			(*numLinesThisFileP) ++;
 		}  // firstPoint
-		sprintf(scratchString,  "%.12lf\t%.12lf",  point.x * scalingFactor,  point.y * scalingFactor);
+		snprintf(scratchString, scratchStringLength,  "%.9lf\t%.9lf",  point.x * scalingFactor,  point.y * scalingFactor);
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fprintf(fp,
 			"%" PRIi8 "\t%li\t%li\t%s\t%s\n",
@@ -217,13 +216,13 @@ void tiling_export_PaintBoundary_OneVertex(
 		return;
 
 	case JSON:
-		sprintf(scratchString,  "\"X\":%.12lf, \"Y\":%.12lf", point.x * scalingFactor,  point.y * scalingFactor);
+		snprintf(scratchString, scratchStringLength,  "\"X\":%.9lf, \"Y\":%.9lf", point.x * scalingFactor,  point.y * scalingFactor);
 		stringClean(scratchString);
 		(*numCharsThisFileP) += fIndent(fp, indentDepth);
 		(*numCharsThisFileP) += fprintf(fp,
 			"{\"RhId\":%li, \"Corner\":\"%s\", %s}%s\n",
 			rc.rhId,
-			rc.corner == North ? "N" : rc.corner == South ? "S" : rc.corner == East ? "E" : "W",
+			rc.corner == North ? "North" : rc.corner == South ? "South" : rc.corner == East ? "East" : "West",
 			scratchString,
 			lastPoint ? "" : ","
 		);  // fprintf()
@@ -295,18 +294,7 @@ long long int tiling_export_PaintBoundary(
 		rhThisP = &(tlngP->rhombi[rcThis.rhId]);
 
 		if(points_same_2( tlngP->edgeLength,  start,  corner_from_rhombus(rhThisP, rcThis.corner) ) )
-		{
 			finished = true;
-			if( ef == PS_data  &&  numVertices * 3 + 1 >= PostScriptArrayLengthMax - 50 )
-			{
-				printf(
-					"!!! tiling_export_PaintBoundary(), warning with ef == PS_data, tilingId = %" PRIi8
-					": at finish numVertices = %lli, which %s cause stack overflow or array-construction overflow.\n",
-					tlngP->tilingId,   numVertices,   numVertices * 3 + 1 > PostScriptArrayLengthMax ? "will" : "might"
-				);  // printf()
-			}  // warning re length of executable array containing boundary path
-			fflush(fp);
-		}  // if points_same_2 ...
 
 		// Have delayed the output to here so that can know whether finished.
 		tiling_export_PaintBoundary_OneVertex(

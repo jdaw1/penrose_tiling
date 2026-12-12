@@ -1,19 +1,31 @@
-# Penrose Tilings: PostScript (Distillable) output #
+<a name="top"></a>
+# Penrose Tilings: PostScript output #
 
 ## Contents ##
 
-Documentation pages:&nbsp; 
-&bull;&nbsp;[Introduction](introduction.md);&nbsp; 
-&bull;&nbsp;[Paths](paths.md);&nbsp; 
-&bull;&nbsp;[C&nbsp;code](c.md);&nbsp; 
-&bull;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
-&bull;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
-&bull;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
-&bull;&nbsp;**PostScript&nbsp;output&nbsp;(distillable)**;&nbsp; 
-&bull;&nbsp;[PostScript&nbsp;output&nbsp;(data)](postscript_data.md);&nbsp; 
-&bull;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
+<a name="doc-links"></a>
+*Documentation links*:&nbsp; 
+&#11047;&nbsp;[Introduction](introduction.md);&nbsp; 
+&#11047;&nbsp;[Paths](paths.md);&nbsp; 
+&#11047;&nbsp;[C&nbsp;code](c.md);&nbsp; 
+&#11047;&nbsp;[JSON&nbsp;output](json.md);&nbsp; 
+&#11047;&nbsp;[TSV&nbsp;output&nbsp;and&nbsp;a&nbsp;spreadsheet](tsv.md);&nbsp; 
+&#11047;&nbsp;[SVG&nbsp;output](svg.md);&nbsp; 
+&#11047;&nbsp;**PostScript**;&nbsp; 
+&#11047;&nbsp;[Physical&nbsp;tiling](physical_tiling.md).
 
+<a name="internal-links"></a>
+*Internal links*: 
+&#11048;&nbsp;[Top](#top);&nbsp; 
+&#11048;&nbsp;[Doc&nbsp;links](#doc-links);&nbsp; 
+&#11048;&nbsp;[Internal&nbsp;links](#internal-links);&nbsp; 
+&#11048;&nbsp;[Some output](#some-output);&nbsp; 
+&#11048;&nbsp;[The&nbsp;PostScript&nbsp;Language](#postscript-language);&nbsp; 
+&#11048;&nbsp;[PostScript&nbsp;files](#postscript-files);&nbsp; 
+&#11048;&nbsp;[Kitchen](#kitchen);&nbsp; 
+&#11048;&nbsp;[End](#end).
 
+<a name="some-output"></a>
 ## Some output ##
 
 <table>
@@ -78,13 +90,17 @@ Documentation pages:&nbsp;
 
 Endpapers, being a riff on an old-school [marbling](https://en.wikipedia.org/wiki/Paper_marbling): 
 [Endpapers_015.pdf](../postscript_pdf/Endpapers_015.pdf) (similar to that used in [Port&nbsp;Vintages](https://academieduvinlibrary.com/products/port-vintages)); 
-[Endpapers_215.pdf](../postscript_pdf/Endpapers_215.pdf); and the PostScript from which both generated (&plusmn;&nbsp;tiny variation) [Endpapers_215.ps](../postscript_pdf/Endpapers_215.ps).
+[Endpapers_105.pdf](../postscript_pdf/Endpapers_105.pdf); and 
+[Endpapers_855.pdf](../postscript_pdf/Endpapers_855.pdf) 
+(open in adjacent tabs, then command-page-down or -up to move between them and see the effect of changing `LongestPathToBeFilled`). 
+These generated from small variations of [Endpapers_855.ps](../postscript_pdf/Endpapers_855.ps), within which colours can be easily changed.
 
 Also files making the map of my kitchen:
 [Kitchen_Rh_09.**ps**](../postscript_pdf/Kitchen_Rh_09.ps); and 
 [Kitchen_Rh_09.**pdf**](../postscript_pdf/Kitchen_Rh_09.pdf); and also
 [20230923_kitchen_tiles.**png**](../images/20230923_kitchen_tiles.png). 
 
+<a name="postscript-language"></a>
 ## The PostScript Language ##
 
 PostScript ([wikipedia](http://en.wikipedia.org/wiki/PostScript), [Adobe&rsquo;s&nbsp;PostScript Language Reference 3<small><sup>rd</sup></small>&nbsp;edition](https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf)) is an an early-1980s reverse-Polish stack-based weakly-typed printer-control language. 
@@ -98,7 +114,7 @@ PostScript is a natural and relatively simple way to generate PDFs from a low-le
 That conversion, that &lsquo;distillation&rsquo;, requires an application, likely to be either [Adobe&nbsp;Distiller](https://en.wikipedia.org/wiki/Adobe_Distiller) or [Ghostscript](https://en.wikipedia.org/wiki/Ghostscript) or an online route to Ghostscript such as [ps2pdf.org](https://www.ps2pdf.org/convert.htm). 
 For these purposes, any would be satisfactor, except that Adobe is penny&#8209;wise pound&#8209;foolish expensive.
 
-
+<a name="postscript-files"></a>
 ## PostScript Files ##
 
 The C code exports distillable files for both rhombi and arcs. 
@@ -165,6 +181,7 @@ Users might also want to find and change instances of `setlinewidth`.
 When making such changes, it might be simplest to replace the current &ldquo;`setlinewidth`&rdquo; with something of the form &ldquo;<code>2&nbsp;mul&nbsp;setlinewidth</code>&rdquo;.
 
 
+<a name="kitchen"></a>
 ## Kitchen ##
 
 The files 
@@ -217,3 +234,5 @@ It is all somewhat fiddly.
 But it can be done, even by a non-programmer, and is likely to take only a few hours. 
 
 Finally: do check your room measurements! Do not get these wrong.
+
+<a name="end"></a>

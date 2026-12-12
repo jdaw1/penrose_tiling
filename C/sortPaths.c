@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // sortPaths.c, in PenroseC
 
@@ -67,10 +67,13 @@ void paths_sort(Tiling * const tlngP,  int orderedFn(const Path * const, const P
 		if( tlngP->path[pathId].pathId_ShortestOuter >= 0 )  tlngP->path[pathId].pathId_ShortestOuter = pathIdsNew[ tlngP->path[pathId].pathId_ShortestOuter ] ;
 		if( tlngP->path[pathId].pathId_LongestInner  >= 0 )  tlngP->path[pathId].pathId_LongestInner  = pathIdsNew[ tlngP->path[pathId].pathId_LongestInner  ] ;
 		tlngP->path[pathId].pathId = pathId;
-	}
+	}  // for( pathId ... )
 
 	for( pathStatId = 0  ;  pathStatId < tlngP->numPathStats  ;  pathStatId ++ )
-		tlngP->pathStat[pathStatId].examplePathId = pathIdsNew[ tlngP->pathStat[pathStatId].examplePathId ] ;
+	{
+		tlngP->pathStat[pathStatId].pathId_First = pathIdsNew[ tlngP->pathStat[pathStatId].pathId_First ] ;
+		tlngP->pathStat[pathStatId].pathId_Last  = pathIdsNew[ tlngP->pathStat[pathStatId].pathId_Last  ] ;
+	}  // for( pathStatId ... )
 
 	free(pathIdsNew);
 	pathIdsNew = NULL;

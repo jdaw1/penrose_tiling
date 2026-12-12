@@ -1,11 +1,14 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
-// main.c, in PenroseC
+// controls.c, in PenroseC
 
 #include "penrose.h"
 
 // Change to match your directory structure, and location of applications.
 static char const filePath_staticConst[] = "/Volumes/JDAW_A/Documents/programming/C/Penrose_C/Output/";
+
+// Hard-wired contraint to catch CPU-expensive mistyping. Limit sensible for 16 GiB machine.
+int8_t numTilings_Max(void) {return 16;}  // Do you really need more than 37,306,500 rhombi? Really?
 
 /*
 	What to output? Lots of Booleans.
@@ -31,10 +34,10 @@ void execute_SVG_PostProcessing(
 	{
 		extern char scratchString[];
 
-		if( ef == SVG_arcs  ||  numCharsThisFile < 10737418240 )  // 10 MiB. Limit very different for arcs and rhombi. https://issues.chromium.org/issues/390969197
+		if( ef == SVG_arcs  ||  numCharsThisFile < 10737418240 )  // 10 GiB. Limit very different for arcs and rhombi. https://issues.chromium.org/issues/390969197
 		{
 			// Change next line to invoke your preferred browser or SVG viewer.
-			sprintf(scratchString, "open -a '/Applications/Google Chrome.app' 'file://%s'", fileName);  // Obvs., change for non-macOS or non-Chrome.
+			snprintf(scratchString, scratchStringLength, "open -a '/Applications/Google Chrome.app' 'file://%s'", fileName);  // Obvs., change for non-macOS or non-Chrome.
 			
 			// In general, system() should be seen as a serious security risk.
 			// If unable to be sure of safety, delete next two lines.
@@ -64,9 +67,10 @@ void execute_PostScript_PostProcessing(
 		extern char scratchString[];
 
 		// Change following to invoke your preferred PS-to-PDF application, likely either Distiller or GhostScript.
-		char fileNamePDF[1024];
-		filename_new_extension(fileName, fileNamePDF, "pdf");
-		sprintf(scratchString,
+		int fileNamePDF_LengthMax = 1024;
+		char fileNamePDF[fileNamePDF_LengthMax];
+		filename_new_extension(fileName, fileNamePDF, fileNamePDF_LengthMax, "pdf");
+		snprintf(scratchString, scratchStringLength,
 			"/opt/homebrew/bin/ps2pdf"          // GhostScript.
 			" -dAutoRotatePages=/None"          // Don't auto-rotate pages.
 			" -q"                               // Don't send PostScript log back to XCode.
@@ -75,7 +79,7 @@ void execute_PostScript_PostProcessing(
 			" > /dev/null 2>&1"                 // More hush!
 			" ;  open -a Preview '%s'",         // Then open PDF in Preview (obvs., change for non-macOS).
 			fileName, fileNamePDF, fileNamePDF  // Files: GhostScript in; GhostScript out; Preview in.
-		);  // sprintf()
+		);  // snprintf()
 
 		// In general, system() should be seen as a serious security risk.
 		// If unable to be sure of safety, delete next two lines.
@@ -95,18 +99,6 @@ bool exportQ(ExportWhat const exprtWhat,  ExportFormat const exportFormat,  cons
 	{
 	case JSON:
 		return( tlngP->tilingId >= -1 );  // Placeholder condition.
-
-	case PS_data:
-	{
-		const TilingId tilingId_farEnough = 14;  // At 14==tilingId, bounding path has ~=16k points, so array of length ~=48k.
-		return(
-			tlngP->tilingId >= -1  // Placeholder condition.
-			&& (
-				tlngP->tilingId == min_2(tilingId_farEnough,  tlngP->numTilings - 1)
-				||  exprtWhat != boundingPath
-			)
-		);  // return()
-	}
 
 	case PS_rhomb:
 		return(
@@ -220,25 +212,6 @@ long int svg_arcs_longestPathToBeColoured(void)
 
 
 
-XY wantedPostScriptCentre(Tiling const * const tlngP)  // in units that assume unit edgeLength
-{
-	const PathStatId pathStatId = 0;
-	double rMin;
-	return (XY){
-		.x = (
-			tlngP->numPathStats > pathStatId  &&
-			tlngP->pathStat[pathStatId].pathClosed  &&
-			(rMin = tlngP->pathStat[pathStatId].radiusMin) < tlngP->radiusMax / 2
-		) ? rMin / tlngP->edgeLength :  0,
-		.y = 0
-	};
-}  // wantedPostScriptCentre()
-
-double wantedPostScriptAspect(Tiling const * const tlngP)
-{
-	return 1.44 + 0 * tlngP->tilingId;  // Portrait A3, less margins of 8.73mm ~= 0.3437 inch: (420 - 2*8.73) / (297 - 2*8.73) ~= 1.44001
-}  // wantedPostScriptAspect()
-
 bool rhombus_keep(
 	const Tiling * const tlngP,  bool const isFat,
 	double const xNorth,  double const yNorth,  double const xSouth,  double const ySouth
@@ -260,16 +233,17 @@ bool rhombus_keep(
 
 void file_names_timeString_set(char * const timeString,  const struct tm * const timeData)
 {
-	// My compiler, Xcode 26.2 (17C52), does not warn about this, I think rightly.
+	// My compiler, Xcode 27.2 (27B52), does not warn about this, I think rightly.
 	// But your compiler might compile-time evaluate, then grumble that some code is never reached.
 	// If so, rather than using a placeholder condition, comment out the test and the unwanted branch.
+	// On macOS this test purposeless, as can be done by Finder: select-all, right-click, 'Rename...'.
 	if( 2 > 1 )  // Placeholder condition
-		sprintf(timeString,  "_%04d%02d%02d_%02d%02d%02d",
+		snprintf(timeString, timeString_lengthMax,  "_%04d%02d%02d_%02d%02d%02d",
 			(1900 + timeData->tm_year),  (1 + timeData->tm_mon),  timeData->tm_mday,
 			timeData->tm_hour,  timeData->tm_min,  (int)(timeData->tm_sec)
-		);  // sprintf()
+		);  // snprintf()
 	else
-		sprintf(timeString, "");
+		snprintf(timeString, timeString_lengthMax, "");
 }  // file_names_timeString_set()
 
 

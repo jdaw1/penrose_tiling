@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // export_Common.c, in PenroseC
 
@@ -19,7 +19,7 @@ void tiling_export_Gridlines(
 	case PS_rhomb:
 	case PS_arcs:
 	{
-		sprintf(scratchString,
+		snprintf(scratchString, scratchStringLength,
 			"\n\n"
 			"%s  %% Boolean: paint gridlines?\n"
 			"{\n"
@@ -38,7 +38,7 @@ void tiling_export_Gridlines(
 					"\t\tSizeX 1600 le { 100 exit} if\n"
 					"\t\tSizeX 3200 le { 500 exit} if\n"
 					"\t\tSizeX 8000 le {1000 exit} if\n"
-					"\t\tSixeX log 0.3 sub floor cvi 10 exch exp exit\n"
+					"\t\tSizeX log 0.3 sub floor cvi 10 exch exp exit\n"
 				"\t} repeat def  %% 1, /GridStepX\n"
 				"\t/GridStepY\n"
 				"\t1 {\n"
@@ -51,7 +51,7 @@ void tiling_export_Gridlines(
 					"\t\tSizeY 1600 le { 100 exit} if\n"
 					"\t\tSizeY 3200 le { 500 exit} if\n"
 					"\t\tSizeY 8000 le {1000 exit} if\n"
-					"\t\tSixeY log 0.3 sub floor cvi 10 exch exp exit\n"
+					"\t\tSizeY log 0.3 sub floor cvi 10 exch exp exit\n"
 				"\t} repeat def  %% 1, /GridStepY\n"
 				"\t/StartX  Actual_XMin GridStepX div ceiling cvi GridStepX mul  def\n"
 				"\t/StartY  Actual_YMin GridStepY div ceiling cvi GridStepY mul  def\n"
@@ -95,7 +95,7 @@ void tiling_export_Gridlines(
 			"} if  %% Paint gridlines?\n\n\n",
 			showGridlines(tlngP, ef) ? "true" : "false",
 			PS_rhomb == ef ? "" :  PS_arcs == ef ? "/FontName /Helvetica-Bold def\n" :  ""  // Last possibility ought to be unreachable.
-		);  // sprintf()
+		);  // snprintf()
 		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 		(*numLinesThisFileP) += newlinesInString(scratchString);
 		break;
@@ -216,14 +216,14 @@ void tiling_export_subroutines_PS(
 	case PS_rhomb:
 	case PS_arcs:
 		{
-			sprintf(scratchString,
+			snprintf(scratchString, scratchStringLength,
 				"%% Functions taken from https://github.com/jdaw1/placemat/blob/main/PostScript/placemat.ps\n"
 				"/ToString\n"
 				"{\n"
 					"\t1 dict begin  dup type cvlit /Type exch def\n"
 					"\t1 {\n"
-						"\t\tType /integertype  eq {11 string cvs exit ( ) Concatenate} if\n"
-						"\t\tType /realtype     eq {16 string cvs exit ( ) Concatenate} if\n"
+						"\t\tType /integertype  eq {11 string cvs exit} if\n"
+						"\t\tType /realtype     eq {16 string cvs exit} if\n"
 						"\t\tType /nametype     eq {dup length string cvs exit} if\n"
 						"\t\tType /stringtype   eq {exit} if\n"
 						"\t\tType /booleantype  eq {5 string cvs exit} if\n"
@@ -242,14 +242,14 @@ void tiling_export_subroutines_PS(
 					"\t4 dict begin\n"
 					"\tcounttomark /ctm exch def  /n 0 def\n"
 					"\tctm {ToString  dup length n add /n exch def  ctm 1 roll} repeat\n"
-					"\t/p 0 def  /s n 65535 2 copy gt {exch} if pop string def\n"
+					"\t/p 0 def  /s n %li 2 copy gt {exch} if pop string def\n"  // PostScriptStringLengthMax
 					"\tctm  -1  0\n"
 					"\t{\n"
 					"\t\tdup 0 gt\n"
 						"\t\t{\n"
-							"\t\t\t-1 roll   dup length p add  65532 le\n"
+							"\t\t\t-1 roll   dup length p add  %li le\n"  // PostScriptStringLengthMax - 3, ditto, ditto.
 								"\t\t\t\t{s exch p exch dup length p add /p exch def putinterval}\n"
-								"\t\t\t\t{s exch p exch 0 65532 p sub getinterval putinterval  s 65532 (...) putinterval  cleartomark  s  exit}\n"
+								"\t\t\t\t{s exch p exch 0 %li p sub getinterval putinterval  s %li (...) putinterval  cleartomark  s  exit}\n"
 							"\t\t\tifelse  %% too long\n"
 						"\t\t} {pop pop s} ifelse\n"
 					"\t} for\n"
@@ -312,7 +312,7 @@ void tiling_export_subroutines_PS(
 				"} bind def  %% /ShowOutlined\n\n\n"
 				
 				"() =\n"
-				"/NumRhombi NumFats NumThins add def"
+				"/NumRhombi NumFats NumThins add def\n"
 				"[/TilingId /DataAsOf /NumFats /NumThins /NumRhombi /EdgeLength  /XMin /XMax /YMin /YMax  /ToPaint_XMin /ToPaint_XMax /ToPaint_YMin /ToPaint_YMax]\n"
 				"{\n"
 					"\tdup 12 string cvs ( = ) Concatenate  exch load\n"
@@ -323,12 +323,20 @@ void tiling_export_subroutines_PS(
 				"mark   (PageHeight = ) PageHeight (pt = ) PageHeight 72 div (\" = ) PageHeight 127 mul 360 div (mm) ConcatenateToMark =\n"
 				"mark (T, B, L, and R margins each = ) Margin (pt = ) Margin 72 div (\" = ) Margin 127 mul 360 div (mm) ConcatenateToMark =\n"
 				"mark (ScaleFactor = ) ScaleFactor ConcatenateToMark =\n"
-				"mark (On paper, length of an edge is ) EdgeLength ScaleFactor mul (pt = ) 1 index 72 div (\" = 1\"/) 1 2 index div ( = ) 5 index 127 mul 360 div (mm = 1mm/) 1 2 index div ConcatenateToMark =\n"
-
-				"\n\n(\\n\\nPathStats:\\n\\nPathClosed\\tPathLength\\tNumPaths\\tMaxNumThisFats\\tMaxNumDeepFats\\tMaxNumThisThins\\tMaxNumDeepThins\\tMaxNumThisFats_Num\\tMaxNumDeepFats_Num\\tMaxNumThisThins_Num\\tMaxNumDeepThins_Num\\tRadiusMinMin_EdgeLengths\\tRadiusMaxMax_EdgeLengths\\tWidthMax_EdgeLengths\\tHeightMax_EdgeLengths) =\n"
-			);  // sprintf()
+				"mark (On paper, length of an edge is ) EdgeLength ScaleFactor mul (pt = ) 1 index 72 div (\" = 1\"/) 1 2 index div ( = ) 5 index 127 mul 360 div (mm = 1mm/) 1 2 index div ConcatenateToMark =\n\n",
+				PostScriptStringLengthMax,   PostScriptStringLengthMax - 3,   PostScriptStringLengthMax - 3,   PostScriptStringLengthMax - 3
+			);  // snprintf()
 			(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 			(*numLinesThisFileP) += newlinesInString(scratchString);
+
+			if( PS_rhomb == ef )
+			{
+				snprintf(scratchString, scratchStringLength,
+					"\n(\\n\\nPathStats:\\n\\nPathClosed\\tPathLength\\tNumPaths\\tMaxNumThisFats\\tMaxNumDeepFats\\tMaxNumThisThins\\tMaxNumDeepThins\\tMaxNumThisFats_Num\\tMaxNumDeepFats_Num\\tMaxNumThisThins_Num\\tMaxNumDeepThins_Num\\tRadiusMinMin_EdgeLengths\\tRadiusMaxMax_EdgeLengths\\tWidthMax_EdgeLengths\\tHeightMax_EdgeLengths) =\n"
+			);  // snprintf()
+				(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+				(*numLinesThisFileP) += newlinesInString(scratchString);
+			}  // PS_rhomb
 			break;
 		}  // PS_rhomb, PS_arcs
 
@@ -350,7 +358,7 @@ void preamble_export_PS(
 	char seedTypeName[32];
 	
 	seed_type_name(seedTypeName,  tlngP->seedType);
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 			"%%!PS\n"
 			"\n"
 			"/TilingId %" PRIi8 " def\n"
@@ -370,11 +378,11 @@ void preamble_export_PS(
 			
 			tlngP->numFats,  tlngP->numThins,  tlngP->numThins_0T4F,  tlngP->numThins_1T3F,
 			tlngP->numPathsClosed,  tlngP->numPathsOpen,  tlngP->numPathStats,  tlngP->boundingPathNumVertices
-			);  // sprintf()
+			);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 	
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 			"/XMin %0.9lf def\n"
 			"/XMax %0.9lf def\n"
 			"/YMin %0.9lf def\n"
@@ -386,12 +394,12 @@ void preamble_export_PS(
 			tlngP->rhombi[ tlngP->yMin_rhId ].yMin / tlngP->edgeLength,
 			tlngP->rhombi[ tlngP->yMax_rhId ].yMax / tlngP->edgeLength,
 			tlngP->radiusMax / tlngP->edgeLength,  tlngP->radiusShortOpen / tlngP->edgeLength
-			);  // sprintf()
+			);  // snprintf()
 	stringClean(scratchString);
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 	
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 			"/DataAsOf (D:%04d%02d%02d%02d%02d%02d) def\n"
 			"/SecondsToStartExportFromStartFirstTiling %0.6lf def\n"
 			"/SecondsToStartExportFromStartThisTiling %0.6lf def\n"
@@ -403,26 +411,7 @@ void preamble_export_PS(
 			tlngP->timeData->tm_hour,  tlngP->timeData->tm_min,  (int)(tlngP->timeData->tm_sec),
 			tlngP->SecondsToStartExportFromStartFirstTiling,  tlngP->SecondsToStartExportFromStartThisTiling,
 			tlngP->edgeLength,  TextLicence,  TextURL,  TextAuthor
-			);  // sprintf()
-	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
-	(*numLinesThisFileP) += newlinesInString(scratchString);
-	
-	sprintf(scratchString,
-			"/WantedPostScriptCentreX %.9lf def\n"
-			"/WantedPostScriptCentreY %.9lf def\n"
-			"/WantedPostScriptHalfWidth %.9lf def\n"
-			"/WantedPostScriptHalfHeight %.9lf def\n"
-			"/WantedPostScriptAspect %.9lf def\n"
-			"/wantedPostScriptNumRhombi %li def\n"
-			"/wantedPostScriptNumPaths %li def\n\n",
-			tlngP->wantedPostScriptCentre.x,
-			tlngP->wantedPostScriptCentre.y,
-			tlngP->wantedPostScriptHalfWidth / tlngP->edgeLength,
-			tlngP->wantedPostScriptHalfWidth / tlngP->edgeLength * tlngP->wantedPostScriptAspect,
-			tlngP->wantedPostScriptAspect,
-			tlngP->wantedPostScriptNumRhombi,  tlngP->wantedPostScriptNumPaths
-			);  // sprintf()
-	stringClean(scratchString);
+			);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 	
@@ -443,25 +432,40 @@ void preamble_export_PS(
 		log10(fabs((double) yMaxDefault))
 	)) + 2;
 	
-	sprintf(scratchString,
-		"\n%% Next four user changeable, for zoom. Commented suggestions are:  original enclosing all tiles;  maximum elegant area,\n"
-		"%% enclosing the %li closed path%s of length %li and the %li of length %li;  and for my kitchen.\n"
+	snprintf(scratchString, scratchStringLength,
+		"\n%% Next four user changeable, for zoom. Commented suggestions are:  original enclosing all tiles;  maximum elegant area"
+	);  // snprintf()
+	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+	(*numLinesThisFileP) += newlinesInString(scratchString);
+
+	if( tlngP->numPathStats >= 2 )
+	{
+		snprintf(scratchString, scratchStringLength,
+			",\n%% enclosing the %li closed path%s of length %li and the %li of length %li",
+			tlngP->pathStat[0].numPaths,  tlngP->pathStat[0].numPaths > 1 ? "s" : "",  tlngP->pathStat[0].pathLength,
+			tlngP->pathStat[1].numPaths,  tlngP->pathStat[1].pathLength
+		);  // snprintf()
+		(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
+		(*numLinesThisFileP) += newlinesInString(scratchString);
+	}
+	(*numCharsThisFileP) += fprintf(fp, ";  and for my kitchen.\n");
+	(*numLinesThisFileP) ++ ;
+
+	snprintf(scratchString, scratchStringLength,
 		"/ToPaint_XMin % *li def  %% % *li  or  % 0.6lf  or  -57.5  %% Last column works with my kitchen, tilingId==9.\n"
 		"/ToPaint_XMax % *li def  %% % *li  or  % 0.6lf  or  -10.0\n"
 		"/ToPaint_YMin % *li def  %% % *li  or  % 0.6lf  or  -53.0\n"
 		"/ToPaint_YMax % *li def  %% % *li  or  % 0.6lf  or   17.0\n"
 		"\n",
-		tlngP->pathStat[0].numPaths,  tlngP->pathStat[0].numPaths > 1 ? "s" : "",  tlngP->pathStat[0].pathLength,
-		tlngP->pathStat[1].numPaths,  tlngP->pathStat[1].pathLength,
 		widthChars, xMinDefault,   widthChars, xMinDefault,   xMinSuggest,
 		widthChars, xMaxDefault,   widthChars, xMaxDefault,   xMaxSuggest,
 		widthChars, yMinDefault,   widthChars, yMinDefault,   yMinSuggest,
 		widthChars, yMaxDefault,   widthChars, yMaxDefault,   yMaxSuggest
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 	
-	sprintf(scratchString,
+	snprintf(scratchString, scratchStringLength,
 		"\n"
 		"\n"
 		"/PageWidth  420 360 mul 127 div def  %% A3, long side."  "  User alterable: for US Tabloid use \"11 72 mul\".\n"
@@ -473,13 +477,13 @@ void preamble_export_PS(
 		"/Actual_XMax  XMax ToPaint_XMax  2 copy gt {exch} if pop  def\n"
 		"/Actual_YMax  YMax ToPaint_YMax  2 copy gt {exch} if pop  def\n"
 		"/ScaleFactor\n"
-			"\tPageWidth  Margin 2 mul sub  Actual_XMax Actual_XMin sub  div  %% Tight-fiting x.\n"
-			"\tPageHeight Margin 2 mul sub  Actual_YMax Actual_YMin sub  div  %% Tight-fiting y.\n"
+			"\tPageWidth  Margin 2 mul sub  Actual_XMax Actual_XMin sub  div  %% Tight-fitting x.\n"
+			"\tPageHeight Margin 2 mul sub  Actual_YMax Actual_YMin sub  div  %% Tight-fitting y.\n"
 			"\t2 copy gt {exch} if pop  %% Lesser of them.\n"
 			"\t%% pop 150  %% For endpapers, on A3, with TilingId=9,  perhaps choose X -3.4 to 2.4,  Y -4 to 4,  then scaling of 150. But YMMV.\n"
 		"def  %% /ScaleFactor. User alterable. Could be of form \"6 EdgeLength div\", making an edge be 6pt on the paper.\n"
-	);  // sprintf()
+	);  // snprintf()
 	(*numCharsThisFileP) += fprintf(fp, "%s", scratchString);
 	(*numLinesThisFileP) += newlinesInString(scratchString);
 
-}  // tiling_scalars_export
+}  // preamble_export_PS()

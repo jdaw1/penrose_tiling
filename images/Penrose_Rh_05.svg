@@ -34,7 +34,7 @@
 			<use href='#f'  transform='translate(-1.5388,-0.5) rotate(198)'/>
 			<use href='#f'  transform='translate(-0.9511,1.309) rotate(126)'/>
 		</g>  <!-- fill='#FFF' -->
-		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5 paths If not wanted, delete or comment this one line -->
+		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5-paths. If not wanted, delete or comment this one line. -->
 	</g>  <!-- id='c5r' -->
 	<g id='c5p'>
 		<g fill='#9F9' opacity='1'>  <!-- Fats, closed PathLength=5 pointy: light green -->
@@ -109,13 +109,13 @@
 	</g>  <!-- id='c25' -->
 	<g id='c105'>
 		<g fill='#CCC' opacity='1'>  <!-- Thins: light grey -->
-			<use href='#t'  transform='translate(3.441,7.3541) rotate(54)'/>
 			<use href='#t'  transform='translate(-4.6165,7.3541) rotate(54)'/>
 			<use href='#t'  transform='translate(-3.441,7.3541) rotate(126)'/>
+			<use href='#t'  transform='translate(3.441,7.3541) rotate(54)'/>
 			<use href='#t'  transform='translate(4.6165,7.3541) rotate(126)'/>
-			<use href='#t'  transform='translate(2.4899,6.6631) rotate(198)'/>
 			<use href='#t'  transform='translate(-5.5676,6.6631) rotate(198)'/>
 			<use href='#t'  transform='translate(-2.4899,6.6631) rotate(342)'/>
+			<use href='#t'  transform='translate(2.4899,6.6631) rotate(198)'/>
 			<use href='#t'  transform='translate(5.5676,6.6631) rotate(342)'/>
 			<use href='#t'  transform='translate(5.9309,5.5451) rotate(54)'/>
 			<use href='#t'  transform='translate(-5.9309,5.5451) rotate(126)'/>
@@ -367,12 +367,12 @@
 	<use href='#t'  transform='translate(0.5878,-11.2812) rotate(234)'/>
 	<use href='#t'  transform='translate(-0.5878,-11.2812) rotate(306)'/>
 	<use href='#t'  transform='translate(8.4208,-10.5902) rotate(162)'/>
+	<use href='#t'  transform='translate(12.674,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(4.6165,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(-4.6165,-10.5902) rotate(162)'/>
 	<use href='#t'  transform='translate(-8.4208,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(17.6538,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(16.4782,-10.5902) rotate(162)'/>
-	<use href='#t'  transform='translate(12.674,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(-12.674,-10.5902) rotate(162)'/>
 	<use href='#t'  transform='translate(-16.4782,-10.5902) rotate(18)'/>
 	<use href='#t'  transform='translate(-17.6538,-10.5902) rotate(162)'/>
@@ -517,9 +517,9 @@
 	<use href='#t'  transform='translate(-15.5272,11.2812) rotate(18)'/>
 	<use href='#t'  transform='translate(-18.6049,11.2812) rotate(162)'/>
 	<use href='#t'  transform='translate(2.4899,11.2812) rotate(162)'/>
-	<use href='#t'  transform='translate(-5.5676,11.2812) rotate(162)'/>
 	<use href='#t'  transform='translate(5.5676,11.2812) rotate(18)'/>
 	<use href='#t'  transform='translate(-2.4899,11.2812) rotate(18)'/>
+	<use href='#t'  transform='translate(-5.5676,11.2812) rotate(162)'/>
 	<use href='#t'  transform='translate(11.1352,12.0902) rotate(126)'/>
 	<use href='#t'  transform='translate(9.9596,12.0902) rotate(54)'/>
 	<use href='#t'  transform='translate(-9.9596,12.0902) rotate(126)'/>
@@ -560,10 +560,10 @@
 	<use href='#t'  transform='translate(-12.4495,16.1353) rotate(342)'/>
 	<use href='#t'  transform='translate(8.6453,16.1353) rotate(342)'/>
 	<use href='#t'  transform='translate(-8.6453,16.1353) rotate(198)'/>
+	<use href='#t'  transform='translate(-11.4984,16.8262) rotate(270)'/>
 	<use href='#t'  transform='translate(11.4984,16.8262) rotate(270)'/>
 	<use href='#t'  transform='translate(9.5963,16.8262) rotate(270)'/>
 	<use href='#t'  transform='translate(-9.5963,16.8262) rotate(270)'/>
-	<use href='#t'  transform='translate(-11.4984,16.8262) rotate(270)'/>
 	<use href='#t'  transform='translate(4.392,17.1353) rotate(306)'/>
 	<use href='#t'  transform='translate(-4.392,17.1353) rotate(234)'/>
 	<use href='#t'  transform='translate(7.1064,18.2533) rotate(234)'/>
@@ -583,9 +583,9 @@
 	<use href='#t'  transform='translate(7.1064,21.8713) rotate(18)'/>
 	<use href='#t'  transform='translate(5.9309,21.8713) rotate(162)'/>
 	<use href='#t'  transform='translate(2.1266,21.8713) rotate(18)'/>
+	<use href='#t'  transform='translate(-2.1266,21.8713) rotate(162)'/>
 	<use href='#t'  transform='translate(-5.9309,21.8713) rotate(18)'/>
 	<use href='#t'  transform='translate(-7.1064,21.8713) rotate(162)'/>
-	<use href='#t'  transform='translate(-2.1266,21.8713) rotate(162)'/>
 	<use href='#t'  transform='translate(1.5388,23.6803) rotate(18)'/>
 	<use href='#t'  transform='translate(-1.5388,23.6803) rotate(162)'/>
 	<use href='#t'  transform='translate(1.9021,24.7984) rotate(306)'/>
@@ -1139,7 +1139,7 @@
 	<use href='#c5r' transform='translate(4.0287,23.4894)'/> <!-- 142 -->
 
 <!-- To show circle within which paths the few open paths are long, decomment next four lines. -->
-<!-- <g opacity='50%' fill='none'>
+<!-- <g opacity='0.5' fill='none'>
 	<circle stroke='#000' stroke-width='0.9' r='20.892980348'/>
 	<circle stroke='#FFF' stroke-width='0.3' r='20.892980348'/>
 </g> -->

@@ -34,7 +34,7 @@
 			<use href='#f'  transform='translate(-1.5388,-0.5) rotate(198)'/>
 			<use href='#f'  transform='translate(-0.9511,1.309) rotate(126)'/>
 		</g>  <!-- fill='#FFF' -->
-		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5 paths If not wanted, delete or comment this one line -->
+		<circle r='0.25' fill='#FFF' opacity='1'/>  <!-- circle inside round (so closed) 5-paths. If not wanted, delete or comment this one line. -->
 	</g>  <!-- id='c5r' -->
 	<g id='c15'>
 		<use href='#c5r' transform='rotate(36)'/>
@@ -111,7 +111,7 @@
 	<use href='#c5r' transform='translate(0,4.2361)'/> <!-- 6 -->
 
 <!-- To show circle within which paths the few open paths are long, decomment next four lines. -->
-<!-- <g opacity='50%' fill='none'>
+<!-- <g opacity='0.5' fill='none'>
 	<circle stroke='#000' stroke-width='0.9' r='5.854101966'/>
 	<circle stroke='#FFF' stroke-width='0.3' r='5.854101966'/>
 </g> -->

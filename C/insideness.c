@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, October 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // insideness.c, in PenroseC
 
@@ -7,7 +7,7 @@
 typedef struct  // PathIdRange
 {
 	long int pathLength;
-	int8_t   pathClosedTypeNum;
+	int8_t   pathRank;
 	PathId pathId_Start;
 	PathId pathId_Final;
 	double radiusMax;
@@ -74,9 +74,9 @@ PathId thin_touchingPath(
 	// Then test using that, which should be fast.
 	// Hence rhombus_winding_number() ought to be unnecessary, except in weird cases.
 
-	for( whichThin = 0  ;  whichThin < 2  ;  whichThin ++ )
+	for( whichThin = 0  ;  whichThin < 2  ;  whichThin ++ )  // Twice: this thin, neighbouring thin
 	{
-		if( 0 == whichThin)
+		if( 0 == whichThin )
 			rhThisId = rhId;  // orginal rhombus
 		else
 		{
@@ -107,7 +107,11 @@ PathId thin_touchingPath(
 					return -1;
 			}  // Fat neighbour
 			else
-				rhOtherId = nghbrP->rhId;  // Thin has at most one thin neighbour, so at most once per nghbrNum loop.
+			{
+				// Thin has at most one thin neighbour, so happens at most once per nghbrNum loop.
+				// But need to test other fats, so no break.
+				rhOtherId = nghbrP->rhId;
+			}  // Thin neighbour
 		}  // for( nghbrNum ... )
 	}  // for( whichThin ... )
 
@@ -118,13 +122,13 @@ PathId thin_touchingPath(
 void insideness_populate(Tiling * const tlngP)
 {
 	RhombId rhId;
-	PathId  pathThisId, pathOuterId;
+	PathId  pathThisId, pathOuterId, pathId_touch;
 	Path    *pathThisP;
 	PathIdRange *pathIdRange;
 	long int const pathIdRangeNum_NumMax = 32;  // Enough for max path length of 7bn, containing 18.6tr tiles, enough to cover the whole UK.
 	PathId   pathIdRange_Id, pathLoopStart, pathLoopEnd;
 	long int pathIdRangeNum_Num;
-	int8_t   innerPCTN, diffsPCTN;
+	int8_t   innerRank, diffsRank;
 
 	if( tlngP->numPathsClosed == 0 )
 		return ;
@@ -171,8 +175,9 @@ void insideness_populate(Tiling * const tlngP)
 	pathIdRangeNum_Num = 0;
 	for( pathThisId = 0  ;  pathThisId < tlngP->numPathsClosed + tlngP->numPathsOpen  ;  pathThisId++ )
 	{
-		if( tlngP->path[pathThisId].pathLength < 15  ||  ! tlngP->path[pathThisId].pathClosed )
+		if( tlngP->path[pathThisId].pathLength < 15  ||  ! tlngP->path[pathThisId].pathClosed )  // Nothing inside
 			break;
+
 		if( pathIdRangeNum_Num > 0  &&  pathIdRange[pathIdRangeNum_Num - 1].pathLength == tlngP->path[pathThisId].pathLength )
 		{
 			pathIdRange[pathIdRangeNum_Num - 1].pathId_Final = pathThisId;
@@ -193,11 +198,11 @@ void insideness_populate(Tiling * const tlngP)
 			}
 			pathIdRange[pathIdRangeNum_Num].pathLength = tlngP->path[pathThisId].pathLength;
 			pathIdRange[pathIdRangeNum_Num].radiusMax  = tlngP->path[pathThisId].radiusMax ;
-			pathIdRange[pathIdRangeNum_Num].pathClosedTypeNum = pathClosedTypeNum(
+			pathIdRange[pathIdRangeNum_Num].pathRank = pathRank(
 				tlngP->path[pathThisId].pathClosed,
 				tlngP->path[pathThisId].pathLength,
 				tlngP->path[pathThisId].pointy
-			);  // pathClosedTypeNum()
+			);  // pathRank()
 			pathIdRange[pathIdRangeNum_Num].pathId_Start = pathThisId;
 			pathIdRange[pathIdRangeNum_Num].pathId_Final = pathThisId;
 			pathIdRangeNum_Num ++;
@@ -218,47 +223,46 @@ void insideness_populate(Tiling * const tlngP)
 	// Fats' insideness done at level of Path.
 	for( pathThisId = 1  ;  pathThisId < tlngP->numPathsClosed  ;  pathThisId ++ )  // Start at 1 as longest path can't be inside
 	{
-		if( tlngP->path[pathThisId].pathClosed )
-		{
-			innerPCTN = pathClosedTypeNum(tlngP->path[pathThisId].pathClosed,  tlngP->path[pathThisId].pathLength,  tlngP->path[pathThisId].pointy);
-			for( pathIdRange_Id = pathIdRangeNum_Num - 1  ;  pathIdRange_Id >= 0  ;  pathIdRange_Id -- )
-			{
-				diffsPCTN = pathIdRange[pathIdRange_Id].pathClosedTypeNum - innerPCTN;
-				if( diffsPCTN >=2  &&  diffsPCTN != 3 )
-				{
-					pathLoopStart = PathByY(
-						tlngP->path,
-						pathIdRange[pathIdRange_Id].pathId_Start,
-						pathIdRange[pathIdRange_Id].pathId_Final,
-						tlngP->path[pathThisId].centre.y - pathIdRange[pathIdRange_Id].radiusMax - tlngP->edgeLength / 5,
-						false  // bool const above (i.e., false ==> want smaller y)
-					);  // PathByY()
-					pathLoopEnd = PathByY(
-						tlngP->path,
-						pathLoopStart,
-						pathIdRange[pathIdRange_Id].pathId_Final,
-						tlngP->path[pathThisId].centre.y + pathIdRange[pathIdRange_Id].radiusMax + tlngP->edgeLength / 5,
-						true  // bool const above
-					);  // PathByY()
-
-					for( pathOuterId = pathLoopStart  ;  pathOuterId <= pathLoopEnd  ;  pathOuterId++ )
-					{
-						if( 0 != path_winding_number( &(tlngP->path[pathThisId]),  &(tlngP->path[pathOuterId]),  tlngP ) )
-						{
-							tlngP->path[pathThisId].pathId_ShortestOuter = pathOuterId ;
-
-							if( tlngP->path[pathOuterId].pathId_LongestInner < 0
-							||  tlngP->path[pathThisId].pathLength > tlngP->path[ tlngP->path[pathOuterId].pathId_LongestInner ].pathLength )
-								tlngP->path[pathOuterId].pathId_LongestInner = pathThisId ;
-
-							goto this_path_done;
-						}  // if( path_inside... )
-					}  // for( pathOuterId ... )
-				}  // if( diffsPCTN >=2  &&  diffsPCTN != 3 )
-			}  // for( pathIdRange_Id ... )
-		}  // pathClosed
-		else
+		if( ! tlngP->path[pathThisId].pathClosed )
 			break;
+
+		innerRank = pathRank(tlngP->path[pathThisId].pathClosed,  tlngP->path[pathThisId].pathLength,  tlngP->path[pathThisId].pointy);
+		for( pathIdRange_Id = pathIdRangeNum_Num - 1  ;  pathIdRange_Id >= 0  ;  pathIdRange_Id -- )
+		{
+			diffsRank = pathIdRange[pathIdRange_Id].pathRank - innerRank;
+			if( diffsRank >=2  &&  diffsRank != 3 )
+			{
+				pathLoopStart = PathByY(
+					tlngP->path,
+					pathIdRange[pathIdRange_Id].pathId_Start,
+					pathIdRange[pathIdRange_Id].pathId_Final,
+					tlngP->path[pathThisId].centre.y - pathIdRange[pathIdRange_Id].radiusMax - tlngP->edgeLength / 5,
+					false  // bool const above (i.e., false ==> want smaller y)
+				);  // PathByY()
+				pathLoopEnd = PathByY(
+					tlngP->path,
+					pathLoopStart,
+					pathIdRange[pathIdRange_Id].pathId_Final,
+					tlngP->path[pathThisId].centre.y + pathIdRange[pathIdRange_Id].radiusMax + tlngP->edgeLength / 5,
+					true  // bool const above
+				);  // PathByY()
+
+				for( pathOuterId = pathLoopStart  ;  pathOuterId <= pathLoopEnd  ;  pathOuterId++ )
+				{
+					if( 0 != path_winding_number( &(tlngP->path[pathThisId]),  &(tlngP->path[pathOuterId]),  tlngP ) )
+					{
+						tlngP->path[pathThisId].pathId_ShortestOuter = pathOuterId ;
+
+						if( tlngP->path[pathOuterId].pathId_LongestInner < 0
+						||  tlngP->path[pathThisId].pathLength > tlngP->path[ tlngP->path[pathOuterId].pathId_LongestInner ].pathLength )
+							tlngP->path[pathOuterId].pathId_LongestInner = pathThisId ;
+
+						goto this_path_done;
+					}  // if( path_inside... )
+				}  // for( pathOuterId ... )
+			}  // if( diffsRank >=2  &&  diffsRank != 3 )
+		}  // for( pathIdRange_Id ... )
+
 this_path_done: ;
 	}  // for( pathThisId ... )
 
@@ -266,28 +270,16 @@ this_path_done: ;
 
 
 	// Thins' insideness done at level of Rhombus.
-	// But thin is easy. Check a fat neighbour.
-	// If inside the path of that neighbour, use that.
-	// If not, then has same pathId_ShortestOuter as that.
-	// Best fat neighbour to check is one with shortest path, because rhombus_winding_number() will be fastest.
+	// But thin is easy, as explained in thin_touchingPath().
 	for( rhId = 0;  rhId < tlngP->numFats + tlngP->numThins;  rhId++ )
 	{
 		if( ! tlngP->rhombi[rhId].isFat )
 		{
-			const PathId pathId_touch = thin_touchingPath(tlngP,  rhId);
+			pathId_touch = thin_touchingPath(tlngP,  rhId);  // Of length 5, so cannot be inside.
 
-			if( pathId_touch >= 0  &&  tlngP->path[pathId_touch].pathClosed )
+			if( pathId_touch >= 0  &&  tlngP->path[pathId_touch].pathClosed )  // Redundant second condition
 			{
-				if(
-					5 == tlngP->path[pathId_touch].pathLength  ||  // Must be outside a 5.
-					0 == rhombus_winding_number(&(tlngP->rhombi[rhId]),  &(tlngP->path[pathId_touch]),  tlngP)  // Outside
-				)
-				{
-					// Not inside pathId_touch; instead sibling of pathId_touch.
-					tlngP->rhombi[rhId].pathId_ShortestOuter = tlngP->path[pathId_touch].pathId_ShortestOuter;
-				}
-				else  // Inside
-					tlngP->rhombi[rhId].pathId_ShortestOuter = pathId_touch;
+				tlngP->rhombi[rhId].pathId_ShortestOuter = tlngP->path[pathId_touch].pathId_ShortestOuter;
 
 				if( tlngP->rhombi[rhId].pathId_ShortestOuter >= 0 )  // Might have been sibling of orphan.
 				{
@@ -299,10 +291,21 @@ this_path_done: ;
 					if( pathThisP->rhId_ThinWithin_First > rhId )   {pathThisP->rhId_ThinWithin_First = rhId;}
 					if( pathThisP->rhId_ThinWithin_Last  < rhId )   {pathThisP->rhId_ThinWithin_Last  = rhId;}
 				}  // ...pathId_ShortestOuter >= 0
-			}  // pathBestId >= 0  &&  Closed
-			else  // Touches nothing or touches open
-				tlngP->rhombi[rhId].pathId_ShortestOuter = -1;
 
+				/*
+				// Testing. Good, so deactivated,
+				if( 5 != tlngP->path[pathId_touch].pathLength )
+				{
+					fprintf(stderr,
+						"!!! insideness_populate(): impossibility about thins, with tilingId=%" PRIi8 ", rhId=%li, pathId_touch=%li. !!!\n",
+						tlngP->tilingId,  rhId,  pathId_touch
+					);
+					fflush(stderr);
+				}  // Impossible!
+				*/
+			}
+			else
+				tlngP->rhombi[rhId].pathId_ShortestOuter = -1;
 		}  // Thin
 	}  // for( rhId ... )
 

@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // tiling_empty.c, in PenroseC
 
@@ -25,7 +25,6 @@ void tiling_empty(Tiling * const tlngP)
 	tlngP->path_NumMax    = 0 ;
 	tlngP->numPathsClosed = 0 ;
 	tlngP->numPathsOpen   = 0 ;
-	tlngP->anyPathsVeryClosed = false;
 
 	if( NULL != tlngP->rhombi )
 	{
@@ -37,8 +36,6 @@ void tiling_empty(Tiling * const tlngP)
 	tlngP->numThins      = 0;
 	tlngP->numThins_0T4F = 0;
 	tlngP->numThins_1T3F = 0;
-	tlngP->wantedPostScriptNumRhombi = 0;
-	tlngP->wantedPostScriptNumPaths  = 0;
 
 	tlngP->edgeLength   = 0;
 	tlngP->mallocsPersistentSumSimple = 0;

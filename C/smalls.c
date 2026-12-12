@@ -1,4 +1,4 @@
-// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, August 2026
+// By and copyright Julian D. A. Wiseman of www.jdawiseman.com, December 2026
 // Released under GNU General Public License, Version 3, https://www.gnu.org/licenses/gpl-3.0.txt
 // smalls.c, in PenroseC
 
@@ -146,31 +146,30 @@ extern long int newlinesInString(char const * const str)
 
 
 
-char * fileExtension_from_ExportFormat(char * const str, ExportFormat const ef)
+char * fileExtension_from_ExportFormat(char * const str, size_t const strLength, ExportFormat const ef)
 {
 	switch( ef )
 	{
 	case PS_rhomb:
 	case PS_arcs:
-	case PS_data:
-		strcpy(str, "ps");
+		snprintf(str, strLength, "ps");
 		return str;
 
 	case TSV:
-		strcpy(str, "tsv");
+		snprintf(str, strLength, "tsv");
 		return str;
 
 	case SVG_rhomb:
 	case SVG_arcs:
-		strcpy(str, "svg");
+		snprintf(str, strLength, "svg");
 		return str;
 
 	case JSON:
-		strcpy(str, "json");
+		snprintf(str, strLength, "json");
 		return str;
 
 	default:
-		strcpy(str, "???");
+		snprintf(str, strLength, "???");
 		return str;
 	}  // switch
 }  // fileExtension_from_exportFormat()
@@ -227,30 +226,30 @@ FILE * file_open(const char *filename,  const char *mode,  const char *errorStri
 
 
 
-char * filename_new_extension(const char * const filenameOld,  char * strNew,  const char * const extensionNew)
+char * filename_new_extension(
+	const char * const filenameOld,
+	char * strNew,
+	int const fileNamePDF_LengthMax,
+	const char * const extensionNew
+)
 {
-	size_t i;
-	bool good;
-	strcpy(strNew, filenameOld);
+	signed int i;
+	snprintf(strNew,  fileNamePDF_LengthMax,  "%s",  filenameOld);
 
 	for(i = 0;  strNew[i] != 0  ;  i++ )
 		;
 
 	for( ;  ;  i-- )
 	{
+		if( i < 0 )
+			return NULL ;
 		if( strNew[i] == '.' )
-			{good = true;  break;}
-		if( i < 0  ||  i > 16000)  // size_t usually unsigned
-			{good = false;  break;}
+			break;
 	}
 
-	if( good )
-	{
-		strcpy(strNew + i + 1,  extensionNew);
-		return strNew ;
-	}
-	else
-		return NULL ;
+	snprintf(strNew + i + 1,  fileNamePDF_LengthMax - i - 1,  "%s",  extensionNew);
+
+	return strNew ;
 }  // filename_new_extension()
 
 
@@ -260,15 +259,15 @@ char * seed_type_name(char * const seedTypeName,  const SeedType seed)
 	switch(seed)  // Possibilities: oneThin, oneFat, round5
 	{
 	case oneThin:
-		sprintf(seedTypeName, "OneThin");
+		snprintf(seedTypeName, seedTypeName_lengthMax, "OneThin");
 		break;
 
 	case oneFat:
-		sprintf(seedTypeName, "OneFat");
+		snprintf(seedTypeName, seedTypeName_lengthMax, "OneFat");
 		break;
 
 	case round5:
-		sprintf(seedTypeName, "Round_5");
+		snprintf(seedTypeName, seedTypeName_lengthMax, "Round_5");
 		break;
 
 	default:
