@@ -124,11 +124,11 @@ Overlapped for easier comparison:
 </div>
 
 Perhaps open in separate tabs, to control&#8209;page&#8209;up|down between them, in the following order, the five images&nbsp; 
-[black&#8209;and&#8209;white](../images/Penrose_Rh_09_clipped_bw.svg),&nbsp; 
-[colour&nbsp;with&nbsp;norths](../images/Penrose_Rh_09_clipped_norths.svg),&nbsp; 
-[colour](../images/Penrose_Rh_09_clipped_colour.svg),&nbsp; 
-[overlapped](../images/Penrose_09_clipped.svg),&nbsp; and&nbsp;
-[arcs](../images/Penrose_09_arcs_clipped.svg).
+[black&#8209;and&#8209;white](../images/Penrose_Rh_09_clipped_bw.svg?raw=1),&nbsp; 
+[colour&nbsp;with&nbsp;norths](../images/Penrose_Rh_09_clipped_norths.svg?raw=1),&nbsp; 
+[colour](../images/Penrose_Rh_09_clipped_colour.svg?raw=1),&nbsp; 
+[overlapped](../images/Penrose_09_clipped.svg?raw=1),&nbsp; and&nbsp;
+[arcs](../images/Penrose_09_arcs_clipped.svg?raw=1).
 
 
 <a name="c-code"></a>
