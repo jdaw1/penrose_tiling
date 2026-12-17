@@ -63,7 +63,7 @@ The output really is user&#8209;changeable.)
 <a name="closed-paths"></a>
 ## Closed paths ##
 
-Paths that don&rsquo;t reach the edge are closed, and there are such paths only of particular lengths:&nbsp;&nbsp; 5,&nbsp;&nbsp; 5 (two types of 5&#8209;path),&nbsp;&nbsp; 15,&nbsp;&nbsp; 25,&nbsp;&nbsp; 55,&nbsp;&nbsp; 105,&nbsp;&nbsp; 215,&nbsp;&nbsp; 425,&nbsp;&nbsp; 855,&nbsp;&nbsp; 1,705,&nbsp;&nbsp; 3,415,&nbsp;&nbsp; 6,825,&nbsp;&nbsp; 13,655,&nbsp;&nbsp; 27,305,&nbsp;&nbsp; 54,615,&nbsp;&nbsp; 109,225,&nbsp;&nbsp; 218,455,&nbsp;&nbsp; 436,905,&nbsp;&nbsp; 873,815,&nbsp;&nbsp; 1,747,625,&nbsp;&nbsp;&nbsp;&hellip;,&nbsp;&nbsp; [<i>n</i>&#8239;&minus;&#8239;2]&#8239;&times;&#8239;2&nbsp;+&nbsp;[<i>n</i>&#8239;&minus;&#8239;1]&nbsp; =&nbsp;&nbsp;(2<small><sup><i>n</i></sup></small>&nbsp;&minus;&nbsp;(&minus;1)<small><sup><i>n</i></sup></small>)&#8239;&times;&#8239;5&frasl;3. 
+Paths that don&rsquo;t reach the edge are closed, and there are such paths only of particular lengths:&nbsp;&nbsp; 5,&nbsp;&nbsp; 5 (two types of 5&#8209;path),&nbsp;&nbsp; 15,&nbsp;&nbsp; 25,&nbsp;&nbsp; 55,&nbsp;&nbsp; 105,&nbsp;&nbsp; 215,&nbsp;&nbsp; 425,&nbsp;&nbsp; 855,&nbsp;&nbsp; 1,705,&nbsp;&nbsp; 3,415,&nbsp;&nbsp; 6,825,&nbsp;&nbsp; 13,655,&nbsp;&nbsp; 27,305,&nbsp;&nbsp; 54,615,&nbsp;&nbsp; 109,225,&nbsp;&nbsp; 218,455,&nbsp;&nbsp; 436,905,&nbsp;&nbsp;&hellip;,&nbsp;&nbsp; [<i>n</i>&#8239;&minus;&#8239;2]&#8239;&times;&#8239;2&nbsp;+&nbsp;[<i>n</i>&#8239;&minus;&#8239;1]&nbsp; =&nbsp;&nbsp;(2<small><sup><i>n</i></sup></small>&nbsp;&minus;&nbsp;(&minus;1)<small><sup><i>n</i></sup></small>)&#8239;&times;&#8239;5&frasl;3. 
 All closed paths have rotational symmetry of order&nbsp;5, and have lines of reflection symmetry every 36&deg;.
 
 Within a closed path of rank <i>n</i>&nbsp;&ge;&nbsp;3, the largest enclosed path is of rank <i>n</i>&nbsp;&minus;&nbsp;2, of which there is only one.
@@ -107,7 +107,7 @@ In it:
 
 The min|max radii are from the centre of the path to the centre of the closest|furthest tile. 
 From these the closest|furthest vertices of even|odd paths are &mp;&#8239;Cos[36&deg;]&nbsp;=&nbsp;&mp;&#8239;&frac12;&#8239;&phi;. 
-For odd|even paths, by Pythagorus, the radius to the extremal vertex is, from the max|min of the path of rank <i>n</i>&mp;2:&nbsp; 
+For odd|even paths, by Pythagoras, the radius to the extremal vertex is, from the max|min of the path of rank <i>n</i>&mp;2:&nbsp; 
 &radic;(&nbsp;Cos[18&deg;]&sup2;&nbsp;+&nbsp;(<i>r</i><small><sub><i>n</i>&mp;2</sub></small>&nbsp;&pm;&nbsp;Cos[36&deg;]&nbsp;&mp;&nbsp;Sin[18&deg;])&sup2;&nbsp;)&nbsp; 
 =&nbsp;&nbsp;&radic;(&nbsp;&frac58;&#8239;+&#8239;&frac18;&radic;5&#8239;+&#8239;(<i>r</i><small><sub><i>n</i>&mp;2</sub></small>&#8239;&pm;&#8239;&frac12;)&sup2;&nbsp;), which will not much simplify.
 
